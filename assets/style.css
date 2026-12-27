@@ -144,3 +144,10 @@ details p{margin:.6em 0 0}
 .wides img{width:100%;height:auto;border:7px solid #0f1031;border-radius:24px;box-shadow:12px 12px 0 var(--line)}
 .wides img+img{box-shadow:12px 12px 0 var(--brick);width:86%;justify-self:end}
 @media(max-width:560px){.wides img{border-width:5px;border-radius:16px;box-shadow:8px 8px 0 var(--line)}}
+
+/* game page gallery */
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:56px}
+.frames figure{margin:0}
+.frames img{width:100%;height:auto;border:6px solid #0f1031;border-radius:20px}
+.frames figcaption{font-weight:800;color:var(--soft);margin-top:8px}
+@media(max-width:640px){.frames{grid-template-columns:1fr;gap:18px;margin-top:40px}.frames img{border-width:4px;border-radius:14px}}
