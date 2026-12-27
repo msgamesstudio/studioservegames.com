@@ -181,9 +181,13 @@ const CD_SECTIONS=[
   {k:'promoAdsPerDay',t:'num',int:true,l:'Reklamla satış kampanyası (oyun günü başına)',min:0,max:20,step:1,h:'50 elmas yerine.'},
   {k:'auctionAdsPerDay',t:'num',int:true,l:'Reklamla müzayede bileti (oyun günü başına)',min:0,max:20,step:1,h:'50 elmas yerine.'}
  ]},
- {id:'ads',title:'Geçiş reklamları',desc:'Kendiliğinden çıkan tam ekran reklam. Yalnızca gün bitince, yarış sonunda ve alım satım tamamlanınca çıkar. Başlangıç, Kurucu veya VIP paketini alan oyuncu hiç görmez. Çok sık çıkarsa oyuncu oyunu siler, 2 dakikanın altına inme.',fields:[
+ {id:'ads',title:'Geçiş reklamları',desc:'Kendiliğinden çıkan tam ekran reklam. Reklamsız, Kurucu veya VIP paketini alan oyuncu hiç görmez. 1 dakika en sık ayardır. Oyuncular oyunu siliyorsa veya AdMob uyarı gönderirse 2–3 dakika yap.',fields:[
   {k:'breaksEnabled',t:'bool',l:'Geçiş reklamları açık'},
   {k:'interstitialUnit',t:'unit',l:'Geçiş reklamı birimi kimliği',h:'AdMob → Reklam birimleri → Geçiş. Boşsa geçiş reklamı çıkmaz.'},
+  {k:'breakOnBuy',t:'bool',l:'Araç alınca'},
+  {k:'breakOnSell',t:'bool',l:'Araç satınca'},
+  {k:'breakOnRace',t:'bool',l:'Yarıştan önce ve sonra'},
+  {k:'breakOnDay',t:'bool',l:'Yeni gün başlarken'},
   {k:'breakGapMinutes',t:'num',int:true,l:'İki geçiş reklamı arası en az süre',min:1,max:60,step:1,h:'dakika'},
   {k:'breaksPerHour',t:'num',int:true,l:'Saatte en fazla geçiş reklamı',min:0,max:30,step:1},
   {k:'breakFirstLevel',t:'num',int:true,l:'İlk reklamın çıkacağı seviye',min:1,max:40,step:1},
