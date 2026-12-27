@@ -3,10 +3,476 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<script>if(location.protocol==='http:'&&location.hostname.endsWith('studioservegames.com'))location.replace('https://studioservegames.com/admin/')</script>
 <title>Yönetim paneli · Serve Games</title>
-<meta http-equiv="refresh" content="0;url=https://msgamesstudio.github.io/admin/">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="icon" href="../assets/logo.svg?v=4" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css?v=5">
+<style>
+ .panel{padding:36px 0 120px}
+ .login{max-width:520px;background:var(--card);border-radius:16px;padding:30px;border:2px solid var(--edge)}
+ label.f{display:block;font-weight:800;margin:14px 0 6px}
+ input[type=text],input[type=password],input[type=number],textarea{width:100%;padding:11px 12px;border:2px solid var(--edge);border-radius:10px;font:inherit;background:var(--night);color:var(--cream)}
+ textarea{min-height:84px;resize:vertical}
+ .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+ fieldset{border:0;background:var(--card);border-radius:16px;padding:22px 24px 26px;margin:0 0 22px;border:2px solid var(--edge)}
+ legend{font-family:var(--f-display);font-weight:800;font-size:1.35rem;padding:0;float:left;width:100%;margin-bottom:4px}
+ fieldset>p.muted{clear:both;margin-bottom:6px}
+ fieldset.warn{border-color:var(--brick)}
+ .fld{display:flex;flex-direction:column}
+ .fld .row{display:flex;gap:8px;align-items:center}
+ .fld .row input{flex:1}
+ .fld small{color:var(--soft);font-size:.88rem;line-height:1.4;margin-top:5px}
+ .fld.changed input,.fld.changed textarea{border-color:var(--line);background:#2e2a55}
+ .reset{border:0;background:none;color:var(--line);font-weight:800;cursor:pointer;font-size:.85rem;padding:4px}
+ .chk{display:flex;gap:10px;align-items:center;font-weight:800;margin-top:6px}
+ .chk input{width:22px;height:22px}
+ .bar{position:fixed;left:0;right:0;bottom:0;background:#0f1031;color:#fff;padding:14px 0;z-index:6}
+ .bar .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .msg{padding:12px 16px;border-radius:10px;font-weight:700;margin:14px 0}
+ .msg.ok{background:#d9f5dc;color:#1f6b2a}.msg.err{background:#ffe1dc;color:#8a2416}.msg.info{background:#e3efff;color:#1d3f73}
+ .hidden{display:none!important}
+ .topline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+ .btn.small{padding:9px 14px;font-size:.92rem}
+ .games.views{margin:14px 0 18px}
+ .views button{padding:8px 16px}
+ .box{background:var(--card);border-radius:16px;border:2px solid var(--edge);padding:22px 24px;margin:0 0 22px}
+ .box h2{font-size:1.35rem;margin:0 0 6px}
+ .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 18px}
+ .cards div{background:var(--card);border:2px solid var(--edge);border-radius:14px;padding:12px 16px}
+ .cards small{display:block;color:var(--soft)}.cards b{font-size:1.35rem}
+ .find{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.find input{flex:1;min-width:220px}
+ .scroll{overflow:auto;border:2px solid var(--edge);border-radius:14px;background:var(--card);max-height:620px}
+ table.pl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:900px}
+ table.pl th{position:sticky;top:0;background:#0f1031;color:#fff;text-align:right;font-size:.88rem;padding:0;z-index:1}
+ table.pl th button{all:unset;cursor:pointer;padding:11px 10px;display:block;width:100%;box-sizing:border-box;font-weight:800}
+ table.pl th button:focus-visible{outline:3px solid var(--line);outline-offset:-3px}
+ table.pl td{padding:9px 10px;border-top:1px solid var(--edge);text-align:right;white-space:nowrap}
+ table.pl .l{text-align:left}table.pl td small{color:var(--soft);display:block}
+ table.pl tbody tr{cursor:pointer}table.pl tbody tr.on{background:#2e2a55}
+ table.pl input{width:20px;height:20px;vertical-align:middle}
+ .give .btn{justify-content:center}.give{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end}
+ select{width:100%;padding:11px 12px;border:2px solid var(--edge);border-radius:10px;font:inherit;background:var(--night);color:var(--cream)}
+ .tag{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:800;font-size:.85rem;background:#3b3566}.tag.ok{background:#1f6b2a;color:#fff}
+ .games{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+ .games button{border:2px solid var(--edge);background:var(--card);color:var(--cream);border-radius:12px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer}
+ .games button[aria-pressed=true]{background:var(--line);border-color:var(--line);color:var(--dark)}
+</style>
 </head>
-<body><main class="page"><div class="wrap"><p><a class="btn" href="https://msgamesstudio.github.io/admin/">Yönetim panelini aç</a></p></div></main></body>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="/" aria-label="Serve Games ana sayfa">
+   <img src="../assets/serve.svg" alt="" width="24" height="33">
+   <span>Serve Games</span>
+  </a>
+ <nav class="nav"><a href="/">Siteye dön</a></nav>
+</div></header>
+
+<main class="panel"><div class="wrap">
+ <h1 style="font-size:2.4rem">Yönetim paneli</h1>
+
+ <!-- two doors: players need the e-mail account only, game settings need the GitHub key -->
+ <div class="games" id="doors" style="margin-bottom:18px" role="group" aria-label="Ne yapmak istiyorsun?"><button type="button" id="dPeople" aria-pressed="false">Car Dealer oyuncuları</button><button type="button" id="dSet" aria-pressed="false">Oyun ayarları</button></div>
+
+ <!-- login -->
+ <section id="loginBox" class="login hidden" style="padding:30px">
+  <h2 style="font-size:1.5rem">Oyun ayarlarına giriş</h2>
+  <p>Panel, oyun ayarlarını GitHub'daki <code>config</code> klasörüne kaydeder. Giriş için GitHub'da oluşturduğun erişim anahtarını (token) yapıştır. Anahtar sadece bu tarayıcıda kalır, başka hiçbir yere gönderilmez.</p>
+  <label class="f" for="tok">GitHub erişim anahtarı</label>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+  <label class="chk"><input type="checkbox" id="remember"> Bu cihazda hatırla</label>
+  <p class="muted" style="margin-top:6px">Ortak kullanılan bir bilgisayardaysan işaretleme.</p>
+  <button class="btn" id="loginBtn" style="margin-top:8px">Giriş yap</button>
+  <div id="loginMsg"></div>
+ </section>
+
+ <!-- editor -->
+ <section id="editor" class="hidden">
+  <div class="topline">
+   <p class="muted" id="meta" style="margin:0"></p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn ghost small" id="reloadBtn">Yeniden yükle</button>
+    <button class="btn ghost small" id="logoutBtn">Çıkış yap</button>
+   </div>
+  </div>
+  <div class="games" id="games" role="group" aria-label="Oyun seç"></div>
+  <div class="games views hidden" id="views" role="group" aria-label="Bölüm seç"><button type="button" id="vSet" aria-pressed="true">Ayarlar</button><button type="button" id="vPeople" aria-pressed="false">Oyuncular</button></div>
+  <div class="msg info" id="gameInfo"></div>
+  <div id="form"></div>
+ </section>
+ <div id="people" class="hidden"></div>
+</div></main>
+
+<div class="bar hidden" id="bar"><div class="wrap">
+ <span id="dirty">Değişiklik yok</span>
+ <div style="display:flex;gap:10px">
+  <button class="btn ghost small" id="discardBtn">Değişiklikleri geri al</button>
+  <button class="btn small" id="saveBtn">Kaydet ve yayınla</button>
+ </div>
+</div></div>
+
+<script>
+// ---- repository settings (change here if the organization or repo name changes) ----
+const OWNER='msgamesstudio', REPO='msgamesstudio.github.io', BRANCH='main';
+// The games on the App Store read their settings from this address, so the files stay there.
+const SETTINGS='https://msgamesstudio.github.io/';
+
+const BM_SECTIONS=[
+ {id:'update',title:'Zorunlu güncelleme',warn:true,desc:'Oyuncu oyunu açtığında sürümünü buradaki numarayla karşılaştırır. Dikkatli kullan: en düşük sürümü App Store\'da henüz yayınlanmamış bir sürüme yükseltirsen kimse oyuna giremez.',fields:[
+  {k:'minVersion',t:'version',l:'En düşük sürüm (zorunlu)',h:'Bundan eski sürümdeki oyuncular "Güncelleme gerekli" ekranını görür ve güncellemeden oynayamaz. Örnek: 1.1'},
+  {k:'latestVersion',t:'version',l:'En yeni sürüm (öneri)',h:'Bundan eski sürümdeki oyunculara kapatılabilir bir "Yeni sürüm hazır" bildirimi gösterilir.'},
+  {k:'forceTitle',t:'text',l:'Zorunlu güncelleme başlığı'},
+  {k:'forceMessage',t:'textarea',l:'Zorunlu güncelleme mesajı'},
+  {k:'softMessage',t:'textarea',l:'Öneri bildirimi mesajı'},
+  {k:'appStoreUrl',t:'text',l:'App Store bağlantısı',h:'Güncelle düğmesi bu adresi açar.'}
+ ]},
+ {id:'economy',title:'Ekonomi ve zorluk',desc:'Çarpanlarda 1 = bugünkü değer. 1,2 yüzde 20 fazla, 0,8 yüzde 20 az demek.',fields:[
+  {k:'incomeMul',t:'num',l:'Kazanç çarpanı',min:.2,max:5,step:.05,h:'Odaların kira geliri.'},
+  {k:'costMul',t:'num',l:'Oyun zorluğu (fiyat çarpanı)',min:.2,max:5,step:.05,h:'Oda, kat ve asansör fiyatları. Yükseltirsen oyun zorlaşır.'},
+  {k:'xpMul',t:'num',l:'Seviye atlama zorluğu (XP çarpanı)',min:.2,max:5,step:.05,h:'Bir sonraki seviye için gereken XP. Yükseltirsen seviye atlamak zorlaşır.'},
+  {k:'buildTimeMul',t:'num',l:'İnşaat süresi çarpanı',min:.1,max:5,step:.05,h:'Oda, kat, asansör ve güneş paneli kurulum süreleri.'},
+  {k:'levelCoinsMul',t:'num',l:'Seviye atlama altın ödülü çarpanı',min:0,max:10,step:.1},
+  {k:'startCoins',t:'num',l:'Başlangıç altını',min:0,max:1000000,step:100,h:'Sadece yeni başlayan oyuncular için.'},
+  {k:'startGems',t:'num',l:'Başlangıç elması',min:0,max:1000,step:1,h:'Sadece yeni başlayan oyuncular için.'},
+  {k:'levelGemsEarly',t:'num',l:'Seviye başına elmas (1–10. seviye)',min:0,max:50,step:1},
+  {k:'levelGemsLate',t:'num',l:'Seviye başına elmas (11. seviyeden sonra)',min:0,max:50,step:1}
+ ]},
+ {id:'gemPrices',title:'Elmas fiyatları (oyun içi mağaza)',desc:'Elmasla alınan şeylerin bedeli. Gerçek parayla satılan paketlerin fiyatları (₺) Apple kuralı gereği sadece App Store Connect\'ten değişir.',fields:[
+  {k:'speedupMul',t:'num',l:'Hızlandırma elmas çarpanı',min:.1,max:5,step:.05,h:'İnşaatı elmasla bitirmenin maliyeti. 0,5 = yarı fiyat.'},
+  {k:'hireBuilder2h',t:'num',l:'2 saatlik usta kiralama',min:1,max:500,step:1,h:'elmas'},
+  {k:'goldPack1',t:'num',l:'Altın paketi 1 (+400 bin)',min:1,max:2000,step:1,h:'elmas'},
+  {k:'goldPack2',t:'num',l:'Altın paketi 2 (+800 bin)',min:1,max:2000,step:1,h:'elmas'},
+  {k:'goldPack3',t:'num',l:'Altın paketi 3 (+1,6 milyon)',min:1,max:2000,step:1,h:'elmas'},
+  {k:'boostX2',t:'num',l:'Gelir ×2 · 20 dk',min:1,max:2000,step:1,h:'elmas'},
+  {k:'boostX5',t:'num',l:'Gelir ×5 · 5 dk',min:1,max:2000,step:1,h:'elmas'}
+ ]},
+ {id:'ads',title:'Reklamlar',desc:'Geçiş reklamları sadece doğal molalarda çıkar (seviye atlama, inşaat başlatma, oyuna geri dönüş). Reklamsız paketi alan oyuncular hiç görmez.',fields:[
+  {k:'interstitialEnabled',t:'bool',l:'Geçiş reklamları açık'},
+  {k:'firstAdLevel',t:'num',l:'İlk reklamın çıkacağı seviye',min:1,max:40,step:1,h:'Oyuncu bu seviyeye gelmeden hiç geçiş reklamı görmez.'},
+  {k:'firstAdMinutes',t:'num',l:'Oyun açıldıktan sonra reklamsız süre',min:0,max:120,step:1,h:'dakika'},
+  {k:'minGapMinutes',t:'num',l:'İki geçiş reklamı arası en az süre',min:1,max:240,step:1,h:'dakika'},
+  {k:'afterRewardedMinutes',t:'num',l:'Ödüllü reklamdan sonra bekleme',min:0,max:240,step:1,h:'dakika. Oyuncu ödüllü reklam izlediyse bu süre boyunca geçiş reklamı çıkmaz.'},
+  {k:'maxPerHour',t:'num',l:'Saatte en fazla geçiş reklamı',min:0,max:20,step:1},
+  {k:'everyBuilds',t:'num',l:'Kaç inşaatta bir reklam',min:1,max:50,step:1,h:'İnşaat başlatınca çıkan reklamlar için.'}
+ ]},
+ {id:'announcement',title:'Duyuru',desc:'Oyunculara oyun açılışında bir kez gösterilen kısa mesaj. Yeni bir duyuru için kimliği değiştir; aynı kimlikli duyuru bir oyuncuya bir kez gösterilir.',fields:[
+  {k:'enabled',t:'bool',l:'Duyuru açık'},
+  {k:'id',t:'text',l:'Duyuru kimliği',h:'Örnek: yilbasi-2026'},
+  {k:'title',t:'text',l:'Başlık'},
+  {k:'text',t:'textarea',l:'Mesaj'}
+ ]}
+];
+const CD_SECTIONS=[
+ {id:'ads',title:'AdMob ve reklamlar',desc:'Ödüllü reklamı oyuncu kendi isteğiyle açar. Buradaki her şey App Store güncellemesi olmadan değişir. AdMob uygulama kimliği (~ işaretli olan) burada değildir, o uygulamanın içine gömülür.',fields:[
+  {k:'enabled',t:'bool',l:'Gerçek reklamlar açık (hepsi)'},
+  {k:'rewardedUnit',t:'unit',l:'Ödüllü reklam birimi kimliği',h:'AdMob → Reklam birimleri → Ödüllü. Örnek: ca-app-pub-2508781860844201/1234567890. Boşsa gerçek reklam çıkmaz, oyun 8 saniyelik kendi tanıtımını gösterir.'},
+  {k:'gemsPerAd',t:'num',int:true,l:'Bir elmas reklamı kaç elmas verir',min:1,max:20,step:1},
+  {k:'gemAdsPerDay',t:'num',int:true,l:'Elmas reklamı (oyun günü başına)',min:0,max:20,step:1},
+  {k:'gemAdsPerRealDay',t:'num',int:true,l:'Elmas reklamı (gerçek gün başına)',min:0,max:20,step:1,h:'Oyuncu oyun gününü art arda bitirse de bu sayıyı geçemez.'},
+  {k:'sponsorAdsPerDay',t:'num',int:true,l:'Sponsor reklamı (oyun günü başına)',min:0,max:20,step:1,h:'Oyun parası verir.'},
+  {k:'sponsorAdsPerDayVip',t:'num',int:true,l:'Sponsor reklamı, VIP oyuncular',min:5,max:20,step:1,h:'VIP paketinde 5 hak satılıyor, daha aza inemez.'},
+  {k:'towAdsPerDay',t:'num',int:true,l:'Reklamla araç getirme (oyun günü başına)',min:0,max:20,step:1},
+  {k:'saleAdsPerDay',t:'num',int:true,l:'Satış primi reklamı (oyun günü başına)',min:0,max:20,step:1,h:'Araç satınca %5 ek para teklif eder.'},
+  {k:'listingAdsPerDay',t:'num',int:true,l:'Reklamla yeni ilanlar (oyun günü başına)',min:0,max:20,step:1,h:'30 elmas yerine.'},
+  {k:'retryAdsPerDay',t:'num',int:true,l:'Reklamla pazarlığı yeniden açma (oyun günü başına)',min:0,max:20,step:1,h:'20 elmas yerine.'},
+  {k:'promoAdsPerDay',t:'num',int:true,l:'Reklamla satış kampanyası (oyun günü başına)',min:0,max:20,step:1,h:'50 elmas yerine.'},
+  {k:'auctionAdsPerDay',t:'num',int:true,l:'Reklamla müzayede bileti (oyun günü başına)',min:0,max:20,step:1,h:'50 elmas yerine.'}
+ ]},
+ {id:'ads',title:'Geçiş reklamları',desc:'Kendiliğinden çıkan tam ekran reklam. Yalnızca gün bitince, yarış sonunda ve alım satım tamamlanınca çıkar. Başlangıç, Kurucu veya VIP paketini alan oyuncu hiç görmez. Çok sık çıkarsa oyuncu oyunu siler, 2 dakikanın altına inme.',fields:[
+  {k:'breaksEnabled',t:'bool',l:'Geçiş reklamları açık'},
+  {k:'interstitialUnit',t:'unit',l:'Geçiş reklamı birimi kimliği',h:'AdMob → Reklam birimleri → Geçiş. Boşsa geçiş reklamı çıkmaz.'},
+  {k:'breakGapMinutes',t:'num',int:true,l:'İki geçiş reklamı arası en az süre',min:1,max:60,step:1,h:'dakika'},
+  {k:'breaksPerHour',t:'num',int:true,l:'Saatte en fazla geçiş reklamı',min:0,max:30,step:1},
+  {k:'breakFirstLevel',t:'num',int:true,l:'İlk reklamın çıkacağı seviye',min:1,max:40,step:1},
+  {k:'breakFirstMinutes',t:'num',int:true,l:'Oyun açıldıktan sonra reklamsız süre',min:0,max:60,step:1,h:'dakika'},
+  {k:'breakAfterVideoMinutes',t:'num',int:true,l:'Ödüllü reklamdan sonra bekleme',min:0,max:60,step:1,h:'dakika'}
+ ]},
+ {id:'online',title:'Online kulüp (Firebase)',desc:'Arkadaşlar, davet ve haftanın listesi. İki değer de Firebase konsolunda, Proje ayarları → iOS uygulaması → GoogleService-Info.plist dosyasının içindedir. Boşsa bu ekranlar oyunda görünmez.',fields:[
+  {k:'enabled',t:'bool',l:'Online kulüp açık'},
+  {k:'apiKey',t:'check',l:'API_KEY',re:'^AIza[0-9A-Za-z_-]{35}$',bad:'AIza ile başlar ve 39 karakterdir.'},
+  {k:'database',t:'check',l:'DATABASE_URL',re:'^https://[a-z0-9-]+\\.(firebaseio\\.com|[a-z0-9-]+\\.firebasedatabase\\.app)/?$',bad:'https:// ile başlar, firebasedatabase.app veya firebaseio.com ile biter.'},
+  {k:'weekPrize',t:'num',int:true,l:'Haftanın birincisine elmas',min:5,max:500,step:1}
+ ]},
+ {id:'gifts',title:'Küçük hediyeler (elmas)',desc:'0 yazarsan o hediye verilmez.',fields:[
+  {k:'share',t:'num',int:true,l:'Galerini paylaşma',min:0,max:100,step:1},
+  {k:'shareEveryDays',t:'num',int:true,l:'Paylaşım hediyesi kaç günde bir',min:1,max:30,step:1,h:'1 = her gün, 7 = haftada bir.'},
+  {k:'inviteHost',t:'num',int:true,l:'Davet edene',min:0,max:100,step:1,h:'Gelen oyuncu 3. seviyeye ulaşınca. Bir oyuncu en çok 20 davetten alır.'},
+  {k:'inviteGuest',t:'num',int:true,l:'Davetle gelene',min:0,max:100,step:1},
+  {k:'visitPage',t:'num',int:true,l:'Sosyal sayfa ziyareti',min:0,max:100,step:1,h:'Her sayfa için bir kez.'}
+ ]},
+ {id:'links',title:'Sosyal sayfalar ve bağlantılar',desc:'Boş bıraktığın sosyal sayfa oyunda görünmez.',fields:[
+  {k:'instagram',t:'check',l:'Instagram',re:'^https://(www\\.)?instagram\\.com/\\S+$',bad:'https://www.instagram.com/ ile başlamalı.'},
+  {k:'facebook',t:'check',l:'Facebook',re:'^https://(www\\.)?facebook\\.com/\\S+$',bad:'https://www.facebook.com/ ile başlamalı.'},
+  {k:'x',t:'check',l:'X (Twitter)',re:'^https://(x|twitter)\\.com/\\S+$',bad:'https://x.com/ ile başlamalı.'},
+  {k:'tiktok',t:'check',l:'TikTok',re:'^https://(www\\.)?tiktok\\.com/\\S+$',bad:'https://www.tiktok.com/ ile başlamalı.'},
+  {k:'share',t:'check',l:'Paylaşım bağlantısı',re:'^https://[^/\\s]+\\.[^/\\s]+(/\\S*)?$',bad:'https:// ile başlayan bir adres olmalı.',h:'Oyuncu galerisini paylaşınca eklenen adres. Oyun yayına girince App Store adresini yaz.'},
+  {k:'privacy',t:'check',need:true,l:'Gizlilik politikası adresi',re:'^https://[^/\\s]+\\.[^/\\s]+(/\\S*)?$',bad:'https:// ile başlayan bir adres olmalı.',h:'Site adresi değişirse buradan değiştir. Boş bırakılamaz.'},
+  {k:'support',t:'check',need:true,l:'Destek sayfası adresi',re:'^https://[^/\\s]+\\.[^/\\s]+(/\\S*)?$',bad:'https:// ile başlayan bir adres olmalı.',h:'Boş bırakılamaz.'}
+ ]}
+];
+const GAMES={
+ bm:{name:'Building Manager',path:'config/buildingmanager.json',sections:BM_SECTIONS,info:'Kaydettiğin ayarlar oyunculara en geç 10–15 dakika içinde ulaşır. Oyun, ayarları her açılışta ve her 30 dakikada bir kontrol eder. Building Manager 1.1 ve sonraki sürümlerde çalışır.'},
+ cd:{name:'Car Dealer 3D',path:'config/cardealer.json',sections:CD_SECTIONS,info:'Kaydettiğin ayarlar oyunculara en geç 10–15 dakika içinde ulaşır. Oyun, ayarları açılışta ve sonrasında en sık 30 dakikada bir kontrol eder. İnternet yoksa son bilinen ayarlar geçerlidir.'}
+};
+let game='bm',SECTIONS=BM_SECTIONS;
+try{if(GAMES[localStorage.getItem('ms_admin_game')])game=localStorage.getItem('ms_admin_game')}catch(e){}
+SECTIONS=GAMES[game].sections;
+
+const $=id=>document.getElementById(id);
+let token='',sha='',orig=null,cur=null,open=null; // open: the public config, enough to reach the player list without the GitHub key
+
+function b64dec(s){const bin=atob(s.replace(/\n/g,''));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+function b64enc(str){const bytes=new TextEncoder().encode(str);let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin)}
+function api(method,body){return fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${GAMES[game].path}`+(method==='GET'?`?ref=${BRANCH}&t=${Date.now()}`:''),{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined})}
+function msg(el,type,text){el.innerHTML='<div class="msg '+type+'"></div>';el.firstChild.textContent=text}
+function verOk(v){return /^\d+(\.\d+){0,2}$/.test(String(v).trim())}
+
+async function load(){
+ const r=await api('GET');
+ if(r.status===401||r.status===403)throw new Error('Anahtar geçersiz ya da bu depoya yazma izni yok. GitHub\'da anahtarın "Contents: Read and write" iznine sahip olduğunu kontrol et.');
+ if(r.status===404)throw new Error(`Ayar dosyası bulunamadı: ${OWNER}/${REPO}/${GAMES[game].path}. Depo adını ve dosyanın yüklendiğini kontrol et.`);
+ if(!r.ok)throw new Error('GitHub yanıt vermedi (hata '+r.status+'). Biraz sonra tekrar dene.');
+ const j=await r.json();sha=j.sha;orig=JSON.parse(b64dec(j.content));cur=JSON.parse(JSON.stringify(orig));
+ $('meta').textContent='Son kayıt: '+(orig.updatedAt?new Date(orig.updatedAt).toLocaleString('tr-TR'):'bilinmiyor');
+ render();
+}
+
+function render(){
+ const gs=$('games');gs.innerHTML='';
+ for(const k in GAMES){const b=document.createElement('button');b.type='button';b.textContent=GAMES[k].name;b.setAttribute('aria-pressed',String(k===game));b.onclick=()=>pickGame(k);gs.appendChild(b)}
+ $('gameInfo').textContent=GAMES[game].info;$('views').classList.toggle('hidden',game!=='cd');if(game!=='cd')People.show(false);
+ const f=$('form');f.innerHTML='';
+ for(const s of SECTIONS){
+  const fs=document.createElement('fieldset');if(s.warn)fs.className='warn';
+  fs.innerHTML='<legend></legend><p class="muted"></p><div class="grid"></div>';
+  fs.querySelector('legend').textContent=s.title;fs.querySelector('p').textContent=s.desc;
+  const g=fs.querySelector('.grid');
+  for(const d of s.fields){
+   const id=s.id+'.'+d.k,box=document.createElement('div');box.className='fld';box.dataset.id=id;
+   const v=cur[s.id][d.k];
+   if(d.t==='bool'){
+    box.innerHTML='<label class="chk"><input type="checkbox"> <span></span></label>';
+    box.querySelector('span').textContent=d.l;const inp=box.querySelector('input');inp.checked=!!v;
+    inp.onchange=()=>{cur[s.id][d.k]=inp.checked;mark()};
+   }else{
+    const tag=d.t==='textarea'?'textarea':'input';
+    box.innerHTML='<label class="f"></label><div class="row"><'+tag+'></'+tag+'><button class="reset" type="button" title="Kayıtlı değere dön">Geri al</button></div>'+(d.h?'<small></small>':'');
+    const lab=box.querySelector('label'),inp=box.querySelector(tag);lab.textContent=d.l;lab.htmlFor=inp.id='i_'+id.replace('.','_');
+    if(d.h)box.querySelector('small').textContent=d.h+(d.t==='num'?` · izin verilen: ${d.min}–${d.max}`:'');
+    if(tag==='input'){inp.type=d.t==='num'?'number':'text';if(d.t==='num'){inp.min=d.min;inp.max=d.max;inp.step=d.step;inp.inputMode='decimal'}}
+    inp.value=v??'';
+    inp.oninput=()=>{cur[s.id][d.k]=d.t==='num'?(inp.value===''?'':Number(inp.value)):d.t==='unit'||d.t==='check'?inp.value.trim():inp.value;mark()};
+    box.querySelector('.reset').onclick=()=>{cur[s.id][d.k]=orig[s.id][d.k];inp.value=orig[s.id][d.k]??'';mark()};
+   }
+   g.appendChild(box);
+  }
+  f.appendChild(fs);
+ }
+ mark();
+}
+
+async function pickGame(k){
+ if(k===game)return;
+ if(changes().length&&!confirm('Kaydedilmemiş değişiklikler silinecek. Devam edilsin mi?'))return;
+ const old=game;game=k;SECTIONS=GAMES[k].sections;const a=$('alert');if(a)a.remove();
+ try{await load();try{localStorage.setItem('ms_admin_game',k)}catch(e){}}
+ catch(e){game=old;SECTIONS=GAMES[old].sections;alertBox('err',e.message)}
+}
+function changes(){const out=[];for(const s of SECTIONS)for(const d of s.fields){if(JSON.stringify(cur[s.id][d.k])!==JSON.stringify(orig[s.id][d.k]))out.push({s,d})}return out}
+function mark(){
+ const ch=changes();const ids=new Set(ch.map(c=>c.s.id+'.'+c.d.k));
+ document.querySelectorAll('.fld').forEach(b=>b.classList.toggle('changed',ids.has(b.dataset.id)));
+ $('dirty').textContent=ch.length?ch.length+' değişiklik kaydedilmedi':'Değişiklik yok';
+ $('saveBtn').disabled=!ch.length;$('discardBtn').disabled=!ch.length;
+}
+
+function validate(){
+ for(const s of SECTIONS)for(const d of s.fields){
+  const v=cur[s.id][d.k];
+  if(d.t==='num'&&(v===''||isNaN(v)||v<d.min||v>d.max))return `"${d.l}" ${d.min} ile ${d.max} arasında olmalı.`;
+  if(d.t==='num'&&d.int&&!Number.isInteger(v))return `"${d.l}" tam sayı olmalı.`;
+  if(d.t==='unit'&&v&&!/^ca-app-pub-2508781860844201\/\d{10}$/.test(v))return `"${d.l}" ca-app-pub-2508781860844201/ ile başlamalı ve 10 rakamla bitmeli. İçinde ~ olan kimlik uygulama kimliğidir, buraya yazılmaz.`;
+  if(d.need&&!v)return `"${d.l}" boş bırakılamaz.`;
+  if(d.t==='check'&&v&&!new RegExp(d.re).test(v))return `"${d.l}" geçerli değil: ${d.bad}`;
+  if(d.t==='version'&&!verOk(v))return `"${d.l}" 1.1 veya 1.2.3 biçiminde olmalı.`;
+ }
+ return '';
+}
+function cmpVer(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0}
+
+async function save(){
+ const err=validate();const box=document.createElement('div');
+ if(err){alertBox('err',err);return}
+ if(cur.update&&cmpVer(cur.update.minVersion,orig.update.minVersion)>0&&!confirm(`En düşük sürümü ${cur.update.minVersion} yapıyorsun. ${cur.update.minVersion} sürümü App Store'da yayında değilse kimse oyuna giremez. Devam edilsin mi?`))return;
+ cur.updatedAt=new Date().toISOString();
+ $('saveBtn').disabled=true;$('saveBtn').textContent='Kaydediliyor…';
+ try{
+  const r=await api('PUT',{message:'Panel: '+GAMES[game].name+' ayarları güncellendi',content:b64enc(JSON.stringify(cur,null,2)+'\n'),sha,branch:BRANCH});
+  if(r.status===409)throw new Error('Dosya bu arada başka bir yerden değişmiş. "Yeniden yükle"ye basıp değişikliklerini tekrar yap.');
+  if(!r.ok)throw new Error('Kaydedilemedi (hata '+r.status+'). Anahtarın yazma izni olduğunu kontrol et.');
+  const j=await r.json();sha=j.content.sha;orig=JSON.parse(JSON.stringify(cur));
+  $('meta').textContent='Son kayıt: '+new Date(cur.updatedAt).toLocaleString('tr-TR');render();
+  alertBox('ok','Kaydedildi ve yayınlandı. Oyuncular yeni ayarları 10–15 dakika içinde alır.');
+ }catch(e){alertBox('err',e.message)}
+ finally{$('saveBtn').textContent='Kaydet ve yayınla';mark()}
+}
+function alertBox(type,text){let a=$('alert');if(!a){a=document.createElement('div');a.id='alert';$('editor').insertBefore(a,$('form'))}msg(a,type,text);a.scrollIntoView({block:'center',behavior:'smooth'})}
+
+async function login(t){
+ token=t.trim();if(!token){msg($('loginMsg'),'err','Anahtar boş olamaz.');return}
+ $('loginBtn').disabled=true;$('loginBtn').textContent='Kontrol ediliyor…';
+ try{await load();
+  if($('remember').checked)localStorage.setItem('ms_admin_tok',token);else sessionStorage.setItem('ms_admin_tok',token);
+  $('doors').classList.add('hidden');$('loginBox').classList.add('hidden');$('editor').classList.remove('hidden');$('bar').classList.remove('hidden');
+ }catch(e){msg($('loginMsg'),'err',e.message);token=''}
+ finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Giriş yap'}
+}
+$('loginBtn').onclick=()=>login($('tok').value);
+$('tok').onkeydown=e=>{if(e.key==='Enter')login($('tok').value)};
+$('saveBtn').onclick=save;
+$('discardBtn').onclick=()=>{cur=JSON.parse(JSON.stringify(orig));render()};
+$('reloadBtn').onclick=async()=>{try{await load();alertBox('info','Kayıtlı ayarlar yeniden yüklendi.')}catch(e){alertBox('err',e.message)}};
+$('logoutBtn').onclick=()=>{People.forget();localStorage.removeItem('ms_admin_tok');sessionStorage.removeItem('ms_admin_tok');location.reload()};
+// ---- players of Car Dealer 3D: Firebase, read and written with the manager's own account. The rules on the server decide what is allowed.
+const People=(()=>{
+ const first=['Hızlı','Usta','Cesur','Sakin','Parlak','Çelik','Altın','Gümüş','Mavi','Kızıl','Şanslı','Güçlü','Neşeli','Turbo','Yıldız','Fırtına','Gizemli','Efsane','Çevik','Kararlı','Rüzgârlı','Tatlı','Keskin','Büyük'];
+ const second=['Kartal','Aslan','Şahin','Tilki','Kaplan','Kurt','Panter','Yunus','Pilot','Galerici','Şoför','Tamirci','Piston','Vites','Motor','Direksiyon','Baykuş','Leopar','Koçbaşı','Kaptan','Atmaca','Bizon','Kunduz','Çaylak'];
+ const nameOf=n=>(first[n%64]||first[0])+' '+(second[Math.floor(n/64)%64]||second[0])+' '+Math.floor(n/4096)%100;
+ const reasons=['Hediye','Teşekkür hediyesi','Sorun için telafi','Etkinlik ödülü'],KEY='ms_admin_people',LIMIT=500,GEMS=20000,CASH=1e7;
+ const num=n=>Math.round(n||0).toLocaleString('tr-TR'),usd=n=>'$'+Math.round(n||0).toLocaleString('en-US');
+ const ago=t=>{const m=Math.max(0,(Date.now()-t)/6e4);return !t?'—':m<2?'şimdi':m<60?Math.floor(m)+' dk önce':m<1440?Math.floor(m/60)+' sa önce':m<43200?Math.floor(m/1440)+' gün önce':new Date(t).toLocaleDateString('tr-TR')};
+ const week=()=>Math.floor((Date.now()+27e7)/6048e5);
+ let pass=null,on=false,stay=false,rows=[],gifts=[],picked=new Set(),sort=['t',-1],find='',note=null,busy=false;
+ const link=()=>orig?.online||open?.online||{},base=()=>String(link().database||'').replace(/\/$/,''),key=()=>link().apiKey||'';
+ const E=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const [k,v] of Object.entries(props))if(k==='class')e.className=v;else if(k.startsWith('on')||k in e)e[k]=v;else e.setAttribute(k,v);e.append(...kids.filter(k=>k!=null));return e};
+ const keep=v=>{try{const box=stay||localStorage.getItem(KEY)||localStorage.getItem('ms_admin_tok')?localStorage:sessionStorage;localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);if(v)box.setItem(KEY,v)}catch(e){}};
+ const kept=()=>{try{return localStorage.getItem(KEY)||sessionStorage.getItem(KEY)||''}catch(e){return ''}};
+ const why=c=>/INVALID_LOGIN|INVALID_PASSWORD|EMAIL_NOT_FOUND|INVALID_EMAIL/.test(c)?'E-posta veya şifre yanlış.':/NOT_ALLOWED|PASSWORD_LOGIN_DISABLED|CONFIGURATION_NOT_FOUND/.test(c)?'Firebase\'de e-posta ile giriş kapalı. Authentication → Oturum açma yöntemi → E-posta/Şifre seçeneğini aç.':/TOO_MANY/.test(c)?'Çok fazla deneme yapıldı. Biraz sonra yeniden dene.':/API.?KEY/i.test(c)?'API_KEY kabul edilmedi. Ayarlar → Online kulüp bölümünü kontrol et.':/DISABLED/.test(c)?'Bu hesap kapatılmış.':'Giriş yapılamadı ('+c+').';
+ async function post(url,body){
+  let r;try{r=await fetch(url+'?key='+encodeURIComponent(key()),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){throw new Error('Firebase\'e ulaşılamadı. İnternet bağlantını kontrol et.')}
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(why(j.error?.message||String(r.status)));return j
+ }
+ async function enter(email,password){
+  const j=await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword',{email,password,returnSecureToken:true});
+  pass={id:j.idToken,uid:j.localId,refresh:j.refreshToken,until:Date.now()+(+j.expiresIn||3600)*1000-3e5};keep(pass.refresh)
+ }
+ async function renew(refresh){
+  const j=await post('https://securetoken.googleapis.com/v1/token',{grant_type:'refresh_token',refresh_token:refresh});
+  pass={id:j.id_token,uid:j.user_id,refresh:j.refresh_token,until:Date.now()+(+j.expires_in||3600)*1000-3e5};keep(pass.refresh)
+ }
+ async function db(method,path,query={},body){
+  if(pass.until<Date.now())await renew(pass.refresh);
+  const q=new URLSearchParams({...query,auth:pass.id});let r;
+  try{r=await fetch(base()+'/'+path+'.json?'+q,{method,body:body===undefined?undefined:JSON.stringify(body)})}catch(e){throw new Error('Veritabanına ulaşılamadı. DATABASE_URL değerini ve internetini kontrol et.')}
+  if(r.status===401||r.status===403){const e=new Error('İzin yok');e.denied=true;throw e}
+  if(!r.ok)throw new Error('Veritabanı yanıt vermedi (hata '+r.status+').');return r.json()
+ }
+ const person=(id,p,s={},pts=0)=>({id,name:nameOf(p.n),code:p.c||'',lv:p.lv|0,w:p.w||0,m:s.m||0,e:s.e||0,g:s.g||0,s:s.s||0,d:s.d||0,p:pts,t:p.t||0});
+ async function read(){
+  let boss=false;try{boss=await db('GET','admins/'+pass.uid)===true}catch(e){if(!e.denied)throw e}
+  if(!boss){pass.stranger=true;return}
+  pass.stranger=false;
+  const last=k=>({orderBy:JSON.stringify(k),limitToLast:String(LIMIT)});
+  const [people,stats,points,given]=await Promise.all([db('GET','players',last('t')),db('GET','stats',last('t')),db('GET','weeks/'+week(),{orderBy:'"p"',limitToLast:'100'}),db('GET','grants')]);
+  rows=Object.entries(people||{}).map(([id,p])=>person(id,p,stats?.[id],points?.[id]?.p));
+  gifts=Object.entries(given||{}).flatMap(([uid,all])=>Object.entries(all).map(([id,g])=>({uid,id,...g}))).sort((a,b)=>b.t-a.t);
+  for(const id of [...picked])if(!rows.some(r=>r.id===id))picked.delete(id)
+ }
+ // A code that is not among the latest players is looked up on its own.
+ async function byCode(code){
+  const id=await db('GET','codes/'+code);if(!id)throw new Error('Bu kodla bir oyuncu bulunamadı.');
+  const [p,s]=await Promise.all([db('GET','players/'+id),db('GET','stats/'+id)]);if(!p)throw new Error('Bu oyuncu hesabını silmiş.');
+  if(!rows.some(r=>r.id===id))rows.push(person(id,p,s||{}))
+ }
+ async function run(f){if(busy)return;busy=true;note=null;draw();try{await f()}catch(e){note=['err',e.denied?'Bu işlem için izin yok. Firebase\'deki kuralların güncel olduğunu kontrol et.':e.message]}busy=false;draw()}
+ const shown=()=>{const q=find.trim().toLocaleLowerCase('tr-TR');return rows.filter(r=>!q||r.name.toLocaleLowerCase('tr-TR').includes(q)||r.code.toLowerCase().includes(find.trim().toLowerCase())).sort((a,b)=>{const [k,d]=sort,x=a[k],y=b[k];return (typeof x==='string'?x.localeCompare(y,'tr'):x-y)*d})};
+ const cols=[['name','Oyuncu'],['lv','Seviye'],['w','Galeri değeri'],['e','Toplam gelir'],['m','Kasadaki para'],['g','Elmas'],['s','Satılan araç'],['p','Haftalık puan'],['t','Son görülme']];
+ function table(){
+  const list=shown(),head=E('tr',{},E('th',{class:'l'},all(list)));
+  for(const [k,t] of cols)head.append(E('th',{class:k==='name'?'l':'','aria-sort':sort[0]===k?(sort[1]<0?'descending':'ascending'):'none'},E('button',{type:'button',onclick(){sort=[k,sort[0]===k?-sort[1]:k==='name'?1:-1];draw()}},t+(sort[0]===k?(sort[1]<0?' ↓':' ↑'):''))));
+  const body=E('tbody');
+  for(const r of list){
+   const flip=()=>{picked.has(r.id)?picked.delete(r.id):picked.add(r.id);draw()};
+   body.append(E('tr',{class:picked.has(r.id)?'on':'',onclick:flip},E('td',{class:'l'},E('input',{type:'checkbox',checked:picked.has(r.id),'aria-label':r.name+' seç',onclick(e){e.stopPropagation();flip()}})),
+    E('td',{class:'l'},E('b',{},r.name),E('small',{},r.code)),...[num(r.lv),usd(r.w),usd(r.e),usd(r.m),num(r.g),num(r.s),num(r.p),ago(r.t)].map(v=>E('td',{},v))))
+  }
+  return E('div',{class:'scroll',id:'plScroll'},E('table',{class:'pl'},E('thead',{},head),body))
+ }
+ const all=list=>E('input',{type:'checkbox','aria-label':'Görünenlerin hepsini seç',style:'margin:0 10px',checked:list.length>0&&list.every(r=>picked.has(r.id)),onclick(){const full=list.every(r=>picked.has(r.id));for(const r of list)full?picked.delete(r.id):picked.add(r.id);draw()}});
+ let form={g:'',m:'',r:0};
+ function giveBox(){
+  const who=rows.filter(r=>picked.has(r.id)),field=(k,label,most,hint)=>E('div',{},E('label',{class:'f',for:'gv_'+k},label),E('input',{type:'number',id:'gv_'+k,min:0,max:most,step:1,inputMode:'numeric',value:form[k],placeholder:'0',oninput(){form[k]=this.value}}),E('small',{class:'muted'},hint));
+  const pick=E('select',{id:'gv_r',onchange(){form.r=+this.value}},...reasons.map((t,i)=>E('option',{value:i,selected:i===form.r},t)));
+  return E('div',{class:'box'},E('h2',{},'Hediye gönder'),
+   E('p',{class:'muted'},who.length?who.length+' oyuncu seçili: '+who.slice(0,6).map(r=>r.name).join(', ')+(who.length>6?' ve '+(who.length-6)+' kişi daha':''):'Listeden bir veya birkaç oyuncu seç.'),
+   E('div',{class:'give'},field('g','Elmas',GEMS,'En çok '+num(GEMS)),field('m','Oyun parası ($)',CASH,'En çok '+usd(CASH)),E('div',{},E('label',{class:'f',for:'gv_r'},'Neden'),pick,E('small',{class:'muted'},'Oyuncu bunu görür')),
+    E('button',{class:'btn',type:'button',disabled:!who.length||busy,onclick:()=>send(who)},busy?'Bekle…':'Gönder')))
+ }
+ function send(who){
+  const amount=(v,most,label)=>{const n=v===''?0:Number(v);if(!Number.isInteger(n)||n<0||n>most)throw new Error(label+' 0 ile '+num(most)+' arasında tam sayı olmalı.');return n};
+  let g,m;try{g=amount(form.g,GEMS,'Elmas');m=amount(form.m,CASH,'Oyun parası');if(!g&&!m)throw new Error('Elmas veya oyun parası yaz.')}catch(e){note=['err',e.message];draw();return}
+  const what=[g?num(g)+' elmas':'',m?usd(m)+' oyun parası':''].filter(Boolean).join(' ve ');
+  if(!confirm((who.length===1?who[0].name:who.length+' oyuncunun her birine')+(who.length===1?' adlı oyuncuya ':' ')+what+' gönderilsin mi?'))return;
+  run(async()=>{
+   const stamp=Date.now().toString(36),change={};
+   for(const r of who)change['grants/'+r.id+'/'+stamp+Math.random().toString(36).slice(2,8).padEnd(6,'0')]={g,m,r:form.r,t:{'.sv':'timestamp'}};
+   await db('PATCH','',{},change);form={g:'',m:'',r:0};picked.clear();await read();
+   note=['ok',(who.length===1?who[0].name+' için ':who.length+' oyuncu için ')+what+' gönderildi. Oyuncu oyunu açınca veya en geç birkaç dakika içinde hesabına geçer.']
+  })
+ }
+ function history(){
+  if(!gifts.length)return null;
+  const name=id=>rows.find(r=>r.id===id)?.name||'Listede olmayan oyuncu',body=E('tbody');
+  for(const x of gifts.slice(0,50))body.append(E('tr',{style:'cursor:default'},E('td',{class:'l'},new Date(x.t).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'})),E('td',{class:'l'},E('b',{},name(x.uid))),E('td',{},x.g?num(x.g):'—'),E('td',{},x.m?usd(x.m):'—'),E('td',{class:'l'},reasons[x.r]||reasons[0]),
+   E('td',{class:'l'},x.ok?E('span',{class:'tag ok'},'Alındı · '+ago(x.ok)):E('span',{class:'tag'},'Bekliyor'),x.ok?null:E('button',{class:'reset',type:'button',disabled:busy,onclick:()=>{if(confirm('Bu hediye geri alınsın mı? Oyuncu henüz almadı.'))run(async()=>{try{await db('DELETE','grants/'+x.uid+'/'+x.id);note=['info','Hediye geri alındı.']}catch(e){if(!e.denied)throw e;note=['info','Oyuncu bu hediyeyi az önce almış, geri alınamadı.']}const n=note;await read();note=n})}},'Geri al'))));
+  return E('div',{class:'box'},E('h2',{},'Gönderilen hediyeler'),E('div',{class:'scroll',style:'max-height:340px'},E('table',{class:'pl',style:'min-width:760px'},E('thead',{},E('tr',{},...['Tarih','Oyuncu','Elmas','Oyun parası','Neden','Durum'].map((t,i)=>E('th',{class:i===2||i===3?'':'l',style:'padding:11px 10px'},t)))),body)))
+ }
+ function loginBox(){
+  const mail=E('input',{type:'text',id:'pMail',autocomplete:'username',inputMode:'email'}),word=E('input',{type:'password',id:'pWord',autocomplete:'current-password'}),hold=E('input',{type:'checkbox',id:'pStay',checked:stay,onchange(){stay=this.checked}});
+  return E('form',{class:'login',onsubmit(e){e.preventDefault();const a=mail.value.trim(),b=word.value;if(!a||!b){note=['err','E-posta ve şifreyi yaz.'];draw();return}run(async()=>{await enter(a,b);await read()})}},E('h2',{style:'font-size:1.5rem'},'Oyuncu listesine giriş'),E('p',{},'Firebase\'de açtığın yönetici hesabıyla gir. Oyuncu bilgileri yalnızca bu hesaba açılır.'),E('label',{class:'f',for:'pMail'},'E-posta'),mail,E('label',{class:'f',for:'pWord'},'Şifre'),word,E('label',{class:'chk'},hold,' Bu cihazda hatırla'),E('button',{class:'btn',type:'submit',disabled:busy,style:'margin-top:16px'},busy?'Bekle…':'Giriş yap'))
+ }
+ function draw(){
+  const box=$('people');if(!on)return;
+  const at=$('plScroll')?.scrollTop||0,left=$('plScroll')?.scrollLeft||0,typing=document.activeElement?.id==='plFind'?document.activeElement.selectionStart:-1,out=[];
+  if(note)out.push(E('div',{class:'msg '+note[0],role:'status'},note[1]));
+  if(!key()||!base())out.push(E('div',{class:'msg info'},'Oyuncu listesi Firebase bağlanınca açılır. Projedeki Firebase/KURULUM.md adımlarını bitir, sonra Ayarlar → Online kulüp bölümüne API_KEY ve DATABASE_URL değerlerini yazıp kaydet.'));
+  else if(!pass)out.push(loginBox());
+  else if(pass.stranger)out.push(E('div',{class:'box'},E('h2',{},'Bu hesap henüz yönetici değil'),E('p',{},'Firebase konsolu → Realtime Database → Veri sekmesinde admins adıyla bir satır aç. Altına aşağıdaki kimliği ekle, değerini true yap. Sonra Yenile\'ye bas.'),E('p',{},E('code',{},pass.uid)),E('div',{style:'display:flex;gap:10px;flex-wrap:wrap'},E('button',{class:'btn small',type:'button',onclick:()=>run(read)},busy?'Bekle…':'Yenile'),E('button',{class:'btn ghost small',type:'button',onclick:()=>{forget();draw()}},'Başka hesapla gir'))));
+  else{
+   const sum=k=>rows.reduce((n,r)=>n+r[k],0),day=rows.filter(r=>Date.now()-r.t<864e5).length;
+   out.push(E('div',{class:'cards'},...[['Oyuncu',num(rows.length)+(rows.length>=LIMIT?'+':'')],['Son 24 saatte oynayan',num(day)],['Satılan araç',num(sum('s'))],['Oyunculardaki elmas',num(sum('g'))]].map(([t,v])=>E('div',{},E('small',{},t),E('b',{},v)))));
+   out.push(E('div',{class:'find'},E('input',{type:'text',id:'plFind',value:find,placeholder:'Takma ad veya arkadaş kodu','aria-label':'Oyuncu ara',autocomplete:'off',oninput(){find=this.value;draw()},onkeydown(e){const c=find.trim().toUpperCase();if(e.key==='Enter'&&!shown().length&&/^[2-9A-HJKMNP-Z]{7}$/.test(c))run(()=>byCode(c))}}),E('button',{class:'btn ghost small',type:'button',onclick:()=>run(read)},busy?'Yükleniyor…':'Yenile'),E('button',{class:'btn ghost small',type:'button',onclick:()=>{forget();draw()}},'Listeden çık')));
+   out.push(rows.length?shown().length?table():E('div',{class:'msg info'},'Eşleşen oyuncu yok. Arkadaş kodunu tam yazıp Enter\'a basarsan bütün oyuncularda aranır.'):E('div',{class:'msg info'},'Henüz online kulübe katılan oyuncu yok.'));
+   out.push(E('p',{class:'muted',style:'margin:10px 0 22px'},'Oyunda Online → Katıl\'a dokunan oyuncular görünür. Para, gelir ve elmas oyuncunun telefonundan gelir, son görüldüğü andaki değerdir.'),giveBox(),history())
+  }
+  box.replaceChildren(...out.filter(Boolean));
+  if($('plScroll')){$('plScroll').scrollTop=at;$('plScroll').scrollLeft=left}
+  if(typing>=0&&$('plFind')){$('plFind').focus();$('plFind').setSelectionRange(typing,typing)}
+ }
+ function show(v){
+  on=v;$('people').classList.toggle('hidden',!v);$('form').classList.toggle('hidden',v);$('gameInfo').classList.toggle('hidden',v);$('bar').classList.toggle('hidden',v||$('editor').classList.contains('hidden'));$('alert')?.classList.toggle('hidden',v);
+  $('vSet').setAttribute('aria-pressed',String(!v));$('vPeople').setAttribute('aria-pressed',String(v));if(!v)return;
+  note=null;const old=kept();
+  if(!pass&&old&&key()&&base())run(async()=>{try{await renew(old)}catch(e){keep('');throw new Error('Yeniden giriş yapman gerekiyor.')}await read()});
+  else if(pass&&!pass.stranger)run(read);else draw()
+ }
+ function forget(){pass=null;stay=false;rows=[];gifts=[];picked.clear();note=null;keep('')}
+ return {show,forget}
+})();
+$('vSet').onclick=()=>People.show(false);$('vPeople').onclick=()=>People.show(true);
+window.addEventListener('beforeunload',e=>{if(orig&&changes().length){e.preventDefault();e.returnValue=''}});
+async function door(people){
+ $('dPeople').setAttribute('aria-pressed',String(people));$('dSet').setAttribute('aria-pressed',String(!people));$('loginBox').classList.toggle('hidden',people);
+ if(!people){People.show(false);return}
+ if(!open)try{const r=await fetch(SETTINGS+GAMES.cd.path+'?t='+Date.now());if(!r.ok)throw 0;open=await r.json()}catch(e){if($('dPeople').getAttribute('aria-pressed')==='true'){$('people').classList.remove('hidden');msg($('people'),'err','Bağlantı kurulamadı. İnternetini kontrol edip sayfayı yenile.')}return}
+ if($('dPeople').getAttribute('aria-pressed')==='true'&&$('editor').classList.contains('hidden'))People.show(true);
+}
+$('dPeople').onclick=()=>door(true);$('dSet').onclick=()=>door(false);
+let saved='';try{saved=localStorage.getItem('ms_admin_tok')||sessionStorage.getItem('ms_admin_tok')||''}catch(e){}
+if(saved){$('remember').checked=!!localStorage.getItem('ms_admin_tok');door(false);login(saved)}else door(true);
+</script>
+</body>
 </html>
