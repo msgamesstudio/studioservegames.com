@@ -2052,6 +2052,13 @@ function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"
 // Array order is the permanent save ID. Values in the last tuple are mm and thousandths.
 // L W H tyre radius, overhangs, clearance, hood, cowl, deck, glass/roof stations, roof width, flare, wrap.
 const tails=["block", "spear", "hook", "tower", "claw", "spear", "laser", "arrow", "jet", "rail", "arrow", "arc", "tower", "jet", "arc", "round", "cells", "spear", "laser", "tower", "blade", "round", "jet", "barrel", "rail", "spear", "block", "laser", "hook", "arrow", "tower", "block", "rail", "blade", "arrow", "round", "hook", "tower", "barrel", "cells", "rail", "arc", "block", "spear", "claw", "laser", "cells", "blade", "laser", "rail", "barrel", "round", "claw", "jet", "arrow", "tower", "block", "arc", "claw", "hook", "barrel", "spear", "rail", "claw", "laser", "laser", "blade", "laser", "tower", "laser", "arrow", "blade", "laser", "tower", "laser"];
+// The price of a car follows its power, so a weaker car is always cheaper than a stronger one. HP and showroom price in dollars.
+const powerPrices=[[80,10000],[110,13500],[150,19000],[200,28000],[250,40000],[300,54000],[400,88000],[500,140000],[600,215000],[700,325000],[800,470000],[900,650000],[1000,880000],[1120,1150000],[1250,1500000],[1360,1800000]];
+const priceFor=hp=>{
+ const i=Math.max(1,Math.min(powerPrices.length-1,powerPrices.findIndex(p=>p[0]>=hp))),[a,x]=powerPrices[i-1],[b,y]=powerPrices[i];
+ const price=x*Math.pow(y/x,(hp-a)/(b-a)),step=price<100000?100:price<1e6?500:1000;return Math.round(price/step)*step*25
+};
+// The third list, kept for the saves that bought cars with it.
 const dearer=was=>{
  const price=was*(2+Math.max(0,Math.min(1,Math.log(was/500000)/Math.log(30)))),step=price<1e6?12500:price<5e6?25000:price<2e7?125000:250000;
  return Math.round(price/step)*step
@@ -2134,8 +2141,8 @@ const models=[
  ["Voltis Kargo","Panelvan",2026,190,737500,1960,"C","#f4f7f8","Ticari","van","volt","bracket","cargo square",3,"EV",[4780,1920,1880,366,880,900,172,850,1040,1100,900,1500,4220,4500,850,28,64]],
  ["Arven Volta GT","Süper spor",2026,1360,16500000,1690,"X","#18d8bd","Spor","super","volt","blade","fast black ducts wing",8,"EV",[4780,2086,1118,382,1060,960,94,430,784,860,1180,2260,2660,3520,600,132,224]]
 ].map(([name,type,year,hp,was,kg,grade,color,category,kind,noseStyle,lights,flags,family,engine,mm],id)=>({
- // The list above holds the first prices. Showroom prices are twice as high for small cars and three times for the dearest.
- name,type,year,hp,was,base:dearer(was),kg,grade,color,category,kind,noseStyle,lights,family,engine,id,tailStyle:tails[id],
+ // The list above holds the second price list, today's price comes from the power.
+ name,type,year,hp,was,base:priceFor(hp),kg,grade,color,category,kind,noseStyle,lights,family,engine,id,tailStyle:tails[id],
  trim:flags.split(' '),dimensions:mm.map(n=>n/1000)
 }));
 // Die-cast proportions: oversized wheels and full hips, with a silhouette that belongs to each body type.
@@ -2236,16 +2243,16 @@ const DayTime=(()=>{
 "use strict";
 const shops=[
 ['Galeri','building','Park yerleri',[],[]],
-['Tamirhane','wrench','Onarım indirimi',[280000,680000,1550000],['Kapalı','%40','%58','%72']],
-['Oto yıkama','drop','Yıkama indirimi',[140000,340000,950000],['Kapalı','%60','%80','%100']],
-['Lastikçi','car','Lastik satış geliri',[380000,790000,1400000],['Kapalı','$224 / gün','$504 / gün','$1,008 / gün']]
+['Tamirhane','wrench','Onarım indirimi',[150000,680000,1550000],['Kapalı','%40','%58','%72']],
+['Oto yıkama','drop','Yıkama indirimi',[75000,340000,950000],['Kapalı','%60','%80','%100']],
+['Lastikçi','car','Lastik satış geliri',[250000,790000,1400000],['Kapalı','$224 / gün','$504 / gün','$1,008 / gün']]
 ];
 const mods=[['Motor yazılımı','engine','Güç',.047,.11],['Turbo kiti','gauge','Güç',.073,.18],['Yarış lastiği','car','Yol tutuşu',.031,.09],['Hafifletme','bolt','Ağırlık',.044,-.05]];
 const missions=[
 ['İlk dokunuş','Aracını yıkat.','wash',1,15000],['Usta işi','Bir aracı tamir ettir.','fix',1,25000],['İlk takas','Bir araç satın al.','buy',1,40000],['Marş!','İlk drag yarışını tamamla.','race',1,35000],['İlk kazanç','Bir aracı sat.','sell',1,45000],['Daha güçlü','Üç modifiye uygula.','mod',3,60000],['Hafta sonu','Oto pazarından araç al.','market',1,55000],['Kendi işin','Üç tesis yatırımı yap.','invest',3,120000],['Pist kurdu','Beş yarış kazan.','wins',5,150000],['Tüccar','On araç sat.','sell',10,320000],['Koleksiyoncu','Bir X sınıfı araç al.','exotic',1,1000000],['Şampiyon','Elit kupayı kazan.','elite',1,750000]
 ];
-const leagues=[['Mahalle Kupası',0,40000,17.9,0],['Sahil Serisi',30000,135000,14.1,3],['Gece Ligi',100000,370000,11.9,5],['Elit Kupa',250000,980000,10.15,8],
- ['Işık Sprinti',0,22000,10.25,2],['Vites Ustası',15000,75000,11.9,10]];
+const leagues=[['Mahalle Kupası',0,28000,17.9,0],['Sahil Serisi',21000,95000,14.1,3],['Gece Ligi',70000,260000,11.9,5],['Elit Kupa',175000,685000,10.15,8],
+ ['Işık Sprinti',0,15500,10.25,2],['Vites Ustası',10500,52500,11.9,10]];
 const raceLength=i=>i===4?201:402;
 const raceRule=i=>i===4?'Yeşili bekle. Erken gaz verirsen kalkış 0,8 sn gecikir.':i===5?'60 km/sa hızla 2. viteste başla. Rakibi geç ve en az 2 mükemmel vites yap.':'Gazı basılı tut, yeşil aralıkta vites yükselt.';
 // Share of the rev range that counts as a perfect shift. The gauge draws exactly this band.
@@ -2256,7 +2263,7 @@ const days=['Cumartesi','Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cu
 const money=n=>'$'+Math.round(n/25).toLocaleString('en-US'),num=n=>Math.round(n).toLocaleString('tr-TR'),round=n=>Math.round(n/100)*100;
 const key='car-dealer-tr-v3';
 function makeCar(id,km,health,clean,paid){return {id,km,health,clean,paid,mods:[0,0,0,0],wins:0}}
-function initial(){return {edition:18,revision:20,lot126:true,priceList:3,stands:0,towOwned:false,extraLifts:0,legacyPads:1,ladder:2,hall:0,gems:0,cash:150000,day:1,xp:0,stock:[makeCar(17,168300,71,58,300000)],sel:0,spaces:2,shop:[0,0,0,0],stats:{},claimed:[],sold:[],sound:true,best:0,offers:{},cashflow:[],low:false,rep:0,order:null,orderDay:0,guide:0}}
+function initial(){return {edition:18,revision:20,lot126:true,priceList:4,stands:0,towOwned:false,extraLifts:0,legacyPads:1,ladder:2,hall:0,gems:0,cash:150000,day:1,xp:0,stock:[makeCar(17,168300,71,58,162500)],sel:0,spaces:2,shop:[0,0,0,0],stats:{},claimed:[],sold:[],sound:true,best:0,offers:{},cashflow:[],low:false,rep:0,order:null,orderDay:0,guide:0}}
 const phone=globalThis.webkit?.messageHandlers?.dealer;
 function haptic(value){if(phone&&S.haptics!==false)phone.postMessage({type:'vibrate',value})}
 let S=initial(),persistent=true;const fresh=S;
@@ -2267,11 +2274,11 @@ function save(){S.seen=Clock.now();let state=JSON.stringify(S);persistent=false;
 
 S.shop[3]??=0;
 // New price list. What the player paid moves with the car's value, so the margin on every car stays the same.
-for(const slot of [S,S.other])if(slot&&slot.priceList!==3){
+for(const slot of [S,S.other])if(slot&&slot.priceList!==4){
  if(slot.stock&&slot!==fresh)for(const c of [...slot.stock,...(slot.transport||[]).map(t=>t.car)]){
-  c.paid=Math.round(c.paid*models[c.id].base/(slot.priceList===2?models[c.id].was:oldPrices[c.id])/25)*25;delete c.buyer;delete c.salesChat
+  c.paid=Math.round(c.paid*models[c.id].base/(slot.priceList===3?dearer(models[c.id].was):slot.priceList===2?models[c.id].was:oldPrices[c.id])/25)*25;delete c.buyer;delete c.salesChat
  }
- slot.priceList=3;slot.offers={};delete slot.bids
+ slot.priceList=4;slot.offers={};delete slot.bids
 }
 // Upgrade both slots in place.
 for(const slot of [S,S.other])if(slot&&slot.edition!==18){
@@ -2374,7 +2381,7 @@ function wreckAds(taken,refresh){
  let seed=S.day*6151+refresh*9341+77;
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);rand();
  const order=models.map(m=>m.id).sort((a,b)=>models[a].base-models[b].base||a-b),n=order.length,used=new Set(taken);
- return [[0,.24],[.2,.55],[.5,.95]].map(([lo,hi],k)=>{
+ const ads=[[0,.24],[.2,.55],[.5,.95]].map(([lo,hi],k)=>{
   let at=Math.floor(n*(lo+(hi-lo)*rand()));
   for(let t=0;t<n&&used.has(order[at]);t++)at=(at+1)%n;
   const id=order[at];used.add(id);
@@ -2383,10 +2390,15 @@ function wreckAds(taken,refresh){
   c.key=(refresh?'x'+refresh+'k':'k')+id;c.day=S.day;c.paint=paints[Math.floor(rand()*paints.length)];
   const base=model(c).base,sound=baseValue({...c,health:100,clean:100});
   const work=base*.00325*(100-c.health)+c.wreck.reduce((s,p)=>s+listPart(c,p),0);
-  c.ask=tidyPrice(Math.max(base*.1,sound*(.76+rand()*.07)-work));
-  c.paid=bidPrice(c.ask,record(c).talk,false);
+  // At most 66 per cent of what the same car costs in one piece.
+  const whole=baseValue({...c,health:75,clean:60});
+  c.ask=tidyPrice(Math.min(whole*.66,Math.max(base*.1,sound*(.76+rand()*.07)-work)));
   return c
- })
+ });
+ // Here too the weaker car is the cheaper one.
+ let most=Infinity;for(const c of [...ads].sort((a,b)=>model(b).hp-model(a).hp)){if(c.ask>=most)c.ask=tidyPrice(most*.95-2500);most=c.ask}
+ for(const c of ads)c.paid=bidPrice(c.ask,record(c).talk,false);
+ return ads
 }
 function fitWreckPart(c,k){
  if(!c||carWork(c)||c!==current()||!isWreck(c)||!c.wreck.includes(k))return false;
@@ -4489,10 +4501,10 @@ function hiddenFault(c){
  const i=Math.floor(dice(c,12)*(r*2+2));
  return {title:issues[i],cost:round(model(c).base*[.021,.031,.05,.066,.098,.13][i])}
 }
-const reportPrice=c=>round(Math.min(35000,round(model(c).base*.0035))*(1-reviewDiscount()/100));
+const reportPrice=c=>round(Math.min(20000,round(model(c).base*.005))*(1-reviewDiscount()/100));
 const record=c=>S.offers[c.key]||{};
 const inspected=c=>!!record(c).fee;
-const cheapIds=models.filter(m=>m.base<=32500*25).map(m=>m.id);
+const cheapIds=models.filter(m=>m.hp<=175).map(m=>m.id);
 const regularCityIds=()=>[0,1,2,3+S.day%3,6+S.day%3,3+(S.day+1)%3,9+S.day%2,11+S.day%4,11+(S.day+2)%4];
 function listings(market=false){
  if(market&&!sunday())return [];
@@ -4513,11 +4525,19 @@ function listings(market=false){
   c.paint=paints[(S.day*2+index*3+(market?1:0))%paints.length];
   const old=S.legacyDay===S.day;
   const floor=old?(market?.77:.88):S.v18Day===S.day?(market?.813:.895):(market?.893:.953);
-  c.ask=tidyPrice(baseValue(c)*(floor+rand()*(old?.14:.16)));
-  c.paid=bidPrice(c.ask,record(c).talk,false);
-  if(inspected(c))c.fault=hiddenFault(c);
+  c.rate=floor+rand()*(old?.14:.16);
+  c.ask=tidyPrice(baseValue(c)*c.rate);
   return c
  });
+ // The board never asks more for a weaker car. Where a tired strong car would undercut one, it is in better shape instead.
+ let least=0;
+ for(const c of [...ads].sort((a,b)=>model(a).hp-model(b).hp||a.id-b.id)){
+  const {km,health,clean}=c;
+  for(let t=1;t<=10&&c.ask<=least;t++){c.km=Math.round(km+(9000-km)*t/10);c.health=Math.max(health,Math.round(health+(97-health)*t/10));c.clean=Math.max(clean,Math.round(clean+(96-clean)*t/10));c.ask=tidyPrice(baseValue(c)*c.rate)}
+  if(c.ask<=least)c.ask=tidyPrice(least*1.012+2500);
+  least=c.ask;delete c.rate
+ }
+ for(const c of ads){c.paid=bidPrice(c.ask,record(c).talk,false);if(inspected(c))c.fault=hiddenFault(c)}
  if(!market)ads.push(...wreckAds(ids,refresh));
  return ads.filter(c=>!S.sold.includes(c.key))
 }
@@ -4597,7 +4617,7 @@ function party(c,selling){
  const roll=dice(fixed,97+id+(selling?50:0));
  const prepared=selling&&!c.fault&&!isWreck(c)&&c.health>=95&&c.clean>=95;
  const report=!selling&&inspected(c)&&!!c.fault;
- const bonus=(prepared?.8:0)+(report?1.6:0)+(S.rep>=8?.4:0)-(model(c).base>=5500000?.4:0)-(level()>=7?.4:0)-(selling&&(!!c.fault||c.health<60)?.8:0);
+ const bonus=(prepared?.8:0)+(report?1.6:0)+(S.rep>=8?.4:0)-(model(c).base>=3000000?.4:0)-(level()>=7?.4:0)-(selling&&(!!c.fault||c.health<60)?.8:0);
  const from=Math.max(.5,style.from+bonus),to=Math.max(from+.8,style.to+bonus);
  return {id,name:person[0],mood:style.label,limit:from+roll*(to-from),from,to,turns:style.turns,rude:style.rude+Math.max(0,bonus),accept:style.accept}
 }
@@ -5157,7 +5177,7 @@ function dailyBooks(){
   '<p>Günlük maaşlar ödemelere dahildir. Araç alımı ve satışı da kasayı etkiler.</p>'+btn('ledger','Hesap hareketleri','alt wide'))
 }
 function sellerQuote(c){
- const first=opening(c);return first+Math.min(75000,round(first*salesPercent()/100))
+ const first=opening(c);return first+Math.min(40000,round(first*salesPercent()/100))
 }
 function sellerSale(car,price){
  if(carWork(car)||!working(3)||!S.stock.includes(car)||price!==sellerQuote(car))return false;
@@ -9304,7 +9324,7 @@ const truckBusy=()=>!!S.towJob||!!liveTruck()||S.transport?.some(t=>t.via==='tow
 // The car park always touches the west wall of the gallery. While the building is narrow it stands further east.
 const yardShift=()=>hallFrame().dx;
 const gardenSpots=Array.from({length:18},(_,i)=>({get x(){return (i%2?-25.72:-34.31)+yardShift()},z:11.76-2.525*Math.floor(i/2),dir:i%2?0:2,garden:i+1}));
-const hallSteps=[[1,0],[2,150000],[5,600000],[10,1500000],[15,3200000]].map(([day,fee],k)=>({n:hallPlans[k].length,day,fee}));
+const hallSteps=[[1,0],[2,100000],[5,450000],[10,1500000],[15,3200000]].map(([day,fee],k)=>({n:hallPlans[k].length,day,fee}));
 const indoorMax=()=>hallSlots().length;
 const inHall=p=>!!p&&!p.vit&&!p.garden;
 const hallUse=(stock=S.stock,except=null)=>stock.filter(v=>v!==except&&inHall(v.park)).length;
@@ -10079,7 +10099,7 @@ const Club=(()=>{
  // The first diamond pack of a player is doubled, once. No timer, it simply waits.
  const firstBonus=()=>!Object.values(db().receipts).some(k=>!permanent.includes(k));
  // One diamond buys more cash as the career grows, so the exchange stays useful without replacing trade.
- const gemValue=()=>2500*(1+.08*(Math.min(40,level())-1));
+ const gemValue=()=>1600*(1+.08*(Math.min(40,level())-1));
  // The second and third deal give 10 and 25 percent more for each diamond than the first.
  const cashDeals=()=>[[300,160],[450,264],[750,500]].map(([gems,n])=>({gems,cash:round(n*gemValue())}));
  const hallFee=()=>{const s=nextHall();return s?Math.max(150,Math.min(250,40*(s.day-S.day))):0};
@@ -11009,7 +11029,7 @@ const Online=(()=>{
   return rows.filter(r=>!r.me).sort((a,b)=>Math.abs(a.cs-aim)-Math.abs(b.cs-aim)).slice(0,6).sort((a,b)=>a.cs-b.cs)
  }
  const prizeLeft=()=>Math.max(0,5-(book().day===S.day?book().paid||0:0));
- const prize=()=>prizeLeft()?50000:10000;
+ const prize=()=>prizeLeft()?35000:7000;
  const line=(r,act)=>'<div class="onRow'+(r.me?' me':'')+'"><b class="onRank">'+r.rank+'</b><i style="background:'+r.paint+'"></i><span><b>'+r.name+'</b><small>'+models[r.car].name+' · '+r.hp+' HP</small></span><strong>'+secs(r.cs)+'</strong>'+(act||'')+'</div>';
  function body(){
   const b=book(),c=current(),wreck=!c||isWreck(c);
@@ -11782,12 +11802,12 @@ let title=pages.find(p=>p[0]===page)?.[2]||'Oto Pazarı',sub='',content='';
 if(page==='recruit'){title='Adaylar';sub='Günlük maaş · '+money(S.cash)+' kasada';content=candidatesPage()}else if(page==='office'){title='Personel';sub='Ofisim · '+weekday()+' · '+money(S.cash);content=officePage()}else if(page==='buy'||page==='market'){
 const market=page==='market',wrecks=!market&&offerCategory===99;
 const offers=boardAds(market);
-const matches=offers.filter(c=>wrecks?isWreck(c):!isWreck(c)&&inFleetGroup(model(c),offerCategory)),pagesCount=Math.max(1,Math.ceil(matches.length/15));
+const matches=offers.filter(c=>wrecks?isWreck(c):!isWreck(c)&&inFleetGroup(model(c),offerCategory)),perPage=market?15:24,pagesCount=Math.max(1,Math.ceil(matches.length/perPage));
 offerPage=Math.min(pagesCount-1,Math.max(0,offerPage));
 const bar='<div class="fitTabs">'+btn('buy','İlanlar',market||wrecks?'':'selected')+btn('wrecks','Kazalı',wrecks?'selected':'')+btn('market','Oto Pazarı'+(sunday()?'':icon('lock')),market?'selected':'')+'</div><span class="fitCount">'+icon('garage')+occupied()+' / '+capacity()+'</span>'+(market?'':btn('clListings',icon('resetCam')+gemCost.listings+' '+gemIcon(),'refresh','İlanları yenile'));
 const browse=wrecks?'<p class="fitNote">Hasarlı araçlar ucuzdur. Al, Servis ekranında parça parça topla, değerini yükselt.</p>':'<div class="offerBrowse">'+fleetGroups.map((name,k)=>btn('offerGroup:'+k,name,offerCategory===k?'selected':'alt')).join('')+
 (pagesCount>1?btn('offerNav:-1','‹','alt','Önceki sayfa',!offerPage)+'<b>'+(offerPage+1)+' / '+pagesCount+'</b>'+btn('offerNav:1','›','alt','Sonraki sayfa',offerPage===pagesCount-1):'')+'</div>';
-content='FIT'+deckPage('Araç Al',bar,orderStrip()+(occupied()>=capacity()?spaceLink():'')+browse+(matches.length?'<div class="cars fitCards">'+matches.slice(offerPage*15,offerPage*15+15).map(listingCard).join('')+'</div>':'<p class="fitNote">'+(wrecks?'Bugünkü kazalı araçlar bitti. Yenileri yarın gelir.':offers.length?'Bu grupta ilan kalmadı.':'Tüm ilanlar satıldı. Yeni araçlar için günü bitir.')+'</p>'),'fitMarket')
+content='FIT'+deckPage('Araç Al',bar,orderStrip()+(occupied()>=capacity()?spaceLink():'')+browse+(matches.length?'<div class="cars fitCards">'+matches.slice(offerPage*perPage,(offerPage+1)*perPage).map(listingCard).join('')+'</div>':'<p class="fitNote">'+(wrecks?'Bugünkü kazalı araçlar bitti. Yenileri yarın gelir.':offers.length?'Bu grupta ilan kalmadı.':'Tüm ilanlar satıldı. Yeni araçlar için günü bitir.')+'</p>'),'fitMarket')
 }else if(page==='firm'){
 const tabs=[['Galeri',hallSummary()+'<div class="fitDuo">'+galleryCard()+'<section class="fitInfo">'+row('chart','Günlük gelir',money(income()))+row('garage','Araç',occupied()+' / '+capacity())+row('wallet','Kira ve sigorta',money(stockExpense()))+btn('ledger','Kasa hareketleri','alt wide')+'</section></div>'],['Tezgâhlar',siteStrip()],['Tesisler',ventureTiles()]];
 content='FIT'+deckPage('İşletme',deckTabBar(tabs),'<div class="fitBody solo"><section class="fitMain">'+deckPanes(tabs)+'</section></div>')
