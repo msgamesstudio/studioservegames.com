@@ -12514,7 +12514,7 @@ document.addEventListener('visibilitychange',()=>{if(!audioCtx)return;if(documen
 // The app keeps a downloaded page only after this sign of life: the game has been drawn and no script has failed.
 const gameBuild=Number(document.querySelector?.('meta[name="game-build"]')?.content)||0;
 let pageFault=false;
-if(typeof addEventListener==='function')addEventListener('error',()=>{pageFault=true});
+if(typeof addEventListener==='function')addEventListener('error',e=>{pageFault=true;phone?.postMessage({type:'fault',value:String(e.message||e.type).slice(0,200)+' '+(e.lineno||'')})});
 if(phone)setTimeout(()=>{if(!pageFault&&S&&S.stock&&$('top').innerHTML)phone.postMessage({type:'alive',value:String(gameBuild)})},3500);
 // The studio's opening stays until the showroom has been drawn, at least long enough to be read.
 {const opening=document.querySelector?.('#opening');if(opening){
