@@ -9827,12 +9827,12 @@ function drawLot(){
  $('home').innerHTML='<div class="leftStack"><div id="arrivals">'+lotEvents(!!coach)+'</div>'+coach+'</div>'+
  (jackDemo?.open&&!truckBusy()&&!placing?btn('jacks','Kasayı topla','alt jackControl'):'')+
  (placing?'<div class="placement"><span>Galeride bir yere, vitrine veya bahçedeki cebe dokun</span>'+icbtn('pivot','resetCam','Aracı çevir')+btn('cancelMove','Vazgeç','alt')+'</div>':
- '<div class="corner">'+btn('styling',icon('sofa')+'<b>Döşe</b>','styleKey','Galerini döşe')+icbtn('recenter','resetCam','Haritayı ortala')+'</div>')
+ '<div class="corner">'+btn('styling',icon('sofa')+'<b>Düzenle</b>','styleKey','Galerini düzenle')+icbtn('recenter','resetCam','Haritayı ortala')+'</div>')
 }
 // Six choices on the first screen. Related pages open as a short list.
 const hubGroups=()=>[
  ['Araç al','search',[['buy','search','İlanlar','Bugünkü araçlar'],['wrecks','wrench','Kazalı araçlar','Ucuza al, topla'],['market','shop','Oto pazarı',sunday()?'Bugün açık':'Pazar günleri'],['clTab:4','tag','Müzayede','Günlük salonlar'],['orders','list','Siparişler','İtibar '+S.rep]]],
- ['Galerim','garage',[['stock','garage','Araçlarım',S.stock.length+' araç'],['styling','sofa','Galerini döşe','Mobilya ve dekor'],['floor','tiles','Zemin ve duvar','Renkleri seç'],['viewFleet','car','Modeller',models.length+' araç'],['rename','editBid','Tabela','Galeri adı'],['towMenu','truck','Teslimatlar',deliveryCount()?deliveryCount()+' araç yolda':'Çekici ve yol yardımı']]],
+ ['Galerim','garage',[['stock','garage','Araçlarım',S.stock.length+' araç'],['styling','sofa','Galerini düzenle','Mobilya ve dekor'],['floor','tiles','Zemin ve duvar','Renkleri seç'],['viewFleet','car','Modeller',models.length+' araç'],['rename','editBid','Tabela','Galeri adı'],['towMenu','truck','Teslimatlar',deliveryCount()?deliveryCount()+' araç yolda':'Çekici ve yol yardımı']]],
  ['Servis','wrench',[['service','wrench','Bakım ve yıkama',openBays().length?openBays().length+' tezgâh':'Dışarıda yaptır'],['mods','tune','Modifiye','Boya, neon, motor'],['toggleCare','bolt','Otomatik bakım',S.autoCare?'Açık':'Kapalı']]],
  ['Yarış','flag','race'],
  ['İşletme','building',[['firm','building','Genişlet','Galeri ve tesisler'],['office','people','Çalışanlar',employedTotal()+' / '+employeesMax()],['bank','bank','Banka',S.debt?money(S.debt)+' borç':'Kredi'],['ledger','chart','Kasa','Gelir ve gider'],['fuel','pump','Akaryakıt ve market',S.gas?'Seviye '+S.gas:openGas()?'Kurulabilir':'Seviye '+unlockAt.gas],['charge','bolt','Şarj istasyonu',S.charge?S.charge*2+' ünite':level()>=unlockAt.charge?'Kurulabilir':'Seviye '+unlockAt.charge],['parts','wrench','Yedek parça',S.parts?'Seviye '+S.parts:level()>=unlockAt.parts?'Kurulabilir':'Seviye '+unlockAt.parts],['tasks','star','Görevler','Seviye '+level()]]],
@@ -11511,7 +11511,7 @@ function hostArt(bust=false){
 const guideSteps=[
  ['tag','İlk satışını yap','Bir aracımız, yolda da bir müşterimiz var. Gelince teklifine bak ve fiyatta anlaş.','Müşteri yolda',()=>S.stats.sell>0,25000],
  ['search','Yeni bir araç al','Şimdi yerine yenisini alalım. İlanlardan birini seç, pazarlığını yap.','İlanlara git',()=>S.stats.buy>0,25000,'buy'],
- ['sofa','Galerini döşe','Galeri biraz boş duruyor. Bir oyun makinesi ya da koltuk koy, her eşya günlük gelir getirir.','Döşemeye başla',()=>S.props?.length>0||S.stats.decor>0,25000,'styling'],
+ ['sofa','Galerini düzenle','Galeri biraz boş duruyor. Bir oyun makinesi ya da koltuk koy, her eşya günlük gelir getirir.','Düzenlemeye başla',()=>S.props?.length>0||S.stats.decor>0,25000,'styling'],
  ['skip','Günü bitir','Bugünlük bu kadar. Günü bitirince gelirin kasaya girer, aldığın araç da sabaha burada olur.','Günü bitir',()=>S.day>1,25000,'day'],
  ['wrench','Aracına bakım yap','Şimdi aracın bakımını yapalım. Temiz ve bakımlı araç daha pahalıya satılır.','Servise git',()=>S.stats.wash>0||S.stats.fix>0,25000,'service'],
  ['flag','İlk yarışına çık','Biraz da eğlenelim. Gazı basılı tut, ibre yeşile girince vites yükselt.','Yarışa git',()=>S.stats.race>0,0,'race']
@@ -11660,7 +11660,7 @@ function levelWindow(){
  if($('notice').className||Teller.busy){clearTimeout(levelTimer);levelTimer=setTimeout(levelWindow,400);return}
  levelFrom=0;
  modal('Seviye '+to,'<div class="levelSay">'+btn('levelFace',facePic(),'hostFace',hostName,true)+'<p>Tebrikler patron! Satış tekliflerin yükseldi, şunlar da açıldı:</p></div><div class="levelList">'+places.map(g=>'<div>'+icon(g[1])+'<b>'+g[0]+'</b><small>Artık kurabilirsin</small></div>').join('')+
-  (things.length?'<div>'+icon('sofa')+'<b>'+(things.length>4?things.slice(0,3).join(', ')+' ve '+(things.length-3)+' eşya daha':things.join(', '))+'</b><small>Döşe menüsünde</small></div>':'')+'</div><div class="levelFoot">'+(places.length?btn(places[0][4],'Şimdi bak','alt'):things.length?btn('styling','Döşe','alt'):'')+btn('close','Devam','primary')+'</div>','levelBox');
+  (things.length?'<div>'+icon('sofa')+'<b>'+(things.length>4?things.slice(0,3).join(', ')+' ve '+(things.length-3)+' eşya daha':things.join(', '))+'</b><small>Düzenle menüsünde</small></div>':'')+'</div><div class="levelFoot">'+(places.length?btn(places[0][4],'Şimdi bak','alt'):things.length?btn('styling','Düzenle','alt'):'')+btn('close','Devam','primary')+'</div>','levelBox');
  Mix.fanfare();haptic('win')
 }
 function reachLevel(from){
