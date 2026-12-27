@@ -75,7 +75,7 @@
  <h1 style="font-size:2.4rem">Yönetim paneli</h1>
 
  <!-- two doors: players need the e-mail account only, game settings need the GitHub key -->
- <div class="games" id="doors" style="margin-bottom:18px" role="group" aria-label="Ne yapmak istiyorsun?"><button type="button" id="dPeople" aria-pressed="false">Car Dealer oyuncuları</button><button type="button" id="dSet" aria-pressed="false">Oyun ayarları</button></div>
+ <div class="games" id="doors" style="margin-bottom:18px" role="group" aria-label="Ne yapmak istiyorsun?"><button type="button" id="dPeople" aria-pressed="false">Oto Galerim oyuncuları</button><button type="button" id="dSet" aria-pressed="false">Oyun ayarları</button></div>
 
  <!-- login -->
  <section id="loginBox" class="login hidden" style="padding:30px">
@@ -220,7 +220,7 @@ const CD_SECTIONS=[
 ];
 const GAMES={
  bm:{name:'Building Manager',path:'config/buildingmanager.json',sections:BM_SECTIONS,info:'Kaydettiğin ayarlar oyunculara en geç 10–15 dakika içinde ulaşır. Oyun, ayarları her açılışta ve her 30 dakikada bir kontrol eder. Building Manager 1.1 ve sonraki sürümlerde çalışır.'},
- cd:{name:'Car Dealer 3D',path:'config/cardealer.json',sections:CD_SECTIONS,info:'Kaydettiğin ayarlar oyunculara en geç 10–15 dakika içinde ulaşır. Oyun, ayarları açılışta ve sonrasında en sık 30 dakikada bir kontrol eder. İnternet yoksa son bilinen ayarlar geçerlidir.'}
+ cd:{name:'Oto Galerim',path:'config/cardealer.json',sections:CD_SECTIONS,info:'Kaydettiğin ayarlar oyunculara en geç 10–15 dakika içinde ulaşır. Oyun, ayarları açılışta ve sonrasında en sık 30 dakikada bir kontrol eder. İnternet yoksa son bilinen ayarlar geçerlidir.'}
 };
 let game='bm',SECTIONS=BM_SECTIONS;
 try{if(GAMES[localStorage.getItem('ms_admin_game')])game=localStorage.getItem('ms_admin_game')}catch(e){}
@@ -341,7 +341,7 @@ $('saveBtn').onclick=save;
 $('discardBtn').onclick=()=>{cur=JSON.parse(JSON.stringify(orig));render()};
 $('reloadBtn').onclick=async()=>{try{await load();alertBox('info','Kayıtlı ayarlar yeniden yüklendi.')}catch(e){alertBox('err',e.message)}};
 $('logoutBtn').onclick=()=>{People.forget();localStorage.removeItem('ms_admin_tok');sessionStorage.removeItem('ms_admin_tok');location.reload()};
-// ---- players of Car Dealer 3D: Firebase, read and written with the manager's own account. The rules on the server decide what is allowed.
+// ---- players of Oto Galerim: Firebase, read and written with the manager's own account. The rules on the server decide what is allowed.
 const People=(()=>{
  const first=['Hızlı','Usta','Cesur','Sakin','Parlak','Çelik','Altın','Gümüş','Mavi','Kızıl','Şanslı','Güçlü','Neşeli','Turbo','Yıldız','Fırtına','Gizemli','Efsane','Çevik','Kararlı','Rüzgârlı','Tatlı','Keskin','Büyük'];
  const second=['Kartal','Aslan','Şahin','Tilki','Kaplan','Kurt','Panter','Yunus','Pilot','Galerici','Şoför','Tamirci','Piston','Vites','Motor','Direksiyon','Baykuş','Leopar','Koçbaşı','Kaptan','Atmaca','Bizon','Kunduz','Çaylak'];

@@ -13,7 +13,7 @@
 <meta name="game-build" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Car Dealer 3D · 1.46</title>
+<title>Oto Galerim · 1.46</title>
 
 <meta name="theme-color" content="#edf2f1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%230a0e12'/%3E%3Cpath fill='%23ff690c' d='M3 36L14 12h8L11 36zm11 0L25 12h8L22 36zm11 0L36 12h8L33 36z'/%3E%3C/svg%3E">
@@ -1607,6 +1607,13 @@ html[data-turned] #game #top .nextDay{padding:0 .8em}
 #dialog .padGrid .nextPad small{color:var(--on)}
 
 #dialog .cPack b em{font-style:normal;color:var(--ok);margin-left:.25em}
+/* Cars sold for real money: a line of text, the four cars with their own prices below. */
+#dialog .cLegends{flex-wrap:wrap}
+#dialog .cHero.cLegends>.cCars{flex:1 0 100%}
+#dialog .cHero.cLegends .cCars .photo{display:block;width:100%;max-width:none;aspect-ratio:2.15}
+@media(max-height:460px){#dialog .cHero.cLegends .cCars .photo{aspect-ratio:2.75}#dialog .cHero.cLegends .cCars section{gap:.2em;padding:.4em}#dialog .cHero.cLegends p{margin:.1em 0}}
+#dialog .cLegends .cCars section{background:var(--s1)}
+#dialog .cLegends .cCars small{letter-spacing:0;color:var(--sub);margin:0}
 
 </style>
 <style>
@@ -1924,6 +1931,7 @@ html[data-turned] .fitCards{touch-action:auto}
 </style>
 </head>
 <body>
+<div id="opening" style="position:fixed;inset:0;z-index:99999;background:#0b0b0b;display:grid;place-items:center;transition:opacity .45s"><span style="display:block;width:260px" role="img" aria-label="Serve Games"><svg style="display:block;width:260px;height:68px;max-width:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2776 722"><path fill="#fff" fill-rule="evenodd" d="M309 720C307 719 302 716 298 714C293 711 290 709 290 709C289 709 286 707 282 704C277 702 274 700 274 700C273 700 254 689 251 687C250 686 249 686 248 685C247 685 242 682 237 679C231 676 227 673 227 673C226 673 196 656 194 654C193 653 192 653 191 652C190 652 185 649 180 646C174 643 170 640 170 640C169 640 139 623 137 621C136 620 135 620 134 619C133 619 128 616 123 613C117 610 113 607 113 607C112 607 82 590 80 588C79 587 78 587 77 586C76 586 71 583 66 580C60 577 56 574 56 574C55 574 25 557 23 555C22 554 21 554 20 553C16 552 1 543 1 542C0 541 0 521 0 498C0 458 0 456 2 456C3 456 5 457 6 458C8 459 9 460 9 460C10 460 16 464 25 469C33 474 40 478 41 478C42 479 43 479 44 480C45 481 52 485 61 490C70 495 77 499 78 500C79 501 80 501 81 502C82 502 87 505 92 508C97 511 102 514 103 514C104 515 106 516 108 517C109 518 111 519 112 520C113 520 118 523 123 526C128 529 133 532 134 532C135 533 136 534 138 534C157 546 159 546 162 542C163 542 164 541 164 541C165 541 188 528 192 525C193 524 194 524 195 523C196 523 201 520 206 517C211 514 216 511 217 511C218 510 220 509 222 508C223 507 225 506 226 505C228 504 247 493 249 492C250 491 251 491 252 490C253 490 258 487 263 484C269 481 273 478 273 478C274 478 288 470 291 468C292 467 293 467 294 466C296 466 325 449 327 447C328 446 329 446 330 445C331 445 336 442 341 439C346 436 351 433 352 433C353 432 355 431 356 430C358 429 360 428 362 427C370 423 379 416 379 414C379 413 365 387 360 380C359 379 359 378 358 377C358 376 356 372 353 368C351 365 349 361 349 360C348 358 343 357 341 359C341 360 340 361 339 361C337 362 336 363 334 363C333 364 328 367 323 370C318 373 313 376 312 377C310 377 309 378 308 379C307 379 303 381 300 384C296 386 292 388 291 388C290 389 289 390 288 390C286 391 283 393 280 395C276 397 273 399 271 400C270 401 268 402 267 403C265 404 251 412 249 413C248 414 247 414 246 415C245 415 240 418 235 421C229 424 225 427 225 427C224 427 219 430 212 434C205 439 199 442 199 442C198 442 194 445 188 448C182 451 178 454 178 454C177 454 173 456 168 459C163 463 158 465 157 465C155 465 147 460 140 456C139 455 138 455 137 454C136 454 131 451 126 448C121 445 116 442 115 442C114 441 112 440 110 439C109 438 107 437 106 436C104 435 85 424 83 423C82 422 81 422 80 421C78 421 49 404 47 402C46 401 45 401 44 400C42 400 13 383 11 381C10 380 9 380 8 379C7 379 5 378 3 376L0 374L0 278C0 225 0 181 1 180C1 180 6 177 10 174C15 171 20 169 21 168C22 167 23 167 24 166C25 166 32 162 40 157C49 152 55 148 56 148C56 148 75 137 78 135C79 134 80 134 81 133C82 133 89 129 97 124C106 119 112 115 113 115C113 115 132 104 135 102C136 101 137 101 138 100C139 100 146 96 154 91C163 86 169 82 170 82C170 82 189 71 192 69C193 68 194 68 195 67C196 67 203 63 211 58C220 53 226 49 227 49C227 49 246 38 249 36C250 35 251 35 252 34C253 34 258 31 263 28C269 25 273 22 274 22C274 22 277 20 282 17C286 15 289 13 290 13C290 13 294 10 300 7C306 3 312 1 313 1C314 1 320 3 326 7C331 10 336 13 337 13C338 14 340 15 342 16C343 17 345 18 346 19C348 20 367 31 369 32C370 33 371 33 372 34C373 34 378 37 383 40C389 43 393 46 394 46C394 46 398 49 404 52C409 55 414 58 414 58C415 58 417 59 419 61C422 63 424 64 424 64C425 64 444 75 447 77C448 78 449 78 450 79C451 79 456 82 461 85C467 88 471 91 472 91C472 91 476 94 482 97C487 100 492 103 492 103C493 103 495 104 497 106C500 108 502 109 502 109C503 109 522 120 525 122C526 123 527 123 528 124C529 124 534 127 539 130C545 133 549 136 550 136C550 136 554 139 560 142C565 145 570 148 570 148C571 148 573 149 575 151C578 153 580 154 580 154C581 154 585 157 591 160C596 163 601 166 602 166C603 167 604 168 606 168C607 169 611 172 616 174C621 177 625 180 625 180C626 181 626 201 626 224C626 264 626 266 624 266C623 266 621 265 620 264C618 263 617 262 617 262C616 262 587 245 584 243C583 242 582 242 581 241C580 241 575 238 570 235C565 232 560 229 559 229C558 228 556 227 554 226C553 225 551 224 550 223C548 222 529 211 527 210C526 209 525 209 524 208C522 208 520 206 518 205C516 203 514 202 513 202C513 202 509 199 503 196C498 193 493 190 492 190C491 189 490 188 488 188C469 176 467 176 464 180C463 180 462 181 462 181C462 181 456 184 449 188C442 192 436 196 435 196C434 197 433 198 432 198C430 199 426 201 423 204C419 206 415 208 414 209C412 209 411 210 410 211C409 211 402 215 394 220C386 225 379 229 378 229C377 230 376 231 374 231C373 232 369 234 366 237C362 239 358 241 357 242C355 242 354 243 353 244C352 244 347 247 342 250C336 253 332 256 332 256C331 256 329 257 327 259C324 261 322 262 322 262C321 262 302 273 299 275C298 276 297 276 296 277C295 277 292 279 288 281C285 283 280 286 276 288C257 298 247 306 247 308C247 309 261 335 266 342C267 343 267 344 268 345C268 346 270 350 273 354C275 357 277 361 277 362C278 364 283 365 285 363C285 362 286 361 287 361C289 360 290 359 292 359C293 358 298 355 303 352C308 349 313 346 314 345C316 345 317 344 318 343C319 343 323 341 326 338C330 336 334 334 335 334C336 333 337 332 338 332C340 331 345 328 350 325C355 322 360 319 362 318C363 318 364 317 365 316C366 316 372 312 379 308C386 304 391 301 391 301C392 301 412 290 414 288C415 287 416 287 417 286C418 286 423 283 428 280C434 277 438 274 438 274C439 274 443 271 449 268C463 260 468 257 469 257C470 257 474 259 479 262C484 265 489 268 490 268C491 269 493 270 494 271C496 272 498 273 499 274C501 275 520 286 522 287C523 288 524 288 525 289C526 289 533 293 541 298C549 303 556 307 557 307C558 308 559 309 560 309C562 310 567 313 572 316C577 319 582 322 584 323C585 323 586 324 587 325C589 326 613 340 615 341C616 342 617 342 618 343C619 343 621 344 623 346L626 348L626 444C626 497 626 541 625 542C625 542 620 545 616 548C611 551 606 553 605 554C604 555 603 555 602 556C601 556 596 559 591 562C585 565 581 568 580 568C580 568 578 569 575 571C573 573 571 574 570 574C570 574 565 577 560 580C554 583 550 586 550 586C549 586 530 597 527 599C526 600 525 600 524 601C523 601 518 604 513 607C507 610 503 613 502 613C502 613 500 614 497 616C495 618 493 619 492 619C492 619 487 622 482 625C476 628 472 631 472 631C471 631 452 642 449 644C448 645 447 645 446 646C445 646 440 649 435 652C429 655 425 658 424 658C424 658 422 659 419 661C417 663 415 664 414 664C414 664 409 667 404 670C398 673 394 676 393 676C393 676 389 679 383 682C378 685 373 688 372 688C371 689 370 689 369 690C366 692 347 703 346 703C346 703 344 704 341 706C339 708 337 709 336 709C336 709 332 712 326 715C314 722 313 722 309 720zM963 719C957 719 951 717 948 717C946 716 943 715 942 715C940 715 934 712 924 707C910 701 893 684 886 669C863 625 875 572 913 544C921 539 938 529 941 529C942 529 946 528 950 527C965 522 996 523 1009 527C1011 528 1015 529 1018 530C1029 534 1054 550 1054 555C1054 556 1035 574 1033 575C1032 575 1030 573 1027 571C1002 550 958 549 934 569C918 583 910 599 911 623C911 645 918 662 935 675C954 691 990 694 1014 682L1018 679L1019 650L1020 620L1036 620C1052 620 1052 620 1052 622C1053 623 1053 640 1053 660L1053 695L1050 697C1045 702 1038 706 1026 711C1024 711 1022 712 1020 713C1016 715 1007 717 993 719C979 721 976 721 963 719zM2668 719C2662 719 2655 717 2651 717C2648 716 2644 715 2643 715C2639 715 2617 705 2611 700C2608 698 2607 695 2609 694C2609 693 2612 688 2614 683C2616 677 2619 672 2620 672C2620 671 2624 673 2627 675C2646 688 2679 694 2700 689C2710 687 2715 685 2719 680C2730 668 2726 653 2709 646C2701 643 2699 642 2672 635C2633 625 2615 612 2612 588C2609 562 2624 539 2652 528C2663 524 2694 522 2705 524C2707 524 2712 525 2715 526C2728 528 2750 537 2752 541C2752 542 2752 544 2751 545C2750 547 2749 550 2748 551C2748 552 2746 556 2745 558C2744 561 2743 564 2743 565C2743 567 2740 567 2734 564C2714 554 2687 550 2669 555C2655 559 2647 567 2647 579C2647 590 2655 597 2674 602C2678 604 2681 605 2698 609C2713 613 2717 614 2734 621C2743 625 2752 633 2756 642C2769 672 2753 703 2719 716C2714 718 2691 721 2684 721C2681 721 2674 720 2668 719zM1292 717C1291 717 1292 713 1294 710C1296 707 1297 704 1297 704C1297 703 1299 699 1302 693C1304 688 1306 684 1306 683C1306 683 1307 680 1309 677C1311 673 1313 668 1314 666C1315 664 1317 659 1319 656C1320 652 1322 648 1323 646C1324 643 1327 638 1329 633C1331 628 1333 624 1333 623C1333 623 1334 620 1336 617C1338 613 1340 608 1341 606C1342 604 1344 599 1346 596C1347 592 1349 588 1350 586C1351 583 1354 578 1356 573C1358 568 1360 564 1360 563C1360 563 1361 560 1363 556C1367 548 1369 544 1372 536C1374 532 1375 529 1376 528C1377 527 1380 526 1393 526C1411 526 1413 526 1414 529C1414 531 1416 535 1423 550C1425 554 1426 557 1426 557C1426 558 1429 564 1438 583C1439 587 1441 590 1441 590C1441 591 1443 595 1446 600C1448 606 1450 610 1450 610C1450 611 1452 615 1454 620C1456 625 1459 630 1460 632C1461 635 1463 640 1465 643C1467 647 1468 650 1468 650C1468 651 1470 655 1472 660C1474 665 1477 670 1478 672C1481 679 1485 687 1488 694C1489 698 1492 703 1493 707C1495 711 1497 714 1497 715C1499 717 1497 718 1480 718C1467 718 1462 718 1461 717C1461 716 1457 707 1452 696C1447 685 1443 676 1442 675C1440 673 1436 673 1395 673C1371 673 1349 673 1348 674C1346 674 1339 687 1339 690C1339 690 1338 692 1338 694C1334 701 1330 710 1330 711C1330 712 1329 713 1328 715L1326 718L1309 718C1300 718 1292 718 1292 717zM1741 717C1741 716 1741 673 1741 621L1742 526L1755 526C1769 526 1769 526 1772 528C1773 529 1774 531 1774 531C1774 532 1775 534 1777 536C1781 542 1782 544 1783 546C1783 547 1785 549 1786 552C1790 558 1791 559 1792 562C1792 563 1794 565 1795 567C1797 569 1798 571 1798 572C1799 574 1799 574 1810 591C1814 598 1818 606 1819 607C1831 627 1846 652 1847 652C1848 652 1852 646 1865 624C1865 622 1866 621 1867 620C1867 619 1873 609 1880 597C1888 584 1894 574 1894 573C1895 571 1896 569 1900 564C1901 561 1903 559 1903 558C1904 557 1905 556 1905 554C1906 553 1910 546 1914 539L1922 526L1936 526L1950 526L1951 621C1951 673 1951 716 1951 717C1951 718 1947 718 1935 718L1918 718L1918 656C1918 607 1918 594 1917 594C1916 594 1902 616 1886 644C1869 671 1855 694 1855 695C1854 696 1850 696 1846 696L1838 696L1826 676C1820 666 1814 656 1813 654C1812 653 1811 651 1810 650C1810 649 1809 647 1807 644C1806 642 1804 640 1803 638C1786 610 1777 596 1776 596C1775 596 1775 623 1775 657L1774 718L1758 718C1746 718 1742 718 1741 717zM2221 717C2221 716 2221 673 2221 621L2222 526L2292 526L2362 526L2362 541L2362 556L2309 556L2257 556L2257 581L2258 606L2303 606C2328 606 2349 606 2349 607C2350 607 2350 633 2349 633C2348 634 2328 634 2303 634L2258 634L2257 661L2257 688L2311 688L2364 688L2364 703L2364 718L2293 718C2237 718 2222 718 2221 717zM1429 644C1429 644 1422 626 1413 604C1403 583 1396 565 1396 564C1396 561 1393 563 1391 567C1390 570 1388 574 1387 578C1385 581 1384 585 1384 585C1384 585 1383 587 1383 589C1380 593 1375 605 1375 606C1375 606 1374 608 1374 610C1371 614 1366 626 1366 627C1366 627 1365 629 1365 631C1360 641 1359 644 1360 645C1363 647 1428 646 1429 644zM997 403C992 403 987 402 986 402C985 401 981 401 977 400C964 398 934 391 924 387C922 386 916 384 912 382C898 377 874 364 874 362C874 361 876 357 878 353C880 348 884 340 886 334C888 329 891 324 891 324C891 323 893 318 895 314C898 309 901 302 902 298C904 294 906 290 907 287C909 283 913 281 914 284C915 284 917 286 919 287C923 289 928 292 937 297C940 298 951 303 956 304C958 305 963 306 967 307C971 309 978 311 982 312C987 312 992 314 994 314C999 316 1032 319 1044 319C1081 319 1103 305 1100 283C1098 274 1087 265 1068 258C1062 256 1036 249 1020 245C1017 245 1011 243 1007 242C1004 242 998 240 994 239C984 237 967 232 962 230C961 230 958 228 954 227C918 213 893 189 885 162C872 112 889 63 930 34C939 28 957 19 966 16C968 15 972 13 975 12C977 12 981 11 983 10C986 10 992 8 997 7C1013 4 1030 2 1045 2C1060 2 1093 4 1100 6C1102 6 1109 8 1114 9C1141 13 1155 18 1181 30C1185 32 1189 34 1190 34C1192 34 1192 37 1191 40C1190 41 1187 48 1184 55C1181 62 1179 68 1178 70C1178 71 1175 77 1172 84C1169 91 1167 97 1166 98C1166 100 1164 104 1162 107C1159 116 1158 117 1153 114C1146 111 1146 110 1136 106C1124 101 1105 95 1094 93C1090 92 1084 90 1081 89C1072 87 1037 87 1025 90C1003 94 991 104 989 119C988 136 1003 148 1038 155C1048 158 1057 160 1065 162C1069 162 1075 164 1078 164C1082 165 1088 167 1092 168C1134 177 1173 198 1189 218C1215 251 1215 302 1189 341C1184 349 1169 365 1162 370C1159 372 1155 374 1153 376C1148 379 1134 387 1130 388C1129 388 1125 390 1122 391C1119 392 1113 394 1109 395C1105 396 1099 397 1097 398C1078 403 1026 406 997 403zM1261 396C1260 395 1260 11 1260 10C1261 10 1561 10 1562 11C1563 11 1563 93 1562 93C1562 94 1518 94 1466 94C1413 94 1370 94 1369 95C1368 96 1367 158 1369 159C1369 160 1408 160 1455 160L1540 160L1540 200L1540 240L1455 241C1408 241 1369 241 1369 242C1367 243 1368 311 1369 312C1370 313 1415 313 1469 313C1523 313 1568 313 1569 313C1570 313 1570 322 1570 355L1570 396L1415 397C1322 397 1261 397 1261 396zM1633 396C1632 395 1632 11 1632 10C1633 9 1829 10 1837 11C1901 18 1946 45 1967 89C1985 128 1985 181 1965 218C1954 239 1933 260 1911 271C1904 275 1904 275 1908 281C1910 284 1915 291 1919 297C1937 322 1943 332 1952 344C1957 352 1963 360 1965 363C1967 366 1972 374 1976 380C1981 386 1985 392 1986 393C1989 397 1989 397 1929 397L1871 396L1864 386C1860 381 1852 370 1846 361C1841 352 1831 338 1824 328C1817 318 1810 308 1808 304C1800 293 1803 294 1770 294L1742 294L1741 346L1740 396L1687 397C1655 397 1633 397 1633 396zM2160 395C2159 395 2158 393 2158 392C2158 391 2158 390 2157 389C2157 389 2155 386 2154 383C2152 377 2151 376 2146 365C2144 361 2143 358 2143 357C2143 357 2142 355 2142 353C2140 351 2138 346 2135 340C2130 327 2129 323 2126 319C2126 317 2125 315 2125 315C2125 314 2121 304 2117 298C2117 296 2116 294 2116 294C2116 293 2115 291 2114 288C2112 285 2110 280 2108 276C2107 272 2105 268 2104 266C2103 263 2081 212 2055 151C2029 90 2007 38 2005 36C2004 33 2002 28 2001 25C2000 22 1998 18 1997 16C1996 13 1995 11 1996 11C1996 10 2086 10 2112 10C2112 10 2113 12 2114 14C2115 17 2117 20 2118 22C2118 23 2121 30 2124 36C2126 42 2129 49 2130 50C2131 55 2132 57 2138 71C2141 78 2144 85 2145 86C2145 88 2149 96 2152 104C2155 113 2159 120 2159 122C2160 124 2171 151 2180 171C2183 180 2186 187 2187 188C2187 190 2191 198 2194 206C2198 215 2201 223 2202 224C2202 226 2205 232 2207 238C2210 244 2213 251 2213 252C2214 253 2215 256 2215 257C2216 262 2219 260 2222 254C2223 250 2260 163 2264 155C2265 152 2266 150 2266 149C2266 149 2267 147 2267 145C2268 144 2270 141 2270 138C2271 136 2273 133 2274 132C2274 130 2275 128 2275 128C2275 127 2276 124 2278 121C2279 117 2288 98 2296 78C2305 57 2313 38 2315 35C2316 32 2317 30 2317 29C2317 29 2318 27 2318 25C2321 20 2323 16 2323 13C2324 12 2325 11 2326 11C2327 10 2398 10 2430 10C2433 10 2433 11 2424 30C2423 33 2422 35 2422 36C2422 36 2421 38 2421 40C2417 46 2413 56 2413 57C2413 57 2412 59 2412 61C2411 62 2409 65 2409 68C2408 70 2406 73 2405 74C2405 76 2404 78 2404 78C2404 79 2399 90 2396 95C2396 97 2395 99 2395 99C2395 100 2394 103 2392 106C2391 110 2388 115 2387 118C2386 121 2384 126 2383 128C2381 131 2367 164 2351 202C2335 240 2321 272 2320 274C2319 277 2317 281 2316 285C2314 289 2312 294 2310 297C2309 300 2308 302 2308 303C2308 303 2307 305 2307 307C2303 313 2299 323 2299 324C2299 324 2298 326 2298 328C2297 330 2295 332 2294 334C2294 336 2293 338 2293 338C2293 338 2292 342 2290 346C2288 349 2286 354 2285 356C2285 358 2283 361 2282 362C2282 364 2281 366 2281 366C2281 367 2280 370 2278 373C2277 377 2274 383 2272 388L2268 396L2215 397C2167 397 2161 397 2160 395zM2466 396C2465 395 2465 11 2465 10C2466 10 2766 10 2767 11C2768 11 2768 93 2767 93C2767 94 2724 94 2672 94C2620 94 2576 94 2575 95L2573 95L2573 126C2573 143 2573 158 2573 159C2573 160 2592 160 2659 160L2744 160L2744 200L2744 240L2659 241C2592 241 2573 241 2573 242C2573 243 2573 259 2573 278L2573 312L2575 312C2576 313 2622 313 2676 313C2730 313 2775 313 2775 314C2776 314 2776 333 2776 356L2776 396L2621 397C2528 397 2466 397 2466 396zM1811 209C1843 206 1861 194 1868 170C1870 163 1870 144 1868 136C1865 122 1852 108 1838 102C1825 97 1821 97 1780 97L1742 96L1741 151C1741 181 1741 207 1741 208L1742 210L1771 210C1787 210 1805 210 1811 209z"/></svg></span></div>
 <div id="game">
 <div id="scene"></div>
 <div id="shade"></div>
@@ -2145,10 +2153,31 @@ const models=[
  ["Eviron Tera","SUV",2026,612,3525000,2390,"S","#e9eef2","SUV","suv","volt","blade","black rails",3,"EV",[4960,2042,1722,418,900,930,198,840,1080,1140,1160,2180,3900,4500,794,56,138]],
  ["Voltis Hexa","Pikap",2026,788,4250000,2680,"S","#a9b6bf","Ticari","pick","volt","fork","square black",12,"EV",[5240,2090,1770,436,930,1090,236,930,1130,1110,1120,2140,3260,3600,780,62,140]],
  ["Voltis Kargo","Panelvan",2026,190,737500,1960,"C","#f4f7f8","Ticari","van","volt","bracket","cargo square",3,"EV",[4780,1920,1880,366,880,900,172,850,1040,1100,900,1500,4220,4500,850,28,64]],
- ["Arven Volta GT","Süper spor",2026,1360,16500000,1690,"X","#18d8bd","Spor","super","volt","blade","fast black ducts wing",8,"EV",[4780,2086,1118,382,1060,960,94,430,784,860,1180,2260,2660,3520,600,132,224]]
+ ["Arven Volta GT","Süper spor",2026,1360,16500000,1690,"X","#18d8bd","Spor","super","volt","blade","fast black ducts wing",8,"EV",[4780,2086,1118,382,1060,960,94,430,784,860,1180,2260,2660,3520,600,132,224]],
+ // Second series. Faces, lamps and extra parts of these cars are drawn in atelier.js.
+ ["Stern EK 300","Sedan",2024,258,1050000,1820,"B","#16181c","Aile","sedan","own","own","chrome",1,"I4",[4900,1905,1560,352,900,1080,146,735,935,1000,1560,2440,3420,4200,745,70,170]],
+ ["Stern EK 300 Kombi","Station",2024,272,1100000,1930,"B","#4b5057","Aile","wagon","own","own","chrome",3,"I4",[4910,1905,1570,352,900,1060,146,735,935,1015,1560,2420,3980,4560,752,70,150]],
+ ["Stern CK 200 Kombi","Station",2022,204,850000,1690,"C","#eef0f0","Aile","wagon","own","own","urban",3,"I4",[4740,1860,1560,346,880,1020,142,705,915,1000,1480,2330,3820,4420,752,70,150]],
+ ["Stern SK 500","Sedan",2023,435,2400000,2060,"A","#575b60","Aile","sedan","own","own","chrome platinum",1,"V6",[5180,1960,1570,362,900,1170,144,760,960,1000,1640,2560,3560,4420,748,72,180]],
+ ["Ingol KU3","Crossover",2021,150,600000,1520,"C","#1d4f8f","SUV","crossover","own","own","chrome",9,"I4",[4480,1860,1610,364,880,880,180,790,985,1055,1310,2100,3480,4080,770,74,135]],
+ ["Ingol KU5","SUV",2022,265,1080000,1870,"B","#5a5f63","SUV","suv","own","own","chrome",9,"V6",[4690,1900,1660,374,900,920,188,800,1010,1080,1380,2200,3640,4260,772,76,135]],
+ ["Ingol AE3","Sedan",2023,190,790000,1480,"C","#c81622","Aile","sedan","own","own","chrome",1,"I4",[4480,1830,1530,344,880,960,138,690,895,985,1380,2240,3160,3860,738,70,160]],
+ ["Ingol AE4","Sedan",2019,248,1000000,1600,"B","#1b2a72","Aile","sedan","own","own","chrome",1,"I4",[4730,1850,1530,344,890,1040,138,695,900,985,1460,2340,3300,4060,742,70,162]],
+ ["Nippon Landor 250","Arazi",2025,326,1500000,2380,"A","#c9ab78","SUV","trail","own","own","square",12,"V6",[4900,1990,1900,420,890,980,238,1010,1180,1180,1420,1960,4280,4560,860,70,80]],
+ ["Nippon Hilor","Pikap",2022,204,850000,2190,"C","#f1f2f0","Ticari","pick","own","own","urban",12,"I4",[5300,1930,1820,424,980,1150,246,950,1130,1110,1390,2150,3180,3480,800,70,110]],
+ ["Nippon Landor 300","SUV",2023,415,2250000,2550,"A","#eceae4","SUV","suv","own","own","chrome",9,"V6",[5000,1990,1900,404,920,1000,220,950,1130,1150,1400,2060,4120,4620,825,70,105]],
+ ["Nippon Rava","SUV",2021,203,848000,1640,"C","#66705a","SUV","suv","own","own","black",9,"I4",[4600,1880,1690,376,890,900,196,830,1030,1100,1330,2100,3600,4160,775,78,125]],
+ ["Nippon Rava Sport","SUV",2022,306,1300000,1910,"B","#b81a25","SUV","suv","own","own","black",9,"I4",[4610,1890,1680,378,890,900,190,820,1025,1100,1330,2100,3600,4160,775,80,125]],
+ ["Nippon Yarin","Hatchback",2022,116,430000,1090,"D","#a9792f","Şehir","hatch","own","own","black",0,"I3",[3950,1760,1500,340,790,720,142,700,925,1010,1080,1820,3080,3620,765,76,120]],
+ ["Nippon Yarin Cross","Crossover",2023,130,500000,1240,"D","#c49a2e","Şehir","crossover","own","own","black",9,"I3",[4190,1790,1590,356,820,760,172,760,965,1040,1180,1900,3220,3780,768,76,128]],
+ ["Nippon Provan City","Minibüs",2021,130,500000,1560,"D","#a9aeb3","Ticari","van","own","own","urban",9,"I4",[4420,1860,1810,344,880,820,158,830,1020,1060,1100,1760,4020,4300,850,60,70]],
+ ["Kuroda Skylar GT","Coupé",1999,340,1590000,1560,"A","#b9c0c8","Spor","coupe","own","own","two slope",14,"I6",[4600,1800,1450,348,930,1020,118,690,880,960,1560,2320,3060,3900,712,84,130]],
+ ["Nippon Suprema","Coupé",1997,330,1530000,1510,"A","#e2571b","Spor","coupe","own","own","two slope",14,"I6",[4510,1830,1390,338,930,960,114,700,885,925,1600,2340,2940,4080,690,96,180]],
+ ["Bison Chargor","Muscle",1970,620,7000000,1720,"S","#15161a","Klasik","muscle","own","own","chrome",4,"V8",[5200,1980,1500,368,1000,1180,132,800,940,940,1960,2700,3240,4360,690,90,150]],
+ ["Rota RT-7","Coupé",2002,420,2300000,1270,"A","#ec6a1c","Spor","coupe","own","own","black wing two",14,"I4",[4300,1860,1340,336,900,920,102,670,860,890,1480,2180,2760,3760,672,110,200]]
 ].map(([name,type,year,hp,was,kg,grade,color,category,kind,noseStyle,lights,flags,family,engine,mm],id)=>({
  // The list above holds the second price list, today's price comes from the power.
- name,type,year,hp,was,base:priceFor(hp),kg,grade,color,category,kind,noseStyle,lights,family,engine,id,tailStyle:tails[id],
+ name,type,year,hp,was,base:priceFor(hp),kg,grade,color,category,kind,noseStyle,lights,family,engine,id,tailStyle:tails[id]||'own',
  trim:flags.split(' '),dimensions:mm.map(n=>n/1000)
 }));
 // Die-cast proportions: oversized wheels and full hips, with a silhouette that belongs to each body type.
@@ -2176,7 +2205,11 @@ function dieCast(m){
 // Base prices before 1.41. Saves use them once to carry purchase costs over to the new list.
 const oldPrices=[325000,535000,895000,1130000,1760000,2260000,3620000,5280000,7750000,399000,725000,1480000,2800000,3140000,1880000,205000,435000,267500,502500,595000,965000,1447500,1620000,1712500,620000,1030000,990000,1995000,2920000,5950000,415000,1347500,1962500,1172500,2725000,432500,1470000,2117500,1062500,1802500,2397500,1247500,902500,2410000,3162500,775000,1337500,1737500,3825000,7950000,2575000,4100000,5700000,8900000,13375000,260000,705000,965000,930000,347500,665000,1110000,1292500,3472500,7100000,312500,715000,1240000,1680000,2150000,2650000,2950000,3300000,780000,9800000];
 const blueprints=models.map(dieCast);
-const electricIds=models.filter(m=>m.engine==='EV').map(m=>m.id);
+// Taken out because another car looks the same. The rows stay: their place in the list is the save number.
+const retiredIds=[53,67,76,80,82,87,89],shownModels=models.filter(m=>!retiredIds.includes(m.id));
+// Sold one by one for real money in club.js. No listing, wreck or market offers them.
+const paidIds=[91,92,93,94],openIds=models.filter(m=>!paidIds.includes(m.id)&&!retiredIds.includes(m.id)).map(m=>m.id);
+const electricIds=shownModels.filter(m=>m.engine==='EV').map(m=>m.id);
 const fleetGroups=['Tümü','Yeni','Şehir','Aile','Spor','SUV','Açık','Klasik','Ticari','Elektrikli'];
 const inFleetGroup=(m,idx)=>!idx||(idx===1?m.year>=2025:idx===9?m.engine==='EV':m.category===fleetGroups[idx]);
 
@@ -2386,7 +2419,7 @@ const wreckLabel=c=>(wreckKinds[c.crash]||['Kazalı'])[0];
 function wreckAds(taken,refresh){
  let seed=S.day*6151+refresh*9341+77;
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);rand();
- const order=models.map(m=>m.id).sort((a,b)=>models[a].base-models[b].base||a-b),n=order.length,used=new Set(taken);
+ const order=[...openIds].sort((a,b)=>models[a].base-models[b].base||a-b),n=order.length,used=new Set(taken);
  const ads=[[0,.24],[.2,.55],[.5,.95]].map(([lo,hi],k)=>{
   let at=Math.floor(n*(lo+(hi-lo)*rand()));
   for(let t=0;t<n&&used.has(order[at]);t++)at=(at+1)%n;
@@ -2807,6 +2840,457 @@ const CoachFinish=(()=>{
 </script>
 <script>
 'use strict';
+// Second series, ids 75 and up. Every face, lamp and wing here is drawn for this game.
+// No badge, ring, star or lettering is placed on any of them.
+// Face coordinates: q runs from the centre (0) to the corner (1) and on along the wing in metres,
+// t runs from the bonnet edge (0) to the bottom of the bumper (1).
+const Atelier=(()=>{
+ const {pi,mix,smooth}=MeshKit,{abs,sin,cos,sign,sqrt,max,min}=Math;
+ const curve=(c,u)=>{
+  if(typeof c==='number')return c;
+  const x=max(0,min(1,u))*(c.length-1),i=min(c.length-2,x|0);return mix(c[i],c[i+1],x-i)
+ };
+ const looks={
+  // Long saloon: a wide shield with chevron slats and a bright bar low in the bumper.
+  75:{arch:.085,wheel:{form:'twin',n:5,w:.13,off:.085,dish:.35,tone:'silver'},line:1,fin:1,lipDeck:1,hood:3,plate:.735,
+   open:[{w:[.60,.57,.47],top:[.17,.13,.12,.13,.17],bot:[.50,.565,.565,.565,.50],fill:'chevron',n:15,frame:'chrome'},
+    {w:[.60,.50],top:[.70,.68,.70],bot:.86,fill:'rows',n:3,frame:'black'},{q:[.70,.95],top:[.62,.55],bot:[.84,.78],fill:'fins',n:3,frame:'paint'}],
+   raised:[{w:[.72,.66],top:[.885,.875,.885],bot:.918,mat:'chrome',h:.035}],
+   lamp:{q:[.63,1.13],top:[.105,.035],bot:[.275,.215,.12],style:'sticks'},
+   tail:{q:[.44,1.17],top:[.10,.085],bot:[.235,.25,.19],style:'comb'},bridge:'chrome',tag:.40,tips:'slot',lower:'chrome'},
+  76:{arch:.085,wheel:{form:'turbine',n:14,w:.10,rake:.46,dish:.25,tone:'silver'},line:1,rails:'silver',fin:1,wiper:1,flap:1,hood:3,plate:.735,
+   open:[{w:[.60,.57,.47],top:[.17,.13,.12,.13,.17],bot:[.50,.565,.565,.565,.50],fill:'rows',n:5,frame:'chrome'},
+    {w:[.60,.50],top:[.70,.68,.70],bot:.86,fill:'rows',n:3,frame:'black'},{q:[.70,.95],top:[.62,.55],bot:[.84,.78],fill:'fins',n:3,frame:'paint'}],
+   raised:[{w:[.72,.66],top:[.885,.875,.885],bot:.918,mat:'silver',h:.035}],
+   lamp:{q:[.63,1.13],top:[.105,.035],bot:[.275,.215,.12],style:'sticks'},
+   tail:{q:[.50,1.16],top:[.11,.09],bot:[.265,.28,.20],style:'comb'},tag:.36,tips:'slot',lower:'chrome'},
+  // The smaller estate keeps a slim upper slot and one deep, hooked intake.
+  77:{arch:.085,wheel:{n:7,w:.18,rake:.10,dish:.35,tone:'cut'},rails:'silver',fin:1,wiper:1,flap:1,hood:1,plate:.62,
+   open:[{w:[.56,.52],top:[.15,.12,.15],bot:[.255,.29,.255],fill:'rows',n:2,frame:'silver'},
+    {w:[.50,.62,.55],top:[.46,.44,.44,.46],bot:[.84,.86,.86,.84],fill:'mesh',frame:'black'},{q:[.73,.96],top:[.52,.44],bot:[.86,.79],fill:'fins',n:2,frame:'black'}],
+   lamp:{q:[.60,1.14],top:[.13,.045],bot:[.25,.27,.15],style:'brow'},
+   tail:{q:[.46,1.17],top:[.13,.09],bot:[.24,.29,.21],style:'stair'},tag:.40,tips:'slot',lower:'black'},
+  // Flagship: tall upright blades, three light cubes, a full-width bright line at the back.
+  78:{arch:.08,wheel:{form:'plate',n:12,hole:[.56,.17,.052],dish:.30,tone:'chrome'},line:1,fin:1,sun:1,hood:0,plate:.80,
+   open:[{w:[.47,.50,.44],top:[.13,.10,.10,.13],bot:[.55,.59,.59,.55],fill:'blades',n:19,frame:'chrome'},
+    {w:[.62,.54],top:.70,bot:[.87,.88,.87],fill:'mesh',frame:'silver'},{q:[.72,.95],top:[.66,.60],bot:[.84,.80],fill:'fins',n:2,frame:'silver'}],
+   lamp:{q:[.56,1.12],top:[.10,.04],bot:[.25,.24,.14],style:'cubes'},
+   tail:{q:[.42,1.18],top:[.12,.10],bot:[.20,.27,.22],style:'lines'},bridge:'chrome',tag:.37,tips:'slot',lower:'chrome'},
+  // Angular crossover: a slot from lamp to lamp over a low, wide mouth.
+  79:{arch:.09,wheel:{form:'y',n:5,w:.15,split:.30,dish:.45,tone:'silver'},line:1,rails:'silver',fin:1,wiper:1,flap:1,hood:4,plate:.60,
+   open:[{w:[.50,.47],top:[.13,.12,.13],bot:[.27,.28,.27],fill:'cells',n:9,frame:'silver'},
+    {w:[.46,.60,.52],top:[.42,.40,.42],bot:[.76,.78,.76],fill:'blades',n:13,frame:'silver'},{q:[.70,.96],top:[.56,.48],bot:[.78,.72],fill:'bar',frame:'silver'}],
+   raised:[{w:[.70,.60],top:.83,bot:.90,mat:'silver',h:.05}],
+   lamp:{q:[.56,1.13],top:[.115,.045],bot:[.30,.25,.17],style:'step'},
+   tail:{q:[.52,1.17],top:[.12,.085],bot:[.30,.27,.24],style:'loop'},tag:.33,tips:'none',lower:'skid'},
+  80:{arch:.09,wheel:{form:'fork',n:5,w:.14,split:.17,rake:.12,dish:.40,tone:'cut'},line:1,rails:'silver',fin:1,wiper:1,flap:1,hood:2,plate:.60,
+   open:[{w:[.52,.49],top:[.13,.12,.13],bot:[.25,.26,.25],fill:'rows',n:2,frame:'silver'},
+    {w:[.50,.63,.50],top:[.39,.37,.37,.39],bot:[.80,.83,.83,.80],fill:'mesh',frame:'silver'},{q:[.73,.95],top:[.50,.42],bot:[.83,.77],fill:'fins',n:1,frame:'silver'}],
+   lamp:{q:[.58,1.13],top:[.105,.04],bot:[.26,.26,.17],style:'step'},
+   tail:{q:[.48,1.17],top:[.11,.085],bot:[.28,.22,.25],style:'lines'},tag:.35,tips:'slot',lower:'skid',marks:1},
+  81:{arch:.085,wheel:{n:6,w:.25,rake:.30,taper:1,dish:.30,tone:'gun'},line:1,fin:1,lipDeck:1,hood:4,plate:.60,
+   open:[{w:[.47,.44],top:[.14,.13,.14],bot:[.23,.24,.23],fill:'cells',n:7,frame:'black'},
+    {w:[.52,.66,.56],top:[.40,.385,.385,.40],bot:[.80,.83,.83,.80],fill:'mesh',frame:'silver'},{q:[.75,.97],top:[.55,.47],bot:[.83,.76],fill:'fins',n:1,frame:'silver'}],
+   lamp:{q:[.55,1.12],top:[.12,.05],bot:[.24,.27,.16],style:'hook'},
+   tail:{q:[.46,1.16],top:[.12,.09],bot:[.26,.23,.22],style:'loop'},tag:.40,tips:'round',lower:'black'},
+  82:{arch:.085,wheel:{n:16,w:.072,dish:.55,tone:'chrome'},line:1,fin:1,hood:2,plate:.57,
+   open:[{w:[.50,.47],top:[.13,.12,.13],bot:[.24,.25,.24],fill:'rows',n:3,frame:'chrome'},
+    {w:[.47,.58,.52],top:[.40,.39,.40],bot:[.74,.76,.74],fill:'rows',n:6,frame:'chrome'},{q:[.68,.96],top:[.64,.56],bot:[.80,.74],fill:'bar',frame:'chrome'}],
+   raised:[{w:[.74,.68],top:.86,bot:.895,mat:'black',h:.04}],
+   lamp:{q:[.56,1.13],top:[.11,.045],bot:[.28,.24,.15],style:'hook'},
+   tail:{q:[.45,1.17],top:[.11,.085],bot:[.25,.26,.20],style:'stair'},tag:.40,tips:'round',lower:'chrome'},
+  // Expedition wagon: one dark band with stacked light bars and square openings.
+  83:{arch:.105,clad:1,wheel:{form:'plate',n:8,hole:[.58,.088,.088],dish:.80,tone:'white',ratio:.62},mud:1,rack:1,fin:1,wiper:1,flap:1,steps:1,sun:1,hood:1,plate:.70,mirror:'black',
+   raised:[{w:1.02,top:.10,bot:.40,mat:'black',h:.022},{w:[.98,.94],top:.52,bot:.80,mat:'carbon',h:.046,edge:1},{w:[.42,.34],top:.76,bot:.93,mat:'steel',h:.058,edge:1}],
+   open:[{w:[.50,.50],top:.135,bot:.365,fill:'cells',n:6,frame:'black',h:.03},{w:[.40,.44],top:.58,bot:.70,fill:'rows',n:2,frame:'black',h:.055}],
+   lamp:{q:[.57,1.07],top:.125,bot:.375,style:'stack',h:.024},fog:[{q:.72,t:.66,r:.045,h:.055}],
+   tail:{q:[.76,1.09],top:.11,bot:.42,style:'tower'},tag:.46,tips:'one',lower:'guard'},
+  // Double cab: two heavy bars in a wide mouth, dark arches, a hoop behind the cab.
+  84:{arch:.115,clad:1,wheel:{n:6,w:.31,slot:1,dish:.75,tone:'black',lip:'gun',bolts:16,ratio:.63},mud:1,hoop:1,scoop:1,steps:1,hood:0,plate:.68,mirror:'black',
+   open:[{w:[.52,.60,.50],top:[.15,.13,.13,.15],bot:[.50,.53,.53,.50],fill:'heavy',n:3,frame:'black'},
+    {w:[.56,.48],top:.64,bot:.82,fill:'rows',n:2,frame:'black'},{q:[.70,.95],top:[.56,.50],bot:[.82,.76],fill:'fog',frame:'black'}],
+   raised:[{w:[.46,.40],top:.86,bot:.94,mat:'steel',h:.05}],
+   lamp:{q:[.60,1.12],top:[.13,.07],bot:[.33,.32,.22],style:'hook'},
+   tail:{q:[.79,1.09],top:.10,bot:.46,style:'tower'},tag:.52,tips:'one',lower:'bar'},
+  // Tall seven-seater: broad columns and square lamps that sit outside them.
+  85:{arch:.10,wheel:{form:'twin',n:6,w:.12,off:.075,dish:.55,tone:'chrome',ratio:.64},mud:1,rails:'silver',fin:1,wiper:1,flap:1,steps:1,sun:1,hood:1,plate:.72,
+   open:[{w:[.60,.62,.58],top:.11,bot:[.49,.51,.51,.49],fill:'heavy',n:3,frame:'chrome'},
+    {w:[.60,.54],top:.66,bot:.80,fill:'rows',n:2,frame:'black'},{q:[.74,.96],top:[.60,.54],bot:[.80,.76],fill:'fog',frame:'silver'}],
+   raised:[{w:[.62,.56],top:.85,bot:.93,mat:'silver',h:.05}],
+   lamp:{q:[.68,1.11],top:[.105,.07],bot:[.35,.34,.28],style:'quad'},
+   tail:{q:[.60,1.15],top:.12,bot:[.30,.30,.27],style:'lines'},tag:.38,tips:'one',lower:'guard'},
+  // Trail crossover with dark cladding, and its lower, painted sister.
+  86:{arch:.10,clad:1,wheel:{form:'y',n:6,w:.14,split:.22,dish:.55,tone:'black',lip:'gun'},rails:'silver',fin:1,wiper:1,flap:1,hood:5,plate:.62,mirror:'black',
+   open:[{w:[.44,.54,.48],top:[.15,.13,.13,.15],bot:[.42,.45,.45,.42],fill:'mesh',frame:'black'},
+    {w:[.60,.52],top:.60,bot:.80,fill:'rows',n:3,frame:'black'},{q:[.70,.96],top:[.52,.46],bot:[.78,.72],fill:'fog',frame:'black'}],
+   raised:[{w:[.66,.54],top:.84,bot:.93,mat:'silver',h:.055,edge:1}],
+   lamp:{q:[.60,1.13],top:[.13,.05],bot:[.28,.27,.17],style:'brow'},
+   tail:{q:[.56,1.17],top:[.15,.09],bot:[.25,.25,.22],style:'stair'},bridge:'black',tag:.36,tips:'round',lower:'skid'},
+  87:{arch:.09,wheel:{n:9,w:.13,rake:-.12,dish:.40,tone:'black',accent:'#d3202a'},rails:'black',fin:1,wiper:1,flap:1,hood:5,plate:.58,mirror:'black',
+   open:[{w:[.40,.46,.44],top:[.17,.15,.17],bot:[.33,.35,.33],fill:'rows',n:3,frame:'black'},
+    {w:[.52,.66,.60],top:[.50,.47,.47,.50],bot:[.86,.88,.88,.86],fill:'mesh',frame:'black'},{q:[.76,.97],top:[.50,.42],bot:[.82,.76],fill:'fog',frame:'black'}],
+   lamp:{q:[.55,1.14],top:[.15,.05],bot:[.25,.28,.15],style:'cubes'},
+   tail:{q:[.50,1.17],top:[.15,.09],bot:[.24,.26,.22],style:'loop'},bridge:'black',tag:.36,tips:'round',lower:'black'},
+  // Round-cheeked city hatch and the taller version of it.
+  88:{arch:.085,wheel:{n:8,w:.15,petal:1,dish:.30,tone:'silver'},fin:1,wiper:1,hood:1,plate:.60,mirror:'black',
+   open:[{w:[.40,.62,.58],top:[.45,.41,.40,.41,.45],bot:[.84,.87,.88,.87,.84],fill:'rows',n:6,frame:'black'},{q:[.76,.95],top:[.56,.50],bot:[.80,.75],fill:'fog',frame:'paint'}],
+   raised:[{w:[.36,.33],top:[.20,.19,.20],bot:[.225,.215,.225],mat:'black',h:.012}],
+   lamp:{q:[.50,1.13],top:[.20,.055],bot:[.29,.32,.16],style:'eye'},
+   tail:{q:[.56,1.15],top:[.13,.09],bot:[.27,.28,.24],style:'eye'},bridge:'black',tag:.44,tips:'none',lower:'black'},
+  89:{arch:.09,wheel:{form:'mesh',n:8,w:.075,rake:.20,dish:.30,tone:'cut'},fin:1,wiper:1,flap:1,hood:1,plate:.53,mirror:'black',
+   open:[{w:[.42,.38],top:[.25,.235,.25],bot:[.36,.375,.36],fill:'cells',n:9,frame:'black'},
+    {w:[.60,.64],top:[.64,.62,.64],bot:[.85,.87,.85],fill:'rows',n:4,frame:'black'},{q:[.76,.95],top:[.54,.48],bot:[.80,.74],fill:'fins',n:1,frame:'black'}],
+   lamp:{q:[.50,1.13],top:[.18,.055],bot:[.28,.30,.17],style:'eye'},
+   tail:{q:[.40,1.16],top:[.10,.085],bot:[.20,.21,.20],style:'lines'},bridge:'lit',tag:.36,tips:'none',lower:'skid'},
+  // Family van: a thin slot, tall lamps, tall lights at the back.
+  90:{arch:.08,wheel:{form:'plate',n:9,hole:[.66,.055,.15],dish:.12,tone:'silver',ratio:.66},wiper:1,flap:1,slide:1,hood:0,plate:.60,
+   open:[{w:[.48,.45],top:[.16,.14,.16],bot:[.24,.25,.24],fill:'rows',n:2,frame:'silver'},
+    {w:[.60,.56],top:[.68,.66,.68],bot:.86,fill:'rows',n:4,frame:'black'},{q:[.72,.95],top:[.60,.54],bot:[.80,.76],fill:'fog',frame:'black'}],
+   lamp:{q:[.56,1.10],top:[.12,.04],bot:[.34,.31,.24],style:'cubes'},
+   tail:{q:[.79,1.07],top:.03,bot:.47,style:'tower'},tag:.47,tips:'none',lower:'black'},
+  // Nineties coupe: twin square lamps, an open cooler, square tail lights, one thick and one thin stripe.
+  91:{arch:.085,wheel:{n:6,w:.24,taper:1,dish:.80,tone:'bronze',lip:'chrome'},hood:2,plate:0,stripe:{color:0x1d49a8,bands:[[.20,.44],[.50,.545]]},wing:'plank',lip:1,
+   open:[{w:[.40,.42],top:.15,bot:.27,fill:'rows',n:3,frame:'black'},{w:[.52,.50],top:.50,bot:.80,fill:'cooler',frame:'paint'},
+    {q:[.62,.93],top:[.50,.47],bot:[.61,.58],fill:'bar',frame:'paint'},{q:[.62,.95],top:[.68,.64],bot:[.84,.80],fill:'fins',n:2,frame:'paint'}],
+   lamp:{q:[.47,1.08],top:[.13,.085],bot:[.33,.32,.28],style:'square'},
+   tail:{style:'chips'},tag:.52,tips:'big',lower:'black'},
+  // Rounded coupe: one big ring per side, a smiling mouth and a tall painted wing.
+  92:{arch:.095,wheel:{form:'mesh',n:10,w:.066,rake:.24,dish:.90,tone:'gold',lip:'chrome'},hood:1,plate:0,vents:1,wing:'swan',
+   open:[{w:[.40,.50,.42],top:[.52,.49,.49,.52],bot:[.80,.84,.84,.80],fill:'cooler',frame:'paint'},{q:[.62,.90],top:[.62,.55],bot:[.82,.78],fill:'fins',n:2,frame:'paint'}],
+   lamp:{q:[.50,1.10],top:[.21,.12],bot:[.35,.42,.33],style:'ring'},
+   tail:{q:[.44,1.12],top:[.15,.13],bot:[.33,.35,.30],style:'slash'},tag:.54,tips:'big',lower:'black'},
+  // Seventies muscle: four round lamps in a dark full-width mouth, bright bumper, open blower.
+  93:{arch:.085,wheel:{n:5,w:.37,slot:1,dish:1,tone:'chrome',ratio:.68},hood:0,plate:0,blower:1,duck:1,
+   open:[{w:[.95,.93],top:[.13,.11,.11,.13],bot:[.52,.54,.54,.52],fill:'rows',n:7,frame:'chrome'}],
+   raised:[{w:1.02,top:.60,bot:.70,mat:'chrome',h:.046,edge:1}],
+   round:[{q:.52,t:.325,r:.088},{q:.78,t:.325,r:.088}],
+   tail:{style:'frames'},tag:.60,tips:'pair',lower:'chrome'},
+  // Drift coupe: raised lamp pods, bolted arches, dark dish wheels.
+  94:{arch:.115,bolts:1,wheel:{form:'fork',n:5,w:.13,split:.20,dish:.95,tone:'gun',lip:'chrome'},hood:1,plate:0,vents:1,pods:1,lip:1,
+   open:[{w:[.46,.56,.44],top:[.46,.44,.44,.46],bot:[.80,.84,.84,.80],fill:'cooler',frame:'black'},{q:[.66,.94],top:[.56,.48],bot:[.84,.78],fill:'fins',n:2,frame:'black'}],
+   small:{q:[.62,.90],top:[.30,.27],bot:[.375,.35]},
+   tail:{q:[.40,1.14],top:[.14,.12],bot:[.30,.31,.27],style:'band'},tag:.50,tips:'big',lower:'black'}
+ };
+ // Wheel finishes: dark flank, face, ridge, bright edge.
+ const tones={chrome:['#7d8793','#aab4be','#f4f8fc','#f4f8fc'],silver:['#78828d','#b3bcc5','#d9e0e6','#edf1f5'],cut:['#171a20','#dbe2e8','#f1f5f8','#2a3038'],black:['#0c0e12','#20252c','#343b45','#59636f'],
+  gun:['#20252c','#4b545f','#66717d','#98a4b0'],bronze:['#4a2f16','#8c5c2b','#b27a3f','#e0aa68'],gold:['#6d4f17','#b98d34','#dfb757','#fbe39a'],white:['#8c949b','#dfe3e6','#f5f7f8','#ffffff'],dark:['#12151a','#282e38','#3b434e','#616770']};
+ // The visible part of a wheel, from the hub to the lip. Distances are shares of the rim, z is a share of the half width.
+ function rim(o,{vertex,lathe,idx,rim,half,town,detail,alloy}){
+  const [side,face,ridge,edge]=tones[alloy===1?'bronze':alloy===2?'dark':o.tone],lip=tones[alloy===2?'dark':o.lip||(o.tone==='cut'||o.tone==='white'?'silver':o.tone)];
+  const D=o.dish,n=o.n,inner=mix(.90,.80,D),floor=mix(.90,.46,D),hub=mix(.80,.70,D),form=o.form||'plain';
+  const z=v=>half*v;
+  lathe([[inner,floor,lip[0]],[inner+.012,floor+.01,lip[1]],[mix(inner,.95,.35),mix(floor,.98,.30),lip[2]],[mix(inner,.95,.62),mix(floor,.98,.58),lip[0]],[mix(inner,.95,.85),mix(floor,.98,.84),lip[1]],[.955,.985,lip[3]],[.99,1.004,lip[3]],[1.02,1,lip[0]],[1.032,.965,lip[0]]].map(([r,h,c])=>[rim*r,z(h),c]));
+  if(o.accent&&!town)lathe([[rim*.966,z(1.0),o.accent],[rim*.976,z(1.012),o.accent],[rim*1.004,z(1.012),o.accent],[rim*1.012,z(.998),o.accent]]);
+  const at=(a,d,o,h,c)=>vertex((d*cos(a)-o*sin(a))*rim,(d*sin(a)+o*cos(a))*rim,z(h),c);
+  const far=inner+.035,mid=[mix(.76,.70,D),mix(.80,.60,D),mix(.86,.50,D),mix(.895,.44,D)];
+  const span=o.petal?[.45,.62,.95,1.35,1.75]:o.taper?[1.35,1.15,.88,.72,.70]:form==='turbine'?[.75,.85,1,1.1,1.15]:[1.05,.96,.80,.86,1.10];
+  const turn=form==='turbine'?[0,.18,.48,.78,1]:form==='y'?[0,0,.22,.66,1]:form==='mesh'?[-1,-.70,-.10,.52,1]:[0,.052,.245,.67,1];
+  function spoke(a,k,off=0,lift=0){
+   const profile=town?[[-1,.034],[1,.018]]:[[-1,-.172],[-1,0],[-.72,.039],[-.31,.055],[.72,.048],[1,0],[1,-.164]],rows=[.10,.24,.46,.68,far],m=profile.length,first=[];
+   rows.forEach((d,i)=>{for(const [s,h] of profile){const v=at(a+k*turn[i],d,off+.5*s*o.w*span[i],(i?mid[i-1]:hub)+h+lift,h<=0?side:s<-.57?edge:h>.052?ridge:face);if(!first.length)first.push(v)}});
+   for(let i=1;i<rows.length;i++)for(let j=1;j<m;j++){const v=first[0]+(i-1)*m+j-1;idx.push(v,v+m,v+1,v+1,v+m,v+m+1)}
+  }
+  const oval=(a,d,rx,ry,h,c,grow=0)=>{
+   const N=town?8:18,mid0=at(a,d,0,h,c);
+   for(let j=0;j<N;j++){const t=2*pi*j/N;at(a,d+(rx+grow)*cos(t),(ry+grow)*sin(t),h,c)}
+   for(let j=0;j<N;j++)idx.push(mid0,mid0+1+j,mid0+1+(j+1)%N)
+  };
+  if(form==='plate'){
+   const level=d=>mix(hub+.02,floor+.05,smooth(.22,inner,d));
+   lathe([0,.20,.32,.44,.56,.68,.76,inner+.01].map((d,i)=>[rim*d,z(level(d)),i%3===1?ridge:face]));
+   const [d,rx,ry]=o.hole;
+   for(let i=0;i<n;i++){const a=2*pi*i/n+.18,h=max(level(d-rx),level(d+rx));if(!town)oval(a,d,rx,ry,h+.012,edge,.016);oval(a,d,rx,ry,h+.020,'#08090c')}
+  }else for(let i=0;i<n;i++){
+   const a=2*pi*i/n+.18,r=o.rake||0;
+   if(form==='twin'){spoke(a,r,-o.off);spoke(a,r,o.off)}
+   else if(form==='fork'||form==='y'){spoke(a,r-o.split);spoke(a,r+o.split)}
+   else if(form==='mesh'){spoke(a,r);spoke(a,-r,0,.014)}
+   else spoke(a,r);
+   if(o.slot&&!town){const p=[at(a,.33,-.035,mix(mid[0],mid[1],.4)+.066,'#14171c'),at(a,.33,.035,mix(mid[0],mid[1],.4)+.066,'#14171c'),at(a,.66,.045,mid[2]+.085,'#14171c'),at(a,.66,-.045,mid[2]+.085,'#14171c')];idx.push(p[0],p[1],p[2],p[0],p[2],p[3])}
+  }
+  // Plain hub cap without any mark on it.
+  lathe([[0,.20,ridge],[.075,.195,face],[.092,.17,side],[.105,.16,edge],[.175,.10,face],[.19,-.04,side]].map(([r,h,c])=>[rim*r,z(hub+h),c]),town?12:24);
+  if(detail)for(let i=0;i<5;i++){const a=2*pi*(i+.5)/5+.18;lathe([[0,z(hub+.13),edge],[rim*.022,z(hub+.13),face],[rim*.03,z(hub),side]],6,rim*.145*cos(a),rim*.145*sin(a))}
+  if(o.bolts&&detail)for(let i=0;i<o.bolts;i++){const a=2*pi*i/o.bolts;lathe([[0,z(1.03),'#c3ccd5'],[rim*.017,z(1.03),'#98a4b0'],[rim*.022,z(.98),side]],6,rim*.955*cos(a),rim*.955*sin(a))}
+  return face
+ }
+ // A closed outline on the bumper. Ends and edges may bend, g grows it, h lifts it.
+ const outline=(at,d,s=1)=>(u,v,h=0,g=0)=>{
+  const c=(d.round??.018)*(1-sqrt(max(0,1-abs(v*2-1)**5)));
+  const w=d.w,a=w?-curve(w,v):curve(d.q[0],v),b=w?curve(w,v):curve(d.q[1],v);
+  return at(s*mix(a-g+c,b+g-c,u),mix(curve(d.top,u)-g*1.2,curve(d.bot,u)+g*1.2,v),(d.h||0)+h)
+ };
+ function kitOf(k){
+  const {at,sheet,trace,sc,Z,C}=k,tall=q=>max(.2,at(q,0)[1]-C);
+  // Round or squared shapes measured in metres, p=2 is a circle, larger p is a rounded square.
+  const blob=(s,q,t,rx,ry=rx,p=2,base=0)=>{
+   const high=tall(min(1,abs(q)));
+   return (u,v,h=0)=>{
+    const a=2*pi*u,c=cos(a),n=sin(a),x=sign(c)*abs(c)**(2/p),y=sign(n)*abs(n)**(2/p);
+    return at(s*(q+x*v*rx/Z),t+y*v*ry/high,base+h)
+   }
+  };
+  const ring=(m,f,r0,r1,h0,h1)=>sheet(m,sc(32,20,12),1,(u,v)=>f(u,mix(r0,r1,v),mix(h0,h1,v)));
+  const led=(f,m,pts,r=.0085,h=.045)=>{for(let j=1;j<pts.length;j++)trace(m,sc(10,6,3),t=>f(mix(pts[j-1][0],pts[j][0],t),mix(pts[j-1][1],pts[j][1],t),h),r)};
+  const cell=(f,m,u0,u1,v0,v1,skew=0,h=.042)=>sheet(m,sc(8,5,3),2,(u,v)=>f(mix(u0,u1,u)+skew*(v-.5),mix(v0,v1,v),h));
+  const halo=(f,m,u,v,a,b,r=.009,h=.046)=>trace(m,sc(28,18,12),t=>f(u+a*cos(2*pi*t),v+b*sin(2*pi*t),h),r);
+  const orb=(f,m,u,v,a,b,h=.046)=>sheet(m,sc(20,14,10),1,(x,y)=>f(u+a*y*cos(2*pi*x),v+b*y*sin(2*pi*x),h));
+  return {blob,ring,led,cell,halo,orb}
+ }
+ function fill(k,f,d){
+  const {bar,sheet,trace,meshGrille,full,town,sc,m}=k,n=d.n||4,wide=sc(33,19,9);
+  switch(d.fill){
+   case 'mesh':if(full)meshGrille(f,d.rows||6,d.cols||16);else for(let j=1;j<4;j++)bar(m.gun,f,.02,.98,j/4-.03,j/4+.01,.02,wide);break;
+   case 'rows':for(let j=0;j<n;j++){const v=(j+.5)/n;bar(d.frame==='chrome'||d.frame==='silver'?m.silver:m.gun,f,.012,.988,v-.16/n,v+.13/n,.034,wide);if(full)bar(m.black,f,.012,.988,v+.13/n,v+.24/n,.026,wide)}break;
+   case 'heavy':for(let j=0;j<n;j++){const v=(j+.5)/n;bar(d.frame==='chrome'?m.silver:m.gun,f,.01,.99,v-.27/n,v+.2/n,.05,wide);bar(m.black,f,.01,.99,v+.2/n,v+.34/n,.038,wide)}
+    if(!town)for(const u of [.2,.4,.6,.8])bar(m.black,f,u-.006,u+.006,.02,.98,.026,2);break;
+   case 'blades':for(let j=1;j<n;j++){const u=j/n;bar(m.silver,f,u-.13/n,u+.13/n,.02,.98,.042,2)}break;
+   case 'cells':for(let j=0;j<=n;j++){const u=j/n;bar(m.gun,f,max(0,u-.13/n),min(1,u+.13/n),.02,.98,.036,2)}if(!town)bar(m.gun,f,.01,.99,.45,.55,.03,wide);break;
+   case 'chevron':
+    for(const s of [-1,1])for(let j=0;j<n/2;j++){
+     // Blades fan outwards from the middle, so nothing crosses in the centre.
+     const u=.035+.44*j/(n/2);
+     sheet(m.silver,2,sc(6,4,2),(a,v)=>f(max(0,min(1,.5+s*(u+(.075*u/.44+.010)*(1-v)*1.1+(a-.5)*.012))),.02+.96*v,.036))
+    }break;
+   case 'cooler':
+    for(let j=0;j<(town?4:9);j++){const c=town?4:9,v=(j+.5)/c;bar(j%2?m.steel:m.silver,f,.03,.97,v-.3/c,v+.24/c,.012,wide)}
+    for(const u of [.028,.972])bar(m.steel,f,u-.02,u+.02,.06,.94,.022,2);break;
+   case 'fins':for(let j=0;j<n;j++){const v=(j+1)/(n+1);bar(m.gun,f,.05,.95,v-.05,v+.05,.04,sc(12,8,4))}break;
+   case 'bar':bar(d.frame==='chrome'?m.chrome:m.silver,f,.08,.92,.42,.58,.035,sc(12,8,4));break
+  }
+ }
+ function headlamp(k,s,o){
+  const {layer,rim,m,at,town}=k,f=outline(at,o.lamp,s),{led,cell,halo,orb}=kitOf(k);
+  layer(m.smoke,f,.02,0,.8);rim(m.black,f,.002,.034,.016,0,.8);
+  if(!town)rim(m.gun,f,.030,.024,0,-.012,.8);
+  switch(o.lamp.style){
+   case 'sticks':led(f,m.snow,[[.06,.86],[.62,.86],[.95,.74]],.009);
+    for(let j=0;j<4;j++){cell(f,m.gun,.10+j*.17,.22+j*.17,.16,.70,-.05,.034);cell(f,m.ice,.12+j*.17,.20+j*.17,.22,.62,-.05)}cell(f,m.amber,.86,.93,.22,.58);break;
+   case 'brow':led(f,m.snow,[[.05,.20],[.55,.12],[.96,.16]],.012);for(let j=0;j<3;j++){cell(f,m.gun,.20+j*.2,.36+j*.2,.36,.84,0,.034);cell(f,m.ice,.225+j*.2,.335+j*.2,.44,.75)}break;
+   case 'cubes':led(f,m.snow,[[.07,.84],[.93,.82]],.010);for(let j=0;j<3;j++){cell(f,m.silver,.13+j*.25,.33+j*.25,.18,.70,0,.034);cell(f,m.smoke,.15+j*.25,.31+j*.25,.22,.66,0,.038);cell(f,m.ice,.18+j*.25,.28+j*.25,.30,.58)}break;
+   case 'step':led(f,m.snow,[[.05,.80],[.34,.80],[.42,.47],[.67,.47],[.75,.17],[.96,.17]],.011);
+    cell(f,m.ice,.10,.30,.30,.56);cell(f,m.ice,.50,.68,.64,.84);cell(f,m.gun,.36,.60,.14,.32,0,.036);cell(f,m.amber,.82,.93,.40,.62);break;
+   case 'hook':led(f,m.snow,[[.05,.18],[.30,.82],[.88,.80],[.96,.20]],.010);
+    for(let j=0;j<2;j++){cell(f,m.gun,.34+j*.25,.54+j*.25,.18,.64,0,.034);cell(f,m.ice,.37+j*.25,.51+j*.25,.27,.55)}break;
+   case 'stack':for(const v of [.22,.62]){cell(f,m.gun,.05,.95,v-.10,v+.24,0,.034);cell(f,m.snow,.09,.74,v-.03,v+.16);cell(f,m.amber,.80,.92,v-.03,v+.16)}break;
+   case 'quad':for(let j=0;j<2;j++)for(let i=0;i<2;i++){cell(f,m.silver,.10+i*.32,.38+i*.32,.09+j*.42,.45+j*.42,0,.034);cell(f,j?m.ice:m.snow,.14+i*.32,.34+i*.32,.15+j*.42,.39+j*.42)}
+    led(f,m.snow,[[.84,.10],[.88,.88]],.012);break;
+   case 'eye':led(f,m.snow,[[.05,.42],[.30,.17],[.94,.18]],.010);halo(f,m.silver,.40,.56,.115,.28);orb(f,m.ice,.40,.56,.085,.21);halo(f,m.silver,.66,.50,.085,.23,.007);orb(f,m.ice,.66,.50,.06,.17);break;
+   case 'square':for(const u of [.05,.50]){cell(f,m.chrome,u,u+.40,.10,.88,0,.034);cell(f,m.smoke,u+.03,u+.37,.16,.82,0,.038);cell(f,m.silver,u+.09,u+.31,.26,.72);cell(f,m.ice,u+.125,u+.275,.34,.64,0,.047)}
+    cell(f,m.amber,.93,.985,.14,.84);break;
+   case 'ring':halo(f,m.snow,.42,.50,.22,.36,.012);halo(f,m.silver,.42,.50,.155,.26,.010);orb(f,m.ice,.42,.50,.13,.21);orb(f,m.amber,.82,.44,.07,.16);break
+  }
+ }
+ function roundLamp(k,s,d){
+  const {m}=k,{blob,ring}=kitOf(k),f=blob(s,d.q,d.t,d.r,d.r,2,d.h||.03);
+  ring(m.black,f,1.02,1.22,.012,-.02);ring(m.chrome,f,.86,1.06,.03,.014);ring(m.smoke,f,.70,.88,.012,.03);ring(m.silver,f,.42,.72,.004,.014);ring(m.ice,f,0,.44,.02,.012)
+ }
+ function front(o,k){
+  const {at,cutout,layer,rim,bar,trace,m,sheet,town,sc}=k,{blob,ring}=kitOf(k);
+  for(const d of o.raised||[]){const f=outline(at,d);layer(m[d.mat],f,d.h,0,1.5);rim(d.edge?m.black:m[d.mat],f,.001,d.h,.012,0,1.4)}
+  for(const d of o.open||[])for(const s of d.w?[1]:[-1,1]){
+   const f=outline(at,d,s);cutout(f,d.w?1.3:.7,m[d.frame]||m.black,d.w?.044:.03);
+   if(d.fill==='fog'){
+    const q=(curve(d.q[0],.5)+curve(d.q[1],.5))/2,t=(curve(d.top,.5)+curve(d.bot,.5))/2,g=blob(s,q,t,.042);
+    ring(m.gun,g,.95,1.25,.034,.02);ring(m.ice,g,0,.97,.03,.034)
+   }else fill(k,f,d)
+  }
+  for(const d of o.fog||[])for(const s of [-1,1]){const g=blob(s,d.q,d.t,d.r,d.r,2,d.h);ring(m.black,g,.95,1.3,.03,0);ring(m.ice,g,0,.97,.026,.03)}
+  for(const d of o.round||[])for(const s of [-1,1])roundLamp(k,s,d);
+  for(const s of [-1,1]){
+   if(o.lamp)headlamp(k,s,o);
+   if(o.small){const f=outline(at,o.small,s);layer(m.smoke,f,.012,0,.6);rim(m.black,f,.001,.022,.012,0,.6);bar(m.ice,f,.10,.60,.25,.78,.026,6);bar(m.amber,f,.68,.92,.25,.78,.026,4)}
+  }
+  if(o.lip&&!k.aero)sheet(m.carbon,sc(60,34,16),3,(u,v)=>{const q=2*u-1,p=at(q,.955,.02+.085*v*(1-abs(q)**8));p[1]-=.012*v;return p})
+ }
+ function taillamp(k,s,o){
+  const {layer,rim,m,at,town}=k,d=o.tail,f=outline(at,d,s),{led,cell,halo,orb,blob,ring}=kitOf(k);
+  if(d.style==='chips'){
+   for(const q of [.60,.83]){
+    const g=blob(s,q,.245,.082,.072,5);
+    ring(m.seal,g,1.0,1.16,.03,.004);ring(m.ruby,g,0,1.02,.032,.03);
+    const e=(r0,r1,x,h)=>ring(x,g,r0,r1,h,h);e(.56,.86,m.red,.038);e(0,.34,q<.7?m.ice:m.amber,.038)
+   }
+   return
+  }
+  if(d.style==='frames'){
+   for(const t of [.235,.375]){
+    const g=outline(at,{q:[.22,.94],top:t-.05,bot:t+.05,round:.012},s);
+    rim(m.chrome,g,.002,.05,.016,0,1.3);layer(m.ruby,g,.03,0,1.2);
+    for(let j=0;j<5;j++)cell(g,m.red,.03+j*.19,.18+j*.19,.18,.82,0,.036)
+   }
+   return
+  }
+  const dark=['comb','band','lines','slash'].includes(d.style);
+  layer(dark?m.black:m.ruby,f,.026,0,1.1);rim(m.seal,f,.002,.032,.014,.001,1.1);
+  switch(d.style){
+   case 'comb':for(let j=0;j<6;j++)cell(f,j===1?m.ice:m.red,.05+j*.155,.13+j*.155,.16,.60+.045*j,-.05);led(f,m.red,[[.04,.86],[.95,.86]],.008);break;
+   case 'stair':led(f,m.red,[[.05,.24],[.36,.24],[.43,.56],[.70,.56],[.76,.84],[.95,.84]],.012);led(f,m.red,[[.60,.20],[.95,.20]],.009);cell(f,m.ice,.12,.32,.52,.76);break;
+   case 'loop':led(f,m.red,[[.06,.16],[.94,.16],[.92,.84],[.14,.84],[.06,.16]],.011);cell(f,m.cherry,.20,.62,.40,.60);cell(f,m.ice,.68,.82,.40,.60);break;
+   case 'lines':cell(f,m.red,.03,.96,.14,.36);cell(f,m.red,.30,.96,.62,.82);cell(f,m.ice,.08,.24,.62,.82);break;
+   case 'tower':led(f,m.red,[[.12,.05],[.88,.05],[.88,.95],[.12,.95],[.12,.05]],.010);for(let j=0;j<4;j++)cell(f,j===2?m.ice:j===3?m.amber:m.red,.28,.74,.13+j*.20,.25+j*.20);break;
+   case 'eye':halo(f,m.red,.42,.50,.22,.30,.012);orb(f,m.cherry,.42,.50,.13,.18);led(f,m.red,[[.70,.20],[.94,.20],[.94,.80],[.70,.80]],.009);break;
+   case 'slash':for(let j=0;j<3;j++){cell(f,m.ruby,.10+j*.27,.31+j*.27,.12,.88,-.10,.034);cell(f,j===1?m.amber:m.red,.14+j*.27,.27+j*.27,.24,.76,-.07)}break;
+   case 'band':for(let j=0;j<3;j++)cell(f,m.red,.30+j*.21,.46+j*.21,.24,.78,.05);cell(f,m.ice,.14,.25,.30,.72,.05);break
+  }
+ }
+ function rear(o,k){
+  const {at,cutout,layer,rim,bar,trace,sheet,disk,body,m,town,full,sc,C,exhaust,ev,aero}=k,{blob,ring}=kitOf(k);
+  const t=o.tail,plate=(w0,w1,a,b,round=.018)=>outline(at,{w:[w0,w1],top:a,bot:b,round});
+  if(o.bridge&&t.q){
+   const a=curve(t.q[0],.5)+.03,top=curve(t.top,0),bot=curve(t.bot,0);
+   if(o.bridge==='lit'){const f=plate(a,a,top+.005,bot-.01,0);layer(m.black,f,.014,0,1.4);bar(m.red,f,0,1,.38,.66,.02,sc(40,24,10))}
+   else{const f=o.bridge==='chrome'?plate(a,a,bot-.045,bot-.018,0):plate(a,a,top+.012,bot-.012,0);layer(m[o.bridge],f,.018,0,1.4)}
+  }
+  if(t.style==='band'){const f=plate(.44,.44,curve(t.top,0),curve(t.bot,0),0);layer(m.black,f,.022,0,1.2)}
+  const recess=plate(.337,.325,o.tag,o.tag+.203);cutout(recess,.84,m.paint,.019);
+  const tag=plate(.206,.206,o.tag+.025,o.tag+.168,.011);layer(m.carbon,tag,.031,0,.52);rim(m.steel,tag,.024,.038,.008,0);
+  for(const s of [-1,1])taillamp(k,s,o);
+  if(o.marks)for(const s of [-1,1]){const f=outline(at,{q:[.52,.92],top:.60,bot:.65},s);layer(m.ruby,f,.012,0,.6);bar(m.red,f,.05,.95,.3,.7,.018,6)}
+  // Lower valance: plain black, with a skid plate, a bright strip or a steel step.
+  const guard=o.lower==='guard'||o.lower==='bar',lip=guard?.72:o.lower==='skid'?.70:.755;
+  const back=plate(.97,.93,lip,.968,.04);
+  layer(guard?m.black:m.carbon,back,guard?.045:.025,0,1.78);rim(m.black,back,.003,guard?.05:.037,.01,0,1.7);
+  const apron=plate(.52,.45,lip+.06,.975,.02),depth=guard?.06:.042;
+  layer(o.lower==='skid'||guard?m.steel:m.shadow,apron,depth,0,1.38);rim(m.black,apron,.03,depth+.003,.01,0,1.2);
+  if(o.lower==='chrome'){const f=plate(.95,.94,lip+.012,lip+.045,.006);layer(m.chrome,f,.04,0,1.6)}
+  if(!town&&!guard)for(const q of [-.30,-.10,.10,.30]){const f=outline(at,{q:[q-.012,q+.012],top:lip+.07,bot:.97,round:0});layer(m.black,f,.058,0,.2)}
+  if(ev)return;
+  // Exhaust upgrades add tips, and give one to a car that hides its own.
+  let style=o.tips;if(style==='none'){if(!exhaust)return;style='round'}
+  const spots=style==='one'?[.62]:style==='big'?[-.60]:style==='pair'||exhaust===2&&style==='round'?[-.70,-.56,.56,.70]:[-.66,.66];
+  for(const q of spots){
+   const s=sign(q),big=style==='big',slot=style==='slot'&&!exhaust;
+   const f=slot?blob(s,abs(q)-.04,lip+.115,.125,.036,4,.03):blob(s,abs(q),big?.80:.845,big?.078:.05,big?.078:.05,2,.05);
+   const metal=exhaust===2?m.gun:m.chrome;
+   if(slot){ring(metal,f,.78,1.08,.05,.02);ring(m.shadow,f,0,.82,.03,.034)}
+   else{ring(m.black,f,1,1.05,.045,-.06);ring(metal,f,.80,1.02,.05,.045);ring(metal,f,.79,.80,0,.05);ring(m.shadow,f,0,.80,0,0)}
+  }
+ }
+ // Parts that sit on the body rather than on a bumper.
+ function dress(o,k){
+  const {P,side,deck,roof,screen,shoulder,limit,trace,line,sheet,pad,bead,m,town,full,sc,mat,R,C,H,L,A,Z,F,B,X0,X1,ws,rf,rr,rw,arch,kind,wing,truck,tail}=k;
+  for(const s of [-1,1]){
+   if(o.rails){
+    const metal=o.rails==='silver'?m.silver:m.black,lift=u=>.052*min(1,9*u,9*(1-u))**.55;
+    const rail=(u,h=0)=>roof(.01+.95*u,s*.86,lift(u)+h);
+    trace(metal,sc(30,20,8),u=>rail(u),.0165);if(full)trace(metal,30,u=>rail(u,-.014),.0135)
+   }
+   if(o.rack){
+    for(const h of [.05,.10])trace(m.black,sc(20,14,6),u=>roof(.04+.90*u,s*.80,h),.017);
+    for(const u of [.06,.36,.66,.94])line(m.black,[roof(u,s*.80,0),roof(u,s*.80,.10)],.018)
+   }
+   if(o.steps){
+    const a=F+arch+.05,b=B-arch-.05,y=C+.028,z=s*(Z+.035);
+    sheet(m.carbon,2,4,(u,v)=>P(mix(a,b,u),y+.03*sin(pi*v),z+s*(.055*cos(pi*v)-.05)));
+    pad(m.black,P((a+b)/2,y,s*(Z-.05)),b-a,.028,.17);if(!town)pad(m.steel,P((a+b)/2,y+.031,s*(Z-.005)),b-a-.10,.006,.07)
+   }
+   if(o.slide&&!town)trace(m.seal,24,u=>side(s,mix(rf+.55,L-.42,u),shoulder(mix(rf+.55,L-.42,u))-.075,.004),.007);
+   if(o.bolts&&full)for(const x of [F,B])for(let j=0;j<7;j++){
+    const a=pi*(.13+.123*j),r=arch+.088,d=x-cos(a)*r,y=min(R+sin(a)*r,shoulder(d)-.02);
+    const p=side(s,d,y,.034);bead(m.steel,p,.0135,.0135,.010)
+   }
+  }
+  if(o.flap&&full){
+   const x=min(B+arch*.62,X1-.22),y=max(shoulder(x)-.125,limit(x)+.10),r=.062;
+   trace(m.seal,32,u=>{const a=2*pi*u,c=cos(a),n=sin(a);return side(1,x+sign(c)*abs(c)**.45*r,min(y+sign(n)*abs(n)**.45*r,shoulder(x)-.02),.004)},.003)
+  }
+  if(o.fin&&!town){
+   const p=roof(.90,0,0);
+   sheet(m.black,8,6,(u,v)=>[p[0]+.075-.15*u+.03*(1-v),p[1]+.052*v*sin(pi*min(1,u*.6+.02))**.8-.002,(1-v)*.020*sin(pi*u)*(1)]);
+   sheet(m.black,8,6,(u,v)=>[p[0]+.075-.15*u+.03*(1-v),p[1]+.052*v*sin(pi*min(1,u*.6+.02))**.8-.002,-(1-v)*.020*sin(pi*u)])
+  }
+  if(o.wiper&&!town){trace(m.black,14,u=>screen(1,-.02+.50*u,.10+.10*u,.022),.008);const p=screen(1,-.02,.07,.018);bead(m.black,p,.022,.026,.03)}
+  if(o.stripe){
+   const color=mat('Yarış şeridi',o.stripe.color,0,.72,.12);
+   // Panels with fewer facets bulge past the curve, so the paint sits higher there.
+   const film=full?.005:town?.022:.015;
+   for(const [a,b] of o.stripe.bands){
+    const q=v=>mix(a,b,v);
+    k.onHood(()=>k.sheet(color,58,3,(u,v)=>deck(mix(X0,ws-.048,u),q(v),film)));
+    sheet(color,22,3,(u,v)=>roof(u,q(v),film+.001));sheet(color,18,3,(u,v)=>deck(mix(rw+.057,X1,u),q(v),film));
+    for(const e of [-1,1])sheet(color,2,12,(u,v)=>k.facePoint(e,q(u),(e<0?.12:.40)*v,.004))
+   }
+  }
+  if(o.scoop)k.onHood(()=>{
+   const arc=(u,v)=>deck(mix(X0+.42,ws-.16,u),.25*(2*v-1)*(1-.18*u),.006+.058*(1-u)**.8*sqrt(max(0,1-(2*v-1)**6)));
+   k.sheet(m.paint,14,20,arc);k.sheet(m.shadow,2,20,(u,v)=>{const p=arc(0,v);p[1]-=.052*u;return p})
+  });
+  if(o.vents)k.onHood(()=>{
+   for(const s of [-1,1])for(let j=0;j<2;j++){
+    const f=(u,v,h)=>deck(mix(X0+.44+j*.22,X0+.58+j*.22,u)+.05*v,s*(.13+.05*j+.21*v),h);
+    k.sheet(m.shadow,8,8,(u,v)=>f(u,v,.007));
+    if(!town)for(let i=0;i<3;i++)k.sheet(m.gun,1,8,(u,v)=>f((i+.42+.34*u)/3,.05+.90*v,.011));
+    if(full)for(const v of [0,1])k.trace(m.black,8,u=>f(u,v,.006),.005)
+   }
+  });
+  if(o.pods)k.onHood(()=>{for(const s of [-1,1]){
+   // Raised lamp pods sit open on the bonnet edge.
+   const f=(u,v,h=0)=>deck(X0+.05+.30*u,s*mix(.42,.71,v),h),c=f(.30,.5),lift=.125;
+   k.sheet(m.paint,8,8,(u,v)=>f(u,v,.012+lift*(1-u)));
+   for(const e of [0,1])k.sheet(m.paint,8,2,(u,v)=>f(u,e,(.012+lift*(1-u))*v));
+   const nose=(u,v,h=0)=>{const p=f(0,u,.012+lift*v);p[0]-=h;return p};
+   k.sheet(m.black,8,4,(u,v)=>nose(u,v,0));
+   for(const u of [.29,.71]){
+    const cell=(x,w,hh,h)=>k.sheet(x,4,3,(a,b)=>nose(u+(a-.5)*w,.5+(b-.5)*hh,h));
+    cell(m.chrome,.36,.76,.010);cell(m.smoke,.30,.62,.013);cell(m.snow,.24,.46,.016)
+   }
+   if(!town)k.trace(m.seal,24,u=>deck(X0+.05+.32*min(1,u*3,3-3*u),s*mix(.40,.725,u),.004),.004)
+  }});
+  if(o.blower)k.onHood(()=>{
+   // A belt-driven blower standing through the bonnet, with a two-flap intake.
+   const x=X0+.62*(ws-X0),b=deck(x,0,0),y=b[1]-.02,put=(mm,dx,dy,l,h,w,r=0)=>k.pad(mm,[b[0]+dx,y+dy,0],l,h,w,r);
+   put(m.black,0,.03,.46,.07,.36);put(m.steel,0,.085,.40,.07,.27);put(m.chrome,0,.165,.35,.12,.24);
+   if(!town)for(let j=0;j<6;j++)put(m.steel,-.14+j*.056,.165,.014,.13,.255);
+   put(m.chrome,.01,.245,.29,.045,.22);put(m.silver,-.01,.31,.30,.10,.33);put(m.shadow,-.155,.312,.02,.075,.30);
+   for(const s of [-1,1]){k.pad(m.ruby,[b[0]-.166,y+.312,s*.074],.012,.058,.128,.35);k.disk(m.chrome,b[0]-.225,y+.165+.0*s,s*.055,.045,.05)}
+   k.disk(m.gun,b[0]-.225,y+.04,0,.07,.05);
+   if(!town)for(const s of [-1,1])k.line(m.black,[[b[0]-.225,y+.04,s*.068],[b[0]-.225,y+.165,s*.098]],.011);
+   if(full)for(const s of [-1,1])for(let j=0;j<4;j++)k.line(m.steel,[[b[0]-.12+j*.08,y+.05,s*.17],[b[0]-.12+j*.08,y+.075,s*.21],[b[0]-.10+j*.08,y+.01,s*.23]],.014)
+  });
+  if(o.hoop){
+   // Hoop and swept side braces over the load bed.
+   const leg=(x,q,h)=>{const p=deck(x,q,0);p[1]=h;return p},a=rw+.13,top=H-.02,q=.80;
+   for(const s of [-1,1]){
+    line(m.black,[leg(a,s*.92,tail),leg(a-.03,s*.87,mix(tail,top,.55)),leg(a-.06,s*q,top-.05),leg(a-.07,s*(q-.10),top)],.034);
+    line(m.black,[leg(a-.05,s*q,top-.06),leg(a+.16,s*.87,mix(tail,top,.52)),leg(a+.44,s*.91,tail+.01)],.030);
+    if(!town)for(const f of [.33,.62])line(m.black,[leg(mix(a,a-.05,f),s*mix(.92,q,f),mix(tail,top,f)),leg(mix(a+.44,a-.02,f*.97),s*mix(.91,q,f),mix(tail,top,f))],.020)
+   }
+   line(m.black,[leg(a-.07,-(q-.10),top),leg(a-.07,0,top+.012),leg(a-.07,q-.10,top)],.034)
+  }
+  const mount=(u,q,h=0)=>deck(X1-.274+.269*u,q,h);
+  if(o.lipDeck&&!wing){
+   const lip=(u,q)=>{const p=mount(.45+.55*u,q*.80);p[1]+=.052*u**1.8*(1-smooth(.78,1,abs(q)));p[0]+=.045*u*u;return p};
+   sheet(m.paint,8,30,(u,v)=>lip(u,2*v-1));sheet(m.paint,30,2,(u,v)=>{const p=lip(1,2*u-1),b=mount(1,(2*u-1)*.8,-.01);return p.map((x,i)=>mix(x,b[i],v))})
+  }
+  if(o.duck&&!wing){
+   const lip=(u,q)=>{const p=mount(.10+.90*u,q*.90);p[1]+=.115*u**1.6*(1-.35*smooth(.85,1,abs(q)));p[0]+=.07*u*u;return p};
+   sheet(m.carbon,8,30,(u,v)=>lip(u,2*v-1));sheet(m.black,30,3,(u,v)=>{const p=lip(1,2*u-1),b=mount(1,(2*u-1)*.9,-.02);return p.map((x,i)=>mix(x,b[i],v))});
+   for(const e of [-1,1])sheet(m.carbon,8,2,(u,v)=>{const p=lip(u,e),b=mount(.10+.90*u,e*.9,-.01);return p.map((x,i)=>mix(x,b[i],v))})
+  }
+  if(o.wing&&!wing){
+   const swan=o.wing==='swan',base=mount(.62,0),y=base[1]+(swan?.29:.21),x=base[0]+(swan?.10:.06),chord=swan?.25:.21,half=Z*(swan?.86:.93);
+   // The swan wing drops at its ends into two broad legs, the plank is flat and stands on slim posts.
+   const drop=q=>swan?.045*abs(q)**5:0;
+   const foil=(u,q,v)=>[x+(u-.5)*chord+.03*q*q,y+.05*u-drop(q)-.030*v*sqrt(max(0,1-(2*u-1)**2))*(1.1-.5*u)-.006*v,q*half];
+   for(const v of [0,1])sheet(m.paint,sc(12,8,4),sc(30,20,8),(u,w)=>foil(.5-.5*cos(pi*u),2*w-1,v));
+   for(const e of [0,1])sheet(m.paint,sc(30,20,8),1,(u,v)=>foil(e,2*u-1,v));
+   for(const s of [-1,1]){
+    const q=swan?.93:.60,foot=mount(.55,(s*half*q)/Z*(swan?.93:1),-.01);
+    const leg=(u,v,z)=>{const t=foil(mix(swan?.06:.25,swan?.90:.70,u),s*q,.8),w=swan?.26:.13,p=[foot[0]+(u-.5)*w,foot[1],foot[2]],b=v*v*(3-2*v);return [mix(p[0],t[0],b),mix(p[1],t[1],v),mix(p[2],t[2],v)+z*(swan?.026:.014)]};
+    for(const z of [-1,1])sheet(m.paint,4,10,(u,v)=>leg(u,v,z));for(const e of [0,1])sheet(m.paint,2,10,(u,v)=>leg(e,v,2*u-1));
+    if(swan)sheet(m.paint,sc(12,8,4),2,(u,v)=>{const p=foil(.5-.5*cos(pi*u),s,v);p[2]+=s*.004;return p});
+    else{const e=foil(.5,s,.5);pad(m.black,[e[0],e[1]-.008,e[2]+s*.006],chord*1.12,.085,.012,.10)}
+   }
+   if(!town)trace(m.red,14,u=>foil(1,(2*u-1)*.16,.5),.007)
+  }
+ }
+ return {looks,front,rear,dress,wheel:rim}
+})();
+
+</script>
+<script>
+'use strict';
 // One machined wheel per axle style. All four corners share its buffers.
 // [spoke groups, rim/tyre ratio, spoke rake, fork spread, relative width, finish]
 const wheelDesigns=[
@@ -2836,7 +3320,11 @@ function addWheels(root,body,id,dimensions,alloy,low,town){
  if(alloy===3){count=8;ratio=.789;rake=.14;split=.152;width=.145}
  // Modern road cars wear large, thin-spoked wheels on low-profile tyres.
  if(!heavy&&!classic)ratio=Math.max(ratio,.815);
- const redline=!classic&&!heavy&&alloy===0&&(m.trim.includes('fast')||m.trim.includes('sport')||m.kind==='muscle');
+ // The second series has its own wheel for every car, drawn in atelier.js.
+ const look=Atelier.looks[id],own=alloy===3?null:look?.wheel,mud=!!look?.mud;
+ if(look)ratio=own?.ratio||(mud?.64:.72);
+ if(own)count=own.n;
+ const redline=!own&&!classic&&!heavy&&alloy===0&&(m.trim.includes('fast')||m.trim.includes('sport')||m.kind==='muscle');
  const rim=R*(ratio+.018),stain=alloy===3?'#624232':alloy===1?'#ac7442':alloy===2?'#282e38':['#7d8793','#5b6470','#3a4049','#8a6a3c'][finish];
  const polished=alloy===3?'#ffce88':alloy===1?'#f1cc91':alloy===2?'#616770':['#f4f8fc','#e4eaf1','#dfe5ec','#f0c878'][finish];
  const shadow='#07080b',rubber='#131418',wall='#212328';
@@ -2859,17 +3347,34 @@ function addWheels(root,body,id,dimensions,alloy,low,town){
   }
  }
  const tire=[[0,-half*.94,shadow],[R*.865,-half*.94,rubber],[R*.973,-half*.77,wall],[R,-half*.54,rubber]];
- if(detail)for(const t of [-.32,0,.32])tire.push([R,half*(t-.047),rubber],[R*.977,half*t,shadow],[R,half*(t+.047),rubber]);
- tire.push([R,half*.54,rubber],[R*.973,half*.79,wall],[R*.926,half*.938,rubber],[R*.88,half*.99,wall],[rim,half*.97,rubber],[rim*.96,half*.48,shadow]);
+ if(mud)tire[2][0]=R*.955,tire[3]=[R*.955,-half*.62,shadow],tire.push([R*.955,half*.62,shadow]);
+ else if(detail)for(const t of [-.32,0,.32])tire.push([R,half*(t-.047),rubber],[R*.977,half*t,shadow],[R,half*(t+.047),rubber]);
+ if(!mud)tire.push([R,half*.54,rubber]);
+ tire.push([R*(mud?.955:.973),half*.79,wall],[R*.926,half*.938,rubber],[R*.88,half*.99,wall],[rim,half*.97,rubber],[rim*.96,half*.48,shadow]);
  lathe(tire);
- lathe([[rim*.915,half*.49,shadow],[rim*.922,half*.90,stain],[rim*.957,half*.995,polished],[rim*1.018,half*.99,stain],[rim*1.03,half*.965,stain]]);
+ if(mud){
+  // Chunky tread blocks, staggered from one side of the tyre to the other.
+  const n=town?14:22,put=(a,b,z0,z1,r0,r1)=>{
+   const at=(t,r,z)=>vertex(r*Math.cos(t),r*Math.sin(t),z,r===r1?rubber:shadow);
+   const top=[at(a,r1,z0),at(b,r1,z0),at(b,r1,z1),at(a,r1,z1)],low=[at(a,r0,z0),at(b,r0,z0),at(b,r0,z1),at(a,r0,z1)];
+   idx.push(top[0],top[1],top[2],top[0],top[2],top[3]);
+   for(let i=0;i<4;i++){const j=(i+1)%4;idx.push(low[i],low[j],top[i],low[j],top[j],top[i])}
+  };
+  for(let i=0;i<n;i++)for(const s of [-1,1]){
+   const a=2*pi*(i+(s>0?.5:0))/n,d=pi/n*1.16;
+   put(a,a+d,s>0?half*.06:-half*.90,s>0?half*.90:-half*.06,R*.93,R);
+   if(detail&&s>0)put(a,a+d,half*.80,half*1.0,R*.89,R*.965)
+  }
+ }
+ if(own)Atelier.wheel(own,{vertex,lathe,idx,rim,half,town,detail,alloy});
+ else lathe([[rim*.915,half*.49,shadow],[rim*.922,half*.90,stain],[rim*.957,half*.995,polished],[rim*1.018,half*.99,stain],[rim*1.03,half*.965,stain]]);
  lathe([[0,half*.025,shadow],[rim*.94,half*.025,shadow]]);
  if(!town){
   lathe([[0,half*.295,shadow],[rim*.46,half*.295,'#47505a'],[rim*.50,half*.30,'#51575d'],[rim*.79,half*.3,'#454a54'],[rim*.805,half*.26,shadow]]);
   for(const v of [.847,.934])lathe([[R*v-.0018,half*(v<.9?.989:.919),shadow],[R*v,half*(v<.9?1.002:.94),wall],[R*v+.002,half*(v<.9?.991:.929),rubber]]);
   lathe([[rim*.766,half*.323,'#31343b'],[rim*.784,half*.323,'#60626c'],[rim*.798,half*.328,'#414348']]);
-  lathe([[rim*.902,half*.861,shadow],[rim*.918,half*.981,stain],[rim*.926,half*1.002,polished]]);
-  if(classic&&m.trim.includes('chrome'))lathe([[R*.77,half*.984,'#ddd6c1'],[R*.851,half*1.008,'#fff8de']]);
+  if(!own)lathe([[rim*.902,half*.861,shadow],[rim*.918,half*.981,stain],[rim*.926,half*1.002,polished]]);
+  if(!own&&classic&&m.trim.includes('chrome'))lathe([[R*.77,half*.984,'#ddd6c1'],[R*.851,half*1.008,'#fff8de']]);
   const stripe=R*.893;
   if(redline)lathe([[stripe-.006,half*.99,rubber],[stripe-.004,half*1.0,'#d3202a'],[stripe+.004,half*.999,'#d3202a'],[stripe+.006,half*.988,rubber]]);
   else lathe([[stripe-.003,half*.988,rubber],[stripe+.002,half*.989,'#454953'],[stripe+.005,half*.986,rubber]]);
@@ -2892,13 +3397,13 @@ function addWheels(root,body,id,dimensions,alloy,low,town){
    const a=start+(i-1)*n+j-1;idx.push(a,a+n,a+1,a+1,a+n,a+n+1)
   }
  }
- for(let i=0;i<count;i++){
+ if(!own)for(let i=0;i<count;i++){
   let a=2*pi*i/count+.18;
   if(split){spoke(a,-1);spoke(a,1)}else spoke(a,0)
  }
- lathe([[0,half*.994,shadow],[rim*.092,half*1.016,shadow],[rim*.117,half*1.011,stain],[rim*.217,half*.905,shadow],[rim*.229,half*.81,stain],[rim*.243,half*.64,shadow]],town?12:24);
- if(classic&&m.trim.includes('chrome'))lathe([[0,half*1.136,polished],[rim*.35,half*1.109,polished],[rim*.64,half*1.022,stain],[rim*.69,half*.981,polished]]);
- if(detail){
+ if(!own)lathe([[0,half*.994,shadow],[rim*.092,half*1.016,shadow],[rim*.117,half*1.011,stain],[rim*.217,half*.905,shadow],[rim*.229,half*.81,stain],[rim*.243,half*.64,shadow]],town?12:24);
+ if(!own&&classic&&m.trim.includes('chrome'))lathe([[0,half*1.136,polished],[rim*.35,half*1.109,polished],[rim*.64,half*1.022,stain],[rim*.69,half*.981,polished]]);
+ if(detail&&!own){
   for(let i=0;i<5;i++){
    const a=pi*2*i/5+.14;
    lathe([[0,half*.99,'#353940'],[rim*.021,half*.99,stain],[rim*.029,half*.921,shadow]],6,rim*.171*Math.cos(a),rim*.171*Math.sin(a))
@@ -2911,7 +3416,7 @@ function addWheels(root,body,id,dimensions,alloy,low,town){
  const geo=new T.BufferGeometry();
  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
  geo.setAttribute('color',new T.Float32BufferAttribute(col,3));geo.setIndex(idx);geo.computeVertexNormals();
- const finishMat=town?plain(0xffffff,{vertexColors:true}):standard(0xffffff,.55,.24,{vertexColors:true,envMapIntensity:.95});
+ const finishMat=town?plain(0xffffff,{vertexColors:true}):standard(0xffffff,own?.82:.55,own?.17:.24,{vertexColors:true,envMapIntensity:own?1.15:.95});
  const inner=town?plain('#11151c'):standard('#10141a',0,.94);
  const caliper=town?null:standard(id===7||id===5?'#f7a314':'#e41219',.18,.42);
  const wheels=[],fixed=group(body,'Davlumbazlar');
@@ -2929,11 +3434,11 @@ function addWheels(root,body,id,dimensions,alloy,low,town){
   if(caliper){
    const cal=MeshKit.grid(fixed,caliper,8,4,(u,v)=>{
     let a=-.333+u*.842,r=convert(v,.49,.817)-.054*(2*u-1)**6;
-    return [x+Math.cos(a)*rim*r,R+Math.sin(a)*rim*r,s*(face-half*(.523+.063*(2*u-1)**6+.035*(2*v-1)**4))]
+    return [x+Math.cos(a)*rim*r,R+Math.sin(a)*rim*r,s*(face-half*((own?.72:.523)+.063*(2*u-1)**6+.035*(2*v-1)**4))]
    });
    function convert(t,a,b){return a+(b-a)*t}
-   box(fixed,inner,x+.621*rim,R+.014*rim,s*(face-.501*half),rim*.098,rim*.216,.01,0,0,-.234);
-   if(detail)box(fixed,caliper,x+.616*rim,R+.046*rim,s*(face-.493*half),rim*.043,rim*.094,.013,0,0,-.234);
+   box(fixed,inner,x+.621*rim,R+.014*rim,s*(face-(own?.70:.501)*half),rim*.098,rim*.216,.01,0,0,-.234);
+   if(detail)box(fixed,caliper,x+.616*rim,R+.046*rim,s*(face-(own?.69:.493)*half),rim*.043,rim*.094,.013,0,0,-.234);
    cal.name='Fren kaliperi'
   }
  }
@@ -3005,7 +3510,7 @@ function autoPlate(car){
  return String(1+n%81).padStart(2,'0')+' '+letters[n>>7&15]+letters[(n>>11&15)+2]+' '+String(100+(n>>>5)%900)
 }
 function coachwork(carId,kit,low,town,tech=false){
- const spec=models[carId],id=spec.family,kind=spec.kind,faceStyle=spec.noseStyle,has=k=>spec.trim.includes(k);
+ const spec=models[carId],own=Atelier.looks[carId],id=spec.family,kind=spec.kind,faceStyle=spec.noseStyle,has=k=>spec.trim.includes(k);
  const {T,pi,clamp,mix,smooth,group,box,ell,disk,grid,span,mesh,standard,plain,bake}=MeshKit;
  const [L,W,H,R,F,rear,C,nose,cowl,tail,ws,rf,rr,rw,cabin,flare,wrap]=blueprints[carId];
  const [alloy,wing,aero,exhaust]=kit,A=L*.5,Z=W*.5,B=L-rear;
@@ -3074,7 +3579,7 @@ function coachwork(carId,kit,low,town,tech=false){
   const h=mix(nose+(sharp?.087:.061),cowl+.052,1-pow(clamp((ws+.14-x)/(ws+.095)),1.33));
   return mix(h,tail+.044,smooth(ws,rw,x))-(boxy?.036:.06)*smooth(L-.501,L,x)
  };
- const hoodStyle=(carId*5+(carId/7|0))%6;
+ const hoodStyle=own?.hood??(carId*5+(carId/7|0))%6;
  const deck=(d,q,h=0)=>{
   const off=d<F?(X0-endX(-1,q,0))*pow((F-d)/(F-X0),2):0;
   const aft=d>B?(endX(1,q,0)-X1)*pow((d-B)/(X1-B),2):0;
@@ -3256,7 +3761,18 @@ function coachwork(carId,kit,low,town,tech=false){
     sheet(seal,arc.length-1,1,(u,v,i)=>{let p=lip(i,0,.001);p[2]=mix(s*inner,p[2],v);return p});
     const clampR=suv?.044:.03,bevel=town?[[0,.018],[1,.002]]:[[0,.005],[.12,.017],[.65,.02],[1,.001]];
     sheet(suv?carbon:paint,arc.length-1,bevel.length-1,(u,v,i,j)=>lip(i,bevel[j][0]*clampR,bevel[j][1]));
-    if(full)line(seal,arc.map((_,i)=>lip(i,0,.002)),.004)
+    if(full)line(seal,arc.map((_,i)=>lip(i,0,.002)),.004);
+    if(own){
+     // Broad flared arch. It narrows where the bumper leaves no room for it.
+     const wide=(i,w,h)=>{
+      const [a,b]=arc[i],out=x===F?-a:a,room=(x===F?F-X0:X1-B)-.006;
+      const r=out>.05?min(arch+w,max(arch+.004,room/out)):arch+w,d=x+a*r;
+      return side(s,d,b<0?mix(R,C,-b):min(R+b*r,shoulder(d)-.008),h)
+     };
+     const w=own.arch,m=own.clad?carbon:paint,cut=town?[[0,.02],[.55,.036],[1,.001]]:[[0,.012],[.06,.032],[.35,.044],[.78,.034],[.95,.016],[1,.0005]];
+     sheet(m,arc.length-1,cut.length-1,(u,v,i,j)=>wide(i,cut[j][0]*w,cut[j][1]));
+     if(full)line(seal,arc.map((_,i)=>wide(i,w,.0012)),.0032)
+    }
    }
    const d=s<0?X0:X1,t=(shoulder(d)-R)/(shoulder(d)-C);
    const apr=!town&&s>0&&!classic?span(low?20:34,v=>v):cuts.map(v=>v*t).concat(foot.slice(1).map(v=>mix(t,1,v)));
@@ -3288,7 +3804,7 @@ function coachwork(carId,kit,low,town,tech=false){
  };
  const cabinQ=sc(30,20,10),paneN=sc(17,10,6),doorN=sc(26,17,9);
  if(!open)sheet(cap,paneN,cabinQ,(u,v)=>roof(u,theta(v)));
- if((grand||carId===17)&&!open){
+ if((grand||carId===17||own?.sun)&&!open){
    const skylight=(u,v,h)=>roof(.045+.556*u,(v*2-1)*(.737-.022*cos(u*pi*2)),h);
    sheet(black,17,20,(u,v)=>skylight(u,v,.004));
    sheet(glass,16,20,(u,v)=>skylight(.019+.959*u,.014+.972*v,.008));
@@ -3333,6 +3849,7 @@ function coachwork(carId,kit,low,town,tech=false){
    }
    if(!town){
     const edging=has('chrome')||has('platinum')?silver:black;
+    if(own?.line)for(const v of [0,1])trace(chrome,30,u=>nGlass(s,lo,hi,u,v,.036,.012),.011);
     for(const v of [0,1])trace(edging,25,u=>nGlass(s,lo,hi,u,v,.027,.014),grand?(v===0?.014:.009):v===0?.009:.005);
     for(const u of [0,1])trace(edging,18,v=>nGlass(s,lo,hi,u,v,.027,.012),.006);
     trace(seal,24,u=>screen(s,(u*2-1)*.961,.026,.012),.009);
@@ -3354,7 +3871,7 @@ function coachwork(carId,kit,low,town,tech=false){
     return [m[0]+.096*cos(a)*w+.019*cos(b),m[1]+.055*sin(a)*w-.012*cos(b)+off,m[2]+s*.119*cos(b)]
    };
    sheet(black,sc(17,12,8),sc(13,8,5),(u,v)=>mirror(.5*u+.5,v));
-   sheet(darkTop?black:paint,sc(17,12,8),sc(13,8,5),(u,v)=>mirror(.5*u,v));
+   sheet(darkTop||own?.mirror?black:paint,sc(17,12,8),sc(13,8,5),(u,v)=>mirror(.5*u,v));
    if(!town){
     bead(steel,[m[0]+.061,m[1],m[2]],.036,.043,.104);
     trace(ice,14,u=>mirror(.491,.122+.528*u),.004)
@@ -3520,6 +4037,8 @@ function coachwork(carId,kit,low,town,tech=false){
      }
     }
   }
+  const metals={seal,shadow,black,carbon,gun,steel,silver,chrome,smoke,ruby,red,cherry,snow,ice,amber,ivory,paint};
+  if(own)Atelier[front?'front':'rear'](own,{at,cutout,layer,rim,bar,trace,sheet,meshGrille,disk,body,m:metals,town,full,sc,Z,C,aero,exhaust,ev:spec.engine==='EV'});
   const customFace=compact||rs||saloon||city;
   const sportFace=!customFace&&['sport','fang','split'].includes(faceStyle);
   if(front&&customFace){
@@ -3571,7 +4090,7 @@ function coachwork(carId,kit,low,town,tech=false){
    disk(body,silver,...badge,radius,.019,'x',24);disk(body,black,badge[0]-.017,badge[1],badge[2],radius*.821,.017,'x',24);
    if(!town)for(let d of [-1,1])line(silver,[[badge[0]-.03,badge[1]-.35*radius,badge[2]+d*radius*.48],[badge[0]-.03,badge[1]+.42*radius,badge[2]]],.0055)
   }
-  if(front&&!sportFace&&!customFace){
+  if(front&&!sportFace&&!customFace&&!own){
    const style=faceStyle,oval=style==='oval'||style==='smile',volt=style==='volt',flash=['pulse','pixel','horizon','volt'].includes(style);
    const strong=['stone','bridge','bar','mask'].includes(style);
    const rimMetal=classic||has('chrome')||has('platinum')?chrome:street?paint:carbon;
@@ -3717,7 +4236,7 @@ function coachwork(carId,kit,low,town,tech=false){
     default:led([[.06,.14],[.94,.14],[.92,.86],[.08,.86],[.06,.14]],.0095);cell(red,.2,.56,.4,.6);cell(ice,.62,.8,.4,.6)
    }
   }
-  for(let s of [-1,1]){
+  for(let s of own?[]:[-1,1]){
    const patch=(...args)=>{
     let f=plate(...args);
     return (u,v,h=0,g=0)=>{const p=f(u,v,h,g);p[2]*=s;return p}
@@ -4027,10 +4546,10 @@ function coachwork(carId,kit,low,town,tech=false){
    }
   }
   if(!town){
-   const cy=front?(saloon?.598:rs?.544:.47):(truck?.476:fast?.412:.347+(carId*11%17)/16*.112)+.104;
+   const cy=own?(front?own.plate:own.tag+.0965):front?(saloon?.598:rs?.544:.47):(truck?.476:fast?.412:.347+(carId*11%17)/16*.112)+.104;
    const p=at(0,cy,front?.085:.058),d=front?-1:1;
-   mounts.push([p[0],p[1],d]);
-   if((!fast&&!coupe||!front)&&!classic){
+   if(!(own&&front&&!own.plate))mounts.push([p[0],p[1],d]);
+   if((!fast&&!coupe||!front)&&!classic&&!(own&&front&&!own.plate)){
    pad(black,p,.025,.126,.513);pad(ivory,[p[0]+d*.016,p[1],0],.012,.107,.488);
    pad(mat('Plaka bandı',0x1d4c8a),[p[0]+d*.024,p[1],.222*d],.005,.103,.037);
    // Small stencil-like glyphs embossed into the number plate.
@@ -4184,7 +4703,7 @@ function coachwork(carId,kit,low,town,tech=false){
     trace(seal,33,u=>deck(X0+.012,s*u*.70,.004),.003);
     // Black scuttle panel with the wiper channel in front of the windscreen.
     if(!open)sheet(black,18,3,(u,v)=>deck(mix(ws-.05,ws+.06,v)+.03*(1-(u*.8)**2)-.03,s*u*.8,.0045));
-    trace(seal,19,u=>deck(mix(max(rr+.15,rw-.051),X1,u),s*(.779-.112*u),.003),.0039);
+    trace(seal,19,u=>deck(mix(min(X1-.03,max(rr+.15,rw-.051)),X1,u),s*(.779-.112*u),.003),.0039);
     trace(seal,20,u=>deck(X1,s*.667*u,.003),.003);
     if(!fast&&!truck&&!van){
      // Boot lid or tailgate drops to the bumper, whose joint runs round to the wheel arch.
@@ -4223,7 +4742,7 @@ function coachwork(carId,kit,low,town,tech=false){
    }
    // Sculpted side blades on mid-engine and track cars, rearward-facing
    // brake extractors on the front-engine coupés and performance saloons.
-   if(fast||id===14){
+   if((fast||id===14)&&!own){
     const sideVent=(u,v,k=0)=>{
      const width=id===7?.62:id===8?.703:.392;
      const d=to-.051-width*(1-u)*(1-(id===8?.202:.71)*v)-.048*v;
@@ -4239,7 +4758,7 @@ function coachwork(carId,kit,low,town,tech=false){
     if(!town)for(let t of [0,1,2]){
      sheet(gun,10,1,(u,v)=>sideVent(.391+.492*u,.234+.19*t+.028*v,.004))
     }
-   }else if([2,4,5,6,10,11,13].includes(id)){
+   }else if(!own&&[2,4,5,6,10,11,13].includes(id)){
     const l=id===11?.245:id===13?.278:.18;
     const fender=(u,v,k=0)=>{
      let x=F+arch+.004+(l*u-.064*v);
@@ -4362,6 +4881,13 @@ function coachwork(carId,kit,low,town,tech=false){
     sheet(paint,8,1,tint)
    }
   }
+ }
+ if(own){
+  const onHood=f=>{const was=panel;panel=tech&&!fast?hoodSkin:body;f();panel=was};
+  const wheel=(m,x,y,z,r,d)=>disk(panel,m,x,y,z,r,d,'x',sc(24,16,10));
+  Atelier.dress(own,{P,side,deck,roof,screen,pane,facePoint,shoulder,limit,trace,line,sheet,pad,bead,disk:wheel,body,mat,onHood,
+   m:{seal,shadow,black,carbon,gun,steel,silver,chrome,smoke,ruby,red,cherry,snow,ice,amber,ivory,paint},
+   town,full,sc,R,C,H,L,A,Z,F,B,X0,X1,ws,rf,rr,rw,arch,kind,wing,truck,tail})
  }
  if(aero===3){
   for(let side of [-1,1]){
@@ -4510,13 +5036,13 @@ function hiddenFault(c){
 const reportPrice=c=>round(Math.min(20000,round(model(c).base*.005))*(1-reviewDiscount()/100));
 const record=c=>S.offers[c.key]||{};
 const inspected=c=>!!record(c).fee;
-const cheapIds=models.filter(m=>m.hp<=175).map(m=>m.id);
+const cheapIds=openIds.filter(id=>models[id].hp<=175);
 const regularCityIds=()=>[0,1,2,3+S.day%3,6+S.day%3,3+(S.day+1)%3,9+S.day%2,11+S.day%4,11+(S.day+2)%4];
 function listings(market=false){
  if(market&&!sunday())return [];
  const refresh=market?0:(S.refresh||0);let seed=S.day*5187+(market?301:791)+refresh*17713;
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
- const ids=market?models.map(m=>m.id):regularCityIds();
+ const ids=market?[...openIds]:regularCityIds();
  // Append new offers after the existing seeded ads, keeping pending deals stable.
  if(!market)for(let k=0;k<5;k++)ids.push(15+((S.day-1+refresh)*5+k)%50);
  // Two electric cars are on the board every day.
@@ -8172,9 +8698,9 @@ function commerce(a,i,c,market){
  // This viewer owns a clean, transient demo car. It never mutates the active career.
 let catalogCar=null,modelGroup=0,picking=false;
 function modelList(){
- const choices=models.filter(m=>inFleetGroup(m,modelGroup));
+ const choices=shownModels.filter(m=>inFleetGroup(m,modelGroup));
  return '<div class="fleetPick"><div class="groupTabs">'+fleetGroups.map((name,j)=>btn('groupPick:'+j,name,j===modelGroup?'selected':'alt')).join('')+'</div>'+
- '<div class="fleetNames">'+choices.map(m=>btn('chooseCar:'+m.id,'<i style="background:'+m.color+'"></i><span>'+m.name+'<small>'+m.type+' · '+m.year+' · '+m.hp+' HP</small></span>',m.id===catalogCar.id?'selected':'alt')).join('')+'</div></div>'
+ '<div class="fleetNames">'+choices.map(m=>btn('chooseCar:'+m.id,'<i style="background:'+m.color+'"></i><span>'+m.name+'<small>'+m.type+' · '+m.year+' · '+m.hp+' HP'+(paidIds.includes(m.id)?' · Mağazada':'')+'</small></span>',m.id===catalogCar.id?'selected':'alt')).join('')+'</div></div>'
 }
 function previewFinish(action,i){
  if(action==='viewFleet'){
@@ -8194,7 +8720,7 @@ function previewFinish(action,i){
   if(action==='chooseCar'&&models[i]){catalogCar.id=i;picking=false}
  }else if(action==='sampleColor'||action==='sampleModel'||['sampleRim','sampleWing','sampleBumper'].includes(action)){
   if(dialog!=='paintCatalog'||!catalogCar||!Number.isInteger(i))return true;
-  if(action==='sampleModel'){picking=false;catalogCar.id=(catalogCar.id+i+models.length)%models.length;}
+  if(action==='sampleModel'){picking=false;const n=shownModels.length,at=Math.max(0,shownModels.findIndex(m=>m.id===catalogCar.id));catalogCar.id=shownModels[(at+i+n)%n].id;}
   else if(action!=='sampleColor'&&i>=0&&i<=2){
    const part=['sampleRim','sampleWing','sampleBumper'].indexOf(action);
    catalogCar.kit??=[0,0,0,0];
@@ -8212,8 +8738,8 @@ function previewFinish(action,i){
    btn(action+':'+n,name,n===selected?'selected':'alt',row[0]+' · '+name,n===selected)).join('')+'</div>'
  };
  const controls='<div class="catalogControls"><div class="switchCar">'+btn('sampleModel:-1','‹','alt','Önceki model')+
- btn('pickModel',(picking?'Ayarlara dön':'Model seç')+' · '+(c.id+1)+' / '+models.length+' ▾<small>'+m.type+' · '+m.hp+' HP</small>','modelCounter')+btn('sampleModel:1','›','alt','Sonraki model')+'</div>'+
- (picking?modelList():colors(c,true)+choose(2,'sampleBumper')+choose(1,'sampleWing')+choose(0,'sampleRim')+'<small>Bu ekrandaki denemeler ücretsizdir ve kaydedilmez.</small>')+'</div>';
+ btn('pickModel',(picking?'Ayarlara dön':'Model seç')+' · '+(shownModels.findIndex(m=>m.id===c.id)+1)+' / '+shownModels.length+' ▾<small>'+m.type+' · '+m.hp+' HP</small>','modelCounter')+btn('sampleModel:1','›','alt','Sonraki model')+'</div>'+
+ (picking?modelList():colors(c,true)+choose(2,'sampleBumper')+choose(1,'sampleWing')+choose(0,'sampleRim')+(paidIds.includes(c.id)?Club.streetButton(paidIds.indexOf(c.id)):'')+'<small>Bu ekrandaki denemeler ücretsizdir ve kaydedilmez.</small>')+'</div>';
  if(dialog==='paintCatalog'&&$('paintPanel')&&$('dialog').querySelector?.('.heading h2')){
   $('paintPanel').innerHTML=controls;$('paintPanel').scrollTop=0;
   $('dialog').querySelector('.heading h2').textContent=m.name;
@@ -10036,9 +10562,11 @@ const Club=(()=>{
  const packs=[
   ['starter',300,'59,99','Başlangıç'],['g20',250,'49,99','Cep'],['g60',600,'109,99','Garaj'],
   ['g150',1500,'219,99','Koleksiyon'],['g400',4000,'449,99','Prestij'],['g1000',10000,'899,99','Platin'],
-  ['founder',1000,'149,99','Kurucu'],['vip',200,'199,99','VIP Galerici'],['noads',0,'99,99','Reklamsız']
+  ['founder',1000,'149,99','Kurucu'],['vip',200,'199,99','VIP Galerici'],...[['skylar','99,99'],['suprema','99,99'],['chargor','99,99'],['rt7','99,99']].map(([sku,price],k)=>[sku,0,price,models[paidIds[k]].name]),['noads',0,'99,99','Reklamsız']
  ];
- const permanent=['starter','founder','vip','noads'],quiet=packs.length-1;
+ const quiet=packs.length-1,street=quiet-paidIds.length,streetSku=sku=>packs.slice(street,quiet).some(p=>p[0]===sku);
+ const permanent=['starter','founder','vip',...packs.slice(street).map(p=>p[0])];
+ const streetNote='Yarın galerine gelir, yer yoksa sırada bekler. Hatıra aracıdır, satarsan müşteriler değerinin dörtte birini öder.';
  const about={starter:'Varen RS 350 Sprint, bronz jant ve özel plaka hakkı',founder:'Voltis Ion Kurucu, Black Edition galeri ve neon tabela. Tam ekran reklam çıkmaz',vip:'Her günlük girişte +20 elmas, her oyun günü ücretsiz satış kampanyası, müzayede bileti hep açık, günde 5 sponsor hakkı. Tam ekran reklam çıkmaz',noads:'Araya giren tam ekran reklamlar bir daha çıkmaz. İstersen açtığın ödüllü videolar kalır.'};
  const atelier=[
   ['finish',1,'Mat',250,'#465462'],['finish',2,'Metalik',250,'#a7b1c8'],['finish',3,'Sedef',250,'#fff4eb'],
@@ -10064,10 +10592,12 @@ const Club=(()=>{
   [5,'Sprint','#a02b37',7,0],[23,'Heritage','#184940',3,3000],[54,'Apex X','#152440',8,10000],
   [2,'R Club','#29315d',6,1500],[11,'Eclipse','#3d4260',1,2000],[29,'Circuit','#ce4f2a',7,0],
   [6,'Arctic','#d6eef5',2,0],[40,'Velvet','#651f42',3,0],[8,'Solar','#a44d15',8,0],
-  [49,'Kurucu','#10182b',6,0]
- ];
+  [49,'Kurucu','#10182b',6,0],
+  // Cars sold one by one for real money. They keep their factory paint, wheels and body.
+  ...paidIds.map(id=>[id,'Efsane'])
+ ],firstLegend=editions.length-paidIds.length;
  const weekly=[['buy',3,'3 araç satın al',3],['sell',3,'3 araç sat',4],['race',4,'4 drag yarışı bitir',3],['delivery',1,'Bir özel sipariş teslim et',4]];
- const sets=[['Şehir serisi',[0,1,2],4],['Yönetici sınıfı',[5,11,40],6],['Pist üçlüsü',[6,7,8],8],['Klasik garaj',[22,23,24],7],['Tam koleksiyon',models.map(m=>m.id),50]];
+ const sets=[['Şehir serisi',[0,1,2],4],['Yönetici sınıfı',[5,11,40],6],['Pist üçlüsü',[6,7,8],8],['Klasik garaj',[22,23,24],7],['Tam koleksiyon',openIds,50]];
  const tabs=['Mağaza','Atölye','Tasarım','Özel seri','Müzayede','Sezon','Ödüller','Nakit'];
  // Four sections. The second row appears only for sections with more than one part.
  const tabGroups=[['Mağaza',0,7],['Özel parça',1,2,3],['Müzayede',4],['Ödüller',6,5]];
@@ -10138,7 +10668,15 @@ const Club=(()=>{
  // Cars of paid packs and series bought with shared diamonds left with the old career. The new one receives them again.
  function welcomeCars(){
   if(owns('starter'))giveCar(0,'Başlangıç paketi');if(owns('founder'))giveCar(9,'Kurucu paketi');
-  for(const i of [1,2,3,4])if(owns('series'+i)&&!db().gifts.some(g=>g.key==='series'+i))giveCar(i,'Özel seri','series'+i)
+  for(const i of [1,2,3,4])if(owns('series'+i)&&!db().gifts.some(g=>g.key==='series'+i))giveCar(i,'Özel seri','series'+i);
+  paidIds.forEach((id,k)=>{if(owns(packs[street+k][0])&&!db().gifts.some(g=>g.key==='legend'+id))giveStreet(k)})
+ }
+ const giveStreet=k=>giveCar(firstLegend+k,'Sokak Efsaneleri','legend'+paidIds[k]);
+ const streetLeft=()=>packs.slice(street,quiet).some(p=>!owns(p[0]));
+ // The price button outside the shop list. The price itself comes from the App Store.
+ function streetButton(k){
+  const [sku,,price]=packs[street+k],cost=real?prices[sku]:price+' TL';
+  return owns(sku)?action('Street:'+k,'Alındı',false,true):cost?action('Street:'+k,(real?'Satın al · ':'Dene · ')+cost,true,!!pending):action('Legends','Mağazada gör',true)
  }
  function scan(){
   for(const car of S.stock)db().seen[car.id]=true
@@ -10202,11 +10740,12 @@ const Club=(()=>{
   const buttons=packs.map(([sku,n,price,name],i)=>{
    const featured=permanent.includes(sku),got=featured&&owns(sku),cost=real?prices[sku]:price+' TL';
    const button=action('Pack:'+i,got?'Alındı':pending===sku?'Bekleniyor':cost?(real?'':'Dene · ')+cost:'Kullanılamıyor',!got,!!pending||!cost||got||!enabled);
+   if(streetSku(sku))return '<section>'+photo(special(firstLegend+i-street))+'<b>'+name+'</b><small>'+models[paidIds[i-street]].hp+' HP</small><div class="cPair">'+action('Inspect:'+(firstLegend+i-street),'İncele')+button+'</div></section>';
    if(featured)return '<section class="cHero">'+(sku==='vip'?'<div class="cVip">VIP</div>':sku==='noads'?'<div class="cVip cQuiet">REKLAM</div>':photo(special(i?9:0)))+'<div><small>TEK SEFERLİK</small><h3>'+name+(n?' · '+tag(n):'')+'</h3><p>'+about[sku]+'</p></div>'+button+'</section>';
    return '<div class="cPack'+(i===fits?' fits':'')+'"><b>'+gemIcon()+num(n)+(twice?'<em>×2</em>':'')+'</b><small>'+(i===fits?'İhtiyacını karşılar':saving(i)||name)+'</small>'+button+'</div>'
   });
   return (real?note(storeText||'Fiyatlar App Store üzerinden alınır. Paketler tek seferliktir.'):note(phone?'Bu uygulamada satın alma kapalı.':'Tarayıcı test mağazası · Ücret alınmaz. Deneme paketleri yalnızca bu kayıtta geçerlidir.'))+
-  (twice?note('<b>İlk elmas paketin iki kat gelir.</b> Bir kez geçerli, süresi yok.'):'')+(storeNeed?note('Bu işlem için '+num(storeNeed)+' elmas eksik.'):'')+(adFree()?'':buttons[quiet])+(owns('starter')?'':buttons[0])+'<div class="cBoxes">'+buttons.slice(1,6).join('')+'</div>'+buttons[6]+buttons[7]+(S.towOwned?'':badge('Araç çekicisi','Aldığın araçlar aynı gün gelir. Seviye şartı yok.',btn('towGem','Al · '+tag(towGems),'cGold'),'truck'))+
+  (twice?note('<b>İlk elmas paketin iki kat gelir.</b> Bir kez geçerli, süresi yok.'):'')+(storeNeed?note('Bu işlem için '+num(storeNeed)+' elmas eksik.'):'')+(adFree()?'':buttons[quiet])+(owns('starter')?'':buttons[0])+'<div class="cBoxes">'+buttons.slice(1,6).join('')+'</div>'+(streetLeft()?'<section class="cHero cLegends"><div><small>YALNIZCA MAĞAZADA</small><h3>Sokak Efsaneleri</h3><p>Her araç ayrı satılır. '+streetNote+'</p></div><div class="cCars">'+buttons.slice(street,quiet).join('')+'</div></section>':'')+buttons[6]+buttons[7]+(S.towOwned?'':badge('Araç çekicisi','Aldığın araçlar aynı gün gelir. Seviye şartı yok.',btn('towGem','Al · '+tag(towGems),'cGold'),'truck'))+
   (c.gifts.length?badge('Yer bekleyen araçlar',c.gifts.length+' araç · Yer açılınca kendiliğinden gelir',btn('plot','Yer aç','cGold'),'truck'):'')+
   '<div class="cPair">'+action('Tab:6','Ücretsiz elmas')+action('Bank','Geçmiş')+'</div>'+
   (real?'<div class="cPair">'+action('Refresh','Fiyatları yenile')+action('Restore','Satın alımları geri yükle')+'</div>':'')
@@ -10243,6 +10782,7 @@ const Club=(()=>{
    if(owns(sku)){save();return false}
    grant(sku);
    if(sku==='starter'){grant('part8');grant('part11');giveCar(0,'Başlangıç paketi')}
+   if(streetSku(sku))giveStreet(packs.indexOf(pack)-street);
    if(sku==='founder'){grant('theme0');grant('neon');giveCar(9,'Kurucu paketi')}
   }
   storeNeed=0;
@@ -10252,7 +10792,7 @@ const Club=(()=>{
   if(dialog!=='diamonds'||section!==0||!packs[i]||pending)return;
   const [sku,n,price,name]=packs[i];
   if(permanent.includes(sku)&&owns(sku)||real&&!prices[sku]||!real&&phone)return;
-  approve(name+(n?' paketi':' oyna'),[n?num(n)+' elmas'+(!permanent.includes(sku)&&firstBonus()?' + ilk alışa özel '+num(n)+' elmas':''):'',about[sku]||''].filter(Boolean).join(' · ')+'<br>'+(real?'App Store · '+prices[sku]:'Deneme fiyatı '+price+' TL · Gerçek ödeme alınmaz.'),0,()=>{
+  approve(name+(n?' paketi':sku==='noads'?' oyna':''),[n?num(n)+' elmas'+(!permanent.includes(sku)&&firstBonus()?' + ilk alışa özel '+num(n)+' elmas':''):'',about[sku]||(streetSku(sku)?streetNote:'')].filter(Boolean).join(' · ')+'<br>'+(real?'App Store · '+prices[sku]:'Deneme fiyatı '+price+' TL · Gerçek ödeme alınmaz.'),0,()=>{
    if(real){pending=sku;storeText='Satın alma bekleniyor…';open(0);phone.postMessage({type:'buyGems',value:sku})}
    else{grantPack(sku,'test'+Date.now()+'_'+Object.keys(db().receipts).length);finish('Test paketi eklendi',0)}
   })
@@ -10277,7 +10817,8 @@ const Club=(()=>{
  }
  function special(i){
   const [id,name,paint,finish]=editions[i],c=makeCar(id,0,100,100,0);
-  c.paint=paint;c.editionName=name;c.style={finish,wheel:true,aero:i!==1&&i!==4&&i!==7};return c
+  c.editionName=name;if(i>=firstLegend)return c;
+  c.paint=paint;c.style={finish,wheel:true,aero:i!==1&&i!==4&&i!==7};return c
  }
  function giveCar(i,reason,key){
   const car=special(i);
@@ -10286,7 +10827,7 @@ const Club=(()=>{
  const title=c=>model(c).name+(c.editionName?' · '+c.editionName:'');
  function collection(){
   const gifts=db().gifts.map(({car,reason})=>badge(title(car),reason+' · Yer açılınca kendiliğinden gelir','','truck')).join('');
-  return gifts+note('Özel seriler mevcut modellerin farklı kaplama ve donanımlı sürümleridir. Motor gücü değişmez. Her seri bir kez alınabilir. Hatıra aracıdır, müşteriler değerinin dörtte birini öder.')+
+  return gifts+(streetLeft()?badge('Sokak Efsaneleri','Dört özel araç, her biri ayrı satılır',action('Legends','Araçlara bak',true),'flag'):'')+note('Özel seriler mevcut modellerin farklı kaplama ve donanımlı sürümleridir. Motor gücü değişmez. Her seri bir kez alınabilir. Hatıra aracıdır, müşteriler değerinin dörtte birini öder.')+
   '<div class="cCars">'+[1,2,3,4].map(i=>{
    const car=special(i),n=editions[i][4],got=owns('series'+i);
    return '<section>'+photo(car)+'<b>'+title(car)+'</b><div class="cPair">'+action('Inspect:'+i,'İncele')+action('Series:'+i,got?'Alındı':tag(n),true,got)+'</div></section>'
@@ -10365,7 +10906,7 @@ const Club=(()=>{
  }
  function bidBoard(){
   if(S.bids?.day!==S.day){
-   const pools=[[0,3,9,10,17,33],[22,23,24,20,50,62],[7,8,54,63,49,53],[2,5,13,18,19,60]];
+   const pools=[[0,3,9,10,17,33],[22,23,24,20,50,62],[7,8,54,63,49,52],[2,5,13,18,19,60]];
    S.bids={day:S.day,ticket:false,lots:pools.map((pool,i)=>{
     const id=pool[(S.day-1)%pool.length],car=makeCar(id,1500+((S.day*2537+15891*i)%65500),93+i*2,100,0);
     car.paint=paints[(S.day+3*i)%paints.length];
@@ -10476,7 +11017,9 @@ const Club=(()=>{
    case 'Plate':case 'Fit':case 'Remove':fit(cmd);break;
    case 'Listen':if(!S.sound)toast('Ayarlardan sesi aç.');else playExhaust(3);break;
    case 'Theme':case 'Decor':applyDecor(i,cmd==='Theme');break;
-   case 'Inspect':if(editions[i]){const car=special(i);modal(title(car),viewer('inspect3D')+action('Tab:3','Koleksiyona dön'),'clubAsk');Studio.refresh(car)}break;
+   case 'Inspect':if(editions[i]){const car=special(i);modal(title(car),viewer('inspect3D')+(i>=firstLegend?'<div class="cPair">'+action('Legends','Mağazaya dön')+streetButton(i-firstLegend)+'</div>':action('Tab:3','Koleksiyona dön')),'clubAsk');Studio.refresh(car)}break;
+   case 'Street':if(i>=0&&i<paidIds.length){storeNeed=0;open(0);purchase(street+i)}break;
+   case 'Legends':open(0);$('dialog').querySelector?.('.cLegends')?.scrollIntoView?.({block:'start'});break;
    case 'Series':if(i>=1&&i<=4&&!owns('series'+i)){
     const n=editions[i][4];
     approve(title(special(i)),'Araç yarın kendiliğinden galerine gelir.',n,()=>{
@@ -10539,7 +11082,7 @@ const Club=(()=>{
   }
   return true
  }
- return {today:day,restart,welcomeCars,add,firstBonus,gemValue,cashDeals,hallFee,waiting,vip:()=>owns('vip'),db,total,spend,shipGifts,dailyGoals,log,scan,calendar,palette,handle,open,receive,title,quietPrice,askPrices,buyQuiet,event(k){event(k);if(k==='wins')db().events.wins=(db().events.wins||0)+1}}
+ return {streetButton,today:day,restart,welcomeCars,add,firstBonus,gemValue,cashDeals,hallFee,waiting,vip:()=>owns('vip'),db,total,spend,shipGifts,dailyGoals,log,scan,calendar,palette,handle,open,receive,title,quietPrice,askPrices,buyQuiet,event(k){event(k);if(k==='wins')db().events.wins=(db().events.wins||0)+1}}
 })();
 globalThis.clubReceive=(kind,data)=>Club.receive(kind,data);
 
@@ -10680,7 +11223,7 @@ function offerAction(a,i){
  return false
 }
 // The app reports the real permission state after the player taps the switch.
-globalThis.clubNotify=(on,refused)=>{globalThis.dealerNotify=!!on;if(dialog==='setBox')settings();toast(on?'Bildirimler açık':refused?'İzin için iPhone Ayarlar → Bildirimler → Car Dealer':'Bildirimler kapalı')};
+globalThis.clubNotify=(on,refused)=>{globalThis.dealerNotify=!!on;if(dialog==='setBox')settings();toast(on?'Bildirimler açık':refused?'İzin için iPhone Ayarlar → Bildirimler → Oto Galerim':'Bildirimler kapalı')};
 
 </script>
 <script>
@@ -11213,7 +11756,9 @@ const Social=(()=>{
  // Up to 15 more points for a sale with a good margin.
  const sold=(price,cost)=>{if(cost>0&&price>cost)week().p+=Math.min(15,Math.floor((price/cost-1)*50))};
 
- // Leagues. Everybody starts in the first one. At the end of a week the best of a league move up and idle players move down.
+ // Leagues are switched off for now. true brings back the league page, its writes and its rewards.
+ const leagueOn=false;
+ // Everybody starts in the first one. At the end of a week the best of a league move up and idle players move down.
  const leagues=[['Bronz','#c98a55',100,0],['Gümüş','#a9b4c4',180,30],['Altın','#e6b02e',300,60],['Elmas','#3fb7dd',450,120],['Şampiyonlar','#a25be0',0,200]];
  const riseGift=[0,20,30,50,80],winGift=[10,15,20,30,50];
  const riseMax=()=>{const n=globalThis.dealerCloud?.rise;return Number.isInteger(n)&&n>=1&&n<=50?n:10};
@@ -11221,7 +11766,7 @@ const Social=(()=>{
  const crest=(g,on=true)=>'<svg class="crest'+(on?'':' off')+'" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 30 6v13c0 8-6 13-14 16C8 32 2 27 2 19V6z" fill="'+leagues[g][1]+'"/><path d="M16 4.4 27 8.3V19c0 6.4-4.700 10.300-11 12.800z" fill="#fff" opacity=".22"/><path d="m16 9 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.200 6.100-.8z" fill="#fff"/></svg>';
  const mine=()=>{const g=book().lg?.g;return Number.isInteger(g)&&g>=0&&g<=4?g:0};
 
- let part2='league',lrows=null,name=null,busy='',note='',rows=null,rowsAt=0,friends=null,friendsAt=0,asks=[],synced=0;
+ let part2=leagueOn?'league':'world',lrows=null,name=null,busy='',note='',rows=null,rowsAt=0,friends=null,friendsAt=0,asks=[],synced=0;
  const card=()=>{
   const c=[...S.stock].sort((a,b)=>value(b)-value(a))[0];
   return {n:book().n,lv:Math.min(100,level()),car:c?c.id:0,col:c?Online.paintOf(c).toLowerCase():'#8b98a0'}
@@ -11272,7 +11817,7 @@ const Social=(()=>{
  // The server lets points grow at a limited pace. What does not fit waits for the next round.
  async function push(force,again){
   const b=book(),w=week();if(!b.uid||!Clock.sure())return;
-  if(b.lg?.k!==w.k)await settle();
+  if(leagueOn&&b.lg?.k!==w.k)await settle();
   const me=card(),t=Clock.now(),mark=[me.n,me.lv,me.car,me.col].join();
   let p=w.sent||0;
   if(w.p>p){
@@ -11282,13 +11827,13 @@ const Social=(()=>{
   if(!force&&w.at&&p===w.sent&&w.mark===mark)return;
   const k=w.k,change={['players/'+b.uid]:{...profile(),...(b.by?{by:b.by}:{})},['stats/'+b.uid]:purse()};
   if(p>0||w.at)change['weeks/'+k+'/'+b.uid]={...me,p,t:Cloud.now};
-  const lg=b.lg?.k===k,at='leagues/'+k+'/'+mine()+'/'+b.uid;
+  const lg=leagueOn&&b.lg?.k===k,at='leagues/'+k+'/'+mine()+'/'+b.uid;
   if(lg){change['league/'+b.uid]={g:mine(),k};if(p>0||w.at)change[at]={...me,p,t:Cloud.now}}
   let r=await Cloud.ask('PATCH','',{b:change});
   if(r.ok){if(p>0||w.at){w.sent=p;w.at=t;w.mark=mark;b.weeks=[...new Set([...(b.weeks||[]),k])].slice(-60);if(lg)b.lgs=[...new Set([...(b.lgs||[]),k+'/'+mine()])].slice(-60)}save();return}
   if(r.offline)return;
   // The phone may have forgotten what it sent, for example after a reinstall. Read the row and go on from there.
-  if(!again){delete b.lg;await settle()}
+  if(leagueOn&&!again){delete b.lg;await settle()}
   const row=await Cloud.ask('GET','weeks/'+k+'/'+b.uid);
   if(row.ok&&row.data){w.sent=row.data.p;w.at=row.data.t;w.mark='';if(w.p<w.sent)w.p=w.sent;save();if(!again)await push(true,true)}
   else if(row.ok&&(await Cloud.ask('GET','players/'+b.uid+'/c')).data===null){delete b.uid;save();repaint()}
@@ -11299,9 +11844,9 @@ const Social=(()=>{
  const topOf=(k,g,n)=>Cloud.ask('GET','leagues/'+k+'/'+g,{q:{orderBy:'"p"',limitToLast:String(n)}});
 
  async function readWeek(){
-  if(book().lg?.k!==week().k)await settle();
-  const [r,l]=await Promise.all([top(week().k,tops),topOf(week().k,mine(),tops)]);need(r);need(l);
-  rows=order(r.data);lrows=order(l.data);rowsAt=Clock.now();
+  if(leagueOn&&book().lg?.k!==week().k)await settle();
+  const [r,l]=await Promise.all([top(week().k,tops),leagueOn?topOf(week().k,mine(),tops):null]);need(r);if(l)need(l);
+  rows=order(r.data);lrows=l?order(l.data):null;rowsAt=Clock.now();
   const b=book(),k=week().k-1;
   // The finished list no longer changes, so its winner is read once.
   if(b.last?.k!==k){
@@ -11417,7 +11962,8 @@ const Social=(()=>{
   for(const id of Object.keys(need(guests).data||{}))gone['invites/'+me+'/'+id]=null;
   if(b.by)gone['invites/'+b.by+'/'+me]=null;
   for(const k of new Set([...(b.weeks||[]),week().k,week().k-1]))gone['weeks/'+k+'/'+me]=null;
-  gone['league/'+me]=null;for(const k of new Set([...(b.lgs||[]),week().k+'/'+mine(),(week().k-1)+'/'+(b.lg?.news?.from??mine())]))gone['leagues/'+k+'/'+me]=null;
+  // Only an account that has played in a league has rows there.
+  if(leagueOn||b.lg||b.lgs){gone['league/'+me]=null;for(const k of new Set([...(b.lgs||[]),week().k+'/'+mine(),(week().k-1)+'/'+(b.lg?.news?.from??mine())]))gone['leagues/'+k+'/'+me]=null}
   need(await Cloud.ask('PATCH','',{b:gone}));
   need(await Cloud.ask('LEAVE'));
   // What was already given stays marked, so a new account cannot collect it again.
@@ -11427,11 +11973,11 @@ const Social=(()=>{
 
  // ---- screens
  let draft='',view='';
- const tabs=on=>'<nav class="cTabs onTabs">'+[['online','Yarış'],['players','Oyuncular'],...(Cloud.on()?[['weekly','Lig'],['friends','Arkadaşlar']]:[]),...(gifted()?[['gifts','Hediyeler']]:[])]
+ const tabs=on=>'<nav class="cTabs onTabs">'+[['online','Yarış'],['players','Oyuncular'],...(Cloud.on()?[['weekly',leagueOn?'Lig':'Haftanın listesi'],['friends','Arkadaşlar']]:[]),...(gifted()?[['gifts','Hediyeler']]:[])]
   .map(([a,t])=>btn(a,t+(a==='friends'&&asks.length?' · '+asks.length:''),a===on?'cGold':'')).join('')+'</nav>';
  const gifted=()=>!!phone&&Array.isArray(globalThis.dealerLinks);
  // What the last week brought: one card, with diamonds for a first promotion and for winning a league.
- const news=()=>{const n=book().lg?.news;if(!n||n.done)return null;
+ const news=()=>{const n=book().lg?.news;if(!leagueOn||!n||n.done)return null;
   const up=n.to>n.from&&n.to>(book().lgTop||0)?riseGift[n.to]:0,win=n.at===0&&n.p>=least?winGift[n.from]:0;
   return n.to===n.from&&!win?null:{...n,gems:up+win,win}};
  function takeNews(){const n=news();if(!n)return;const b=book();b.lg.news.done=true;b.lgTop=Math.max(b.lgTop||0,n.to);if(n.gems)gift(n.gems,'Lig ödülü');else save();repaint()}
@@ -11458,9 +12004,9 @@ const Social=(()=>{
  const pts=n=>'<strong>'+num(n)+' puan</strong>';
  function weekPage(){
   const w=week(),b=book(),g=mine(),own=part2==='league',list=own?lrows:rows;
-  if(!joined())return tabs('weekly')+wait('Bronz Lig’den başla, araç satıp yarış kazanarak puan topla. Her hafta ligin en iyileri yükselir. Bütün oyuncuların birincisi <b>'+weekPrize()+' elmas</b> kazanır.')+joinCard();
+  if(!joined())return tabs('weekly')+wait((leagueOn?'Bronz Lig’den başla, araç satıp yarış kazanarak puan topla. Her hafta ligin en iyileri yükselir. Bütün oyuncuların birincisi <b>':'Araç satıp yarış kazanarak puan topla. Haftanın birincisi <b>')+weekPrize()+' elmas</b> kazanır.')+joinCard();
   const at=list?list.findIndex(r=>r.me):-1,l=b.last,n=news(),[,,min,stay]=leagues[g],cut=own&&g<4?riseMax():0;
-  return tabs('weekly')+'<div class="cPair soParts">'+btn('soLeague','Ligim',own?'cGold':'alt')+btn('soWorld','Bütün oyuncular',own?'alt':'cGold')+'</div>'+say()+
+  return tabs('weekly')+(leagueOn?'<div class="cPair soParts">'+btn('soLeague','Ligim',own?'cGold':'alt')+btn('soWorld','Bütün oyuncular',own?'alt':'cGold')+'</div>':'')+say()+
    (n?'<section class="soWin">'+crest(n.to)+'<span><b>'+newsText(n)+'</b><small>Geçen hafta '+num(n.p)+' puan'+(n.at>=0?' · '+(n.at+1)+'. sıra':'')+'</small></span>'+btn('soNews',n.gems?'Al · '+n.gems+' '+gemIcon():'Tamam','primary')+'</section>':'')+
    (l?.me&&!l.done?'<section class="soWin">'+icon('cup')+'<span><b>Geçen haftanın birincisi sensin</b><small>'+num(l.p)+' puan</small></span>'+btn('soClaim',busy==='claim'?'Bekle…':'Al · '+weekPrize()+' '+gemIcon(),'primary','',!!busy)+'</section>':'')+
    (own?'<div class="soLeagues">'+leagues.map((x,i)=>'<span class="'+(i===g?'on':'')+'">'+crest(i,i<=g)+'<b>'+x[0]+'</b></span>').join('')+'</div>':'')+
@@ -11471,7 +12017,7 @@ const Social=(()=>{
    '<div class="cPair soFoot">'+btn('soRules','Kurallar','alt')+btn('soAgain',busy==='read'?'Yenileniyor…':'Yenile','alt','',!!busy)+'</div>'
  }
  function rulePage(){
-  return '<h3>Lig kuralları</h3><ul class="soRules"><li>Araç satışı 10 puan. Kâr oranına göre 15 puana kadar ek puan.</li><li>Özel sipariş teslimi ayrıca 12, müzayede kazanmak 6, yarış kazanmak 4 puan.</li><li>Hafta pazartesi 00.00’da (İstanbul) başlar ve pazar gece yarısı biter.</li><li>Beş lig var: Bronz, Gümüş, Altın, Elmas ve Şampiyonlar. Herkes Bronz’dan başlar.</li><li>Hafta sonunda ligin ilk '+riseMax()+' oyuncusu, yeterli puanı varsa bir üst lige çıkar. Gereken puan: Bronz 100, Gümüş 180, Altın 300, Elmas 450.</li><li>Puanı düşük kalan bir alt lige iner. Sınır: Gümüş 30, Altın 60, Elmas 120, Şampiyonlar 200 puan.</li><li>Bir lige ilk kez çıkınca 20, 30, 50 veya 80 elmas gelir. Ligini birinci bitiren 10–50 elmas alır.</li><li>Bütün oyuncular arasında en çok puanı olan '+weekPrize()+' elmas kazanır. En az '+least+' puan gerekir. Eşitlikte puanına önce ulaşan öndedir.</li><li>Ödüller bu ekrandan alınır. Elmas yalnızca oyunda kullanılır, paraya çevrilmez.</li><li>Katılım ücretsizdir, satın alma gerekmez. Hileyle toplanan puan silinir.</li><li>Yarışmayı bu oyunun geliştiricisi düzenler. Apple bu yarışmanın sponsoru değildir ve yarışmayla hiçbir ilgisi yoktur.</li></ul>'+btn('weekly','Lige dön','primary wide')
+  return '<h3>'+(leagueOn?'Lig kuralları':'Yarışma kuralları')+'</h3><ul class="soRules"><li>Araç satışı 10 puan. Kâr oranına göre 15 puana kadar ek puan.</li><li>Özel sipariş teslimi ayrıca 12, müzayede kazanmak 6, yarış kazanmak 4 puan.</li><li>Hafta pazartesi 00.00’da (İstanbul) başlar ve pazar gece yarısı biter.</li>'+(leagueOn?'<li>Beş lig var: Bronz, Gümüş, Altın, Elmas ve Şampiyonlar. Herkes Bronz’dan başlar.</li><li>Hafta sonunda ligin ilk '+riseMax()+' oyuncusu, yeterli puanı varsa bir üst lige çıkar. Gereken puan: Bronz 100, Gümüş 180, Altın 300, Elmas 450.</li><li>Puanı düşük kalan bir alt lige iner. Sınır: Gümüş 30, Altın 60, Elmas 120, Şampiyonlar 200 puan.</li><li>Bir lige ilk kez çıkınca 20, 30, 50 veya 80 elmas gelir. Ligini birinci bitiren 10–50 elmas alır.</li>':'')+'<li>Bütün oyuncular arasında en çok puanı olan '+weekPrize()+' elmas kazanır. En az '+least+' puan gerekir. Eşitlikte puanına önce ulaşan öndedir.</li><li>Ödüller bu ekrandan alınır. Elmas yalnızca oyunda kullanılır, paraya çevrilmez.</li><li>Katılım ücretsizdir, satın alma gerekmez. Hileyle toplanan puan silinir.</li><li>Yarışmayı bu oyunun geliştiricisi düzenler. Apple bu yarışmanın sponsoru değildir ve yarışmayla hiçbir ilgisi yoktur.</li></ul>'+btn('weekly',leagueOn?'Lige dön':'Listeye dön','primary wide')
  }
  const field=(label,act,text)=>'<div class="soCode"><label>'+label+'<input id="clubCode" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" value="'+draft.replace(/[^0-9A-Za-z]/g,'')+'"></label>'+btn(act,busy===act?'Bekle…':text,'primary','',!!busy)+'</div>';
  function friendPage(){
@@ -11527,7 +12073,7 @@ const Social=(()=>{
    case 'weekly':case 'friends':case 'gifts':open(a);return true;
    case 'soName':name=anyName();text();repaint();return true;
    case 'soJoin':run('join',join);return true;
-   case 'soLeague':case 'soWorld':part2=a==='soLeague'?'league':'world';repaint();return true;
+   case 'soLeague':case 'soWorld':part2=leagueOn&&a==='soLeague'?'league':'world';repaint();return true;
    case 'soNews':takeNews();return true;
    case 'soRules':view='socialRules';show();return true;
    case 'soAgain':run('read',async()=>{await push();await read(true)});return true;
@@ -11970,6 +12516,10 @@ const gameBuild=Number(document.querySelector?.('meta[name="game-build"]')?.cont
 let pageFault=false;
 if(typeof addEventListener==='function')addEventListener('error',()=>{pageFault=true});
 if(phone)setTimeout(()=>{if(!pageFault&&S&&S.stock&&$('top').innerHTML)phone.postMessage({type:'alive',value:String(gameBuild)})},3500);
+// The studio's opening stays until the showroom has been drawn, at least long enough to be read.
+{const opening=document.querySelector?.('#opening');if(opening){
+ const since=performance.now(),done=()=>{if(performance.now()-since<1100||!$('top').innerHTML&&performance.now()-since<6000)return setTimeout(done,120);opening.style.opacity=0;opening.style.pointerEvents='none';setTimeout(()=>opening.remove(),500)};setTimeout(done,300)
+}}
 
 </script>
 </body>
