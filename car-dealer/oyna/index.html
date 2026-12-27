@@ -1891,6 +1891,13 @@ html[data-turned] .fitCards{touch-action:auto}
 #game .fitCards .carcard h3{font:760 16px/1.15 var(--body);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #game .fitCards .meta{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fitCards .boardClient,.fitCards .badges{display:none}
 #game .fitCards .paintLine{font-size:12px;margin:0}#game .fitCards .priceLine{margin:0;flex-wrap:nowrap}#game .fitCards .priceLine strong{font:800 18px var(--body)}#game .fitCards .priceLine small{font-size:12px;color:var(--hi);font-weight:700}
+/* Low screens give the room to the car, tall ones show several rows. */
+@media(max-height:380px){#game .fitCards .carcard .paintLine{display:none}#game .fitCards .carcard .copy{padding:6px 11px 7px;gap:1px}#game .fitCards .carcard h3{font-size:15px}#game .fitCards .priceLine strong{font-size:16px}}
+@media(max-height:325px){#game .fitCards .carcard .meta{display:none}#game .fitCards .carcard .photo{min-height:58px}}
+@media(min-height:560px){
+ .fitCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-auto-rows:max-content;align-content:start;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;touch-action:pan-y;gap:14px}
+ #game .fitCards .carcard{height:auto}#game .fitCards .carcard .photo{flex:none;aspect-ratio:16/9.6}
+}
 @media(max-width:520px){
  html:not([data-turned]) .fitBody{grid-template-columns:1fr;grid-template-rows:.7fr 1fr}
  html:not([data-turned]) .fitHead{flex-wrap:wrap}html:not([data-turned]) .fitTabs{order:3;flex:1 1 100%}
@@ -2053,16 +2060,16 @@ const models=[
  ["Avera N1","Hatchback",2016,90,250000,1060,"D","#af2432","Şehir","hatch","bar","0","urban",0,"I3",[3840,1730,1496,304,773,664,152,693,908,992,1040,1665,3210,3549,814,36,91]],
  ["Eviron S4","Sedan",2019,132,457500,1300,"C","#f0f3f4","Aile","sedan","bar","1","chrome",1,"I4",[4654,1817,1447,319,919,1040,151,664,881,987,1372,2252,3308,3901,748,24,159]],
  ["Raven R3","Hatchback",2019,245,900000,1380,"B","#0c4c92","Şehir","hatch","sport","2","sport",2,"I4",[4290,1808,1458,326,866,798,139,694,895,971,1195,2021,3510,3970,787,39,108]],
- ["Orvia Terra","SUV",2021,210,875000,1720,"B","#e1e3e7","Arazi","suv","bridge","3","rails",3,"I4",[4481,1883,1718,374,923,861,204,916,1116,1186,1350,2054,3697,4136,819,58,124]],
+ ["Orvia Terra","SUV",2021,210,875000,1720,"B","#e1e3e7","SUV","suv","bridge","3","rails",3,"I4",[4481,1883,1718,374,923,861,204,916,1116,1186,1350,2054,3697,4136,819,58,124]],
  ["Karden Veloce","Muscle",2022,460,2162500,1700,"A","#f84f10","Spor","muscle","mask","4","scoop twin square",4,"V8",[4873,1990,1320,366,966,1021,129,778,914,876,1881,2690,3168,4286,684,91,140]],
- ["Varen RS 350","Sedan",2022,510,3175000,1660,"A","#0f8a5f","Aile","sedan","crest","5","sport black",5,"V6",[4801,1912,1422,344,894,1035,128,682,915,969,1649,2435,3465,4040,747,88,151]],
+ ["Varen RS 350","Sedan",2022,510,3175000,1660,"A","#0f8a5f","Spor","sedan","crest","5","sport black",5,"V6",[4801,1912,1422,344,894,1035,128,682,915,969,1649,2435,3465,4040,747,88,151]],
  ["Ventoro 920","Coupé",2023,650,6550000,1570,"S","#116e24","Spor","coupe","oval","6","arch slope",6,"B6",[4370,1910,1269,344,994,970,120,533,776,798,1370,2140,2650,4050,661,112,251]],
  ["Lavento Strale","Süper spor",2024,725,11625000,1420,"S+","#f7cf13","Spor","wedge","fang","7","black slots fast",7,"V10",[4660,2040,1139,352,1110,888,98,456,772,839,1200,2410,2877,3580,635,105,169]],
  ["Valora F9","Süper spor",2025,820,15000000,1370,"X","#e6100f","Spor","super","sport","8","black fast ducts wing",8,"V12",[4855,2054,1208,366,1087,980,101,504,794,891,1410,2312,2821,3682,609,120,230]],
- ["Arven Cross","Crossover",2023,130,400000,1260,"D","#f28c3a","Arazi","crossover","horizon","9","ivory rails",9,"I4",[4144,1824,1552,344,845,804,173,788,978,1020,1192,1990,3028,3850,785,53,130]],
- ["Noren GT5","Fastback",2024,182,587500,1390,"C","#edf1f2","Aile","fastback","split","10","black vents wing",10,"I4",[4580,1897,1353,345,937,897,114,649,825,926,1367,2370,3065,4270,684,68,184]],
+ ["Arven Cross","Crossover",2023,130,400000,1260,"D","#f28c3a","SUV","crossover","horizon","9","ivory rails",9,"I4",[4144,1824,1552,344,845,804,173,788,978,1020,1192,1990,3028,3850,785,53,130]],
+ ["Noren GT5","Fastback",2024,182,587500,1390,"C","#edf1f2","Spor","fastback","split","10","black vents wing",10,"I4",[4580,1897,1353,345,937,897,114,649,825,926,1367,2370,3065,4270,684,68,184]],
  ["Aldera Elegan","Sedan",2024,204,1062500,1590,"B","#1e4fa3","Aile","sedan","slats","11","chrome platinum",11,"I4",[4988,1894,1468,338,865,1151,156,741,943,995,1646,2527,3478,4297,752,41,174]],
- ["Rokan Summit","Arazi",2025,400,2287500,2290,"A","#234333","Arazi","trail","stone","12","square rails",12,"V8",[4855,2020,1921,413,918,1084,244,1071,1227,1176,1430,1941,4260,4594,862,64,89]],
+ ["Rokan Summit","Arazi",2025,400,2287500,2290,"A","#234333","SUV","trail","stone","12","square rails",12,"V8",[4855,2020,1921,413,918,1084,244,1071,1227,1176,1430,1941,4260,4594,862,64,89]],
  ["Ryden K7","Coupé",2024,570,3925000,1750,"S","#f37b14","Spor","coupe","sport","13","square vents black wing",13,"V6",[4736,2001,1318,370,979,969,114,649,868,918,1670,2490,3200,4110,683,93,149]],
  ["Kaizen Zeta","Coupé",2024,387,2075000,1540,"A","#ecb411","Spor","coupe","fang","14","arch ducts",14,"V6",[4387,1935,1221,351,985,882,110,549,786,831,1765,2540,2800,3692,626,105,243]],
  ["Orvia Minerva","Mini",1964,82,257500,760,"D","#ff728b","Klasik","mini","retro","mono","ivory arch chrome",0,"I3",[3240,1544,1441,269,661,658,143,681,850,820,845,1290,2395,2940,765,71,96]],
@@ -2080,11 +2087,11 @@ const models=[
  ["Ryden Aero","Speedster",2025,436,3650000,1210,"A","#ebeef2","Açık","speedster","fang","dart","twin fast arch",7,"V6",[4251,1957,1103,345,965,845,98,499,746,858,1130,1882,2499,3015,640,106,190]],
  ["Avera Cabrio","Cabrio",2018,508,2825000,1626,"S","#133d68","Açık","cabrio","crest","C","saddle chrome",4,"V6",[4772,1960,1336,357,1000,984,125,738,871,893,1790,2532,3222,3695,731,48,155]],
  ["Lavento Vetra","Roadster",2025,752,8000000,1464,"S+","#fc5731","Açık","spyder","split","bolt","fast ducts",6,"V10",[4680,2012,1170,361,1075,963,103,483,789,882,1355,2202,2555,2980,628,124,216]],
- ["Rokan Atlan","Arazi",1981,147,525000,1367,"C","#c2a268","Arazi","trail","stone","mono","two ivory spare square",12,"V8",[3700,1790,1771,387,806,726,245,1009,1120,1005,1261,1502,3075,3423,827,42,48]],
- ["Torven Expedor","Arazi",2023,355,1687500,2108,"B","#e16328","Arazi","trail","bridge","ring","basket spare lamps square",12,"V6",[4566,2008,1825,425,943,878,245,1050,1170,1139,1513,1964,3900,4218,804,63,76]],
- ["Arven E7","SUV",2026,503,2575000,2270,"A","#2f74e0","Arazi","suv","pixel","blade","black square rails",3,"EV",[4990,2074,1746,410,965,969,205,885,1086,1146,1265,2210,3928,4560,798,47,137]],
- ["Torven Ridge","Arazi",2017,312,1137500,1874,"B","#405835","Arazi","trail","bar","box","two basket square lamps",12,"V12",[4040,1930,1850,416,854,820,262,1039,1173,1077,1410,1760,3420,3735,822,49,35]],
- ["Orvia Lynx","Crossover",2025,601,3450000,2065,"S","#6c3997","Arazi","crossover","crest","fork","black sport vents",9,"V6",[4860,2052,1585,396,1030,963,163,804,1036,1108,1430,2370,3287,4406,714,67,184]],
+ ["Rokan Atlan","Arazi",1981,147,525000,1367,"C","#c2a268","SUV","trail","stone","mono","two ivory spare square",12,"V8",[3700,1790,1771,387,806,726,245,1009,1120,1005,1261,1502,3075,3423,827,42,48]],
+ ["Torven Expedor","Arazi",2023,355,1687500,2108,"B","#e16328","SUV","trail","bridge","ring","basket spare lamps square",12,"V6",[4566,2008,1825,425,943,878,245,1050,1170,1139,1513,1964,3900,4218,804,63,76]],
+ ["Arven E7","SUV",2026,503,2575000,2270,"A","#2f74e0","SUV","suv","pixel","blade","black square rails",3,"EV",[4990,2074,1746,410,965,969,205,885,1086,1146,1265,2210,3928,4560,798,47,137]],
+ ["Torven Ridge","Arazi",2017,312,1137500,1874,"B","#405835","SUV","trail","bar","box","two basket square lamps",12,"V12",[4040,1930,1850,416,854,820,262,1039,1173,1077,1410,1760,3420,3735,822,49,35]],
+ ["Orvia Lynx","Crossover",2025,601,3450000,2065,"S","#6c3997","SUV","crossover","crest","fork","black sport vents",9,"V6",[4860,2052,1585,396,1030,963,163,804,1036,1108,1430,2370,3287,4406,714,67,184]],
  ["Karden Ranch","Pikap",1961,189,600000,1540,"C","#9fc5ad","Ticari","pick","retro","mono","two ivory chrome square",12,"V8",[4650,1894,1651,359,958,947,191,907,1033,992,1429,1847,2462,2705,792,95,78]],
  ["Rokan Titor","Pikap",2022,468,2262500,2160,"A","#cd3537","Ticari","pick","stone","bracket","roll square scoop",12,"V8",[5180,2085,1805,422,972,1140,244,1078,1207,1123,1460,2127,3242,3501,798,70,94]],
  ["Voltis T8","Pikap",2026,646,3250000,2466,"S","#2fb0c8","Ticari","pick","pulse","tiles","square black",12,"EV",[5099,2056,1690,419,938,1081,216,914,1096,1085,1181,2205,3231,3542,778,55,153]],
@@ -2093,14 +2100,14 @@ const models=[
  ["Varen Imperial","Sedan",2025,476,3075000,1987,"A","#2b3f9c","Aile","sedan","crest","drop","chrome black",11,"V8",[5230,1973,1504,355,925,1180,148,796,966,1034,1777,2525,3913,4547,777,49,142]],
  ["Nord Vesta","Station",2023,337,1425000,1640,"A","#1f8570","Aile","wagon","bridge","sabre","rails chrome",3,"V6",[4798,1919,1441,351,969,1027,146,742,913,953,1532,2257,3966,4385,736,46,119]],
  ["Aldera Regent","Sedan",1992,310,1800000,1710,"B","#1d2332","Klasik","sedan","slats","twin","chrome",11,"V8",[4985,1936,1478,348,941,1126,158,785,934,969,1490,2262,3633,4299,786,24,114]],
- ["Ventoro Amaro","Fastback",2021,536,4175000,1727,"S","#72233e","Aile","fastback","oval","fork","silvertop chrome",10,"V8",[4886,1974,1361,363,986,1010,121,618,854,902,1656,2635,3400,4492,685,84,206]],
+ ["Ventoro Amaro","Fastback",2021,536,4175000,1727,"S","#72233e","Spor","fastback","oval","fork","silvertop chrome",10,"V8",[4886,1974,1361,363,986,1010,121,618,854,902,1656,2635,3400,4492,685,84,206]],
  ["Nord Vector GT","Station",2024,616,3275000,1957,"S","#50a9ec","Aile","wagon","sport","blade","black sport vents",3,"V8",[4897,1988,1417,372,1022,1057,124,667,908,1018,1503,2379,3968,4465,737,66,138]],
  ["Eviron E5","Fastback",2026,298,1125000,1480,"B","#e7edfb","Aile","fastback","pulse","dart","black slope",10,"EV",[4589,1872,1405,346,865,956,132,572,844,957,1110,2180,3047,4117,714,64,173]],
  ["Arven Pulse","Hatchback",2026,471,1875000,1785,"A","#b071ee","Şehir","hatch","pixel","tiles","square ivory",2,"EV",[4045,1941,1503,365,813,784,128,726,956,983,1097,1883,3052,3701,770,71,95]],
- ["Voltis Corsia","Crossover",2025,586,3500000,1976,"S","#4f9294","Arazi","crossover","horizon","bracket","black",9,"V6",[4508,1977,1577,381,872,899,177,714,986,1104,1165,2101,3321,4144,714,86,164]],
- ["Eviron Axis","Sedan",2026,824,4625000,2057,"S+","#d9a521","Aile","sedan","pixel","blade","black slope",11,"EV",[4713,1884,1429,341,943,1000,139,611,824,987,1249,2259,3110,4307,692,55,190]],
+ ["Voltis Corsia","Crossover",2025,586,3500000,1976,"S","#4f9294","SUV","crossover","horizon","bracket","black",9,"V6",[4508,1977,1577,381,872,899,177,714,986,1104,1165,2101,3321,4144,714,86,164]],
+ ["Eviron Axis","Sedan",2026,824,4625000,2057,"S+","#d9a521","Spor","sedan","pixel","blade","black slope",11,"EV",[4713,1884,1429,341,943,1000,139,611,824,987,1249,2259,3110,4307,692,55,190]],
  ["Voltis Ion","Süper spor",2026,1120,14000000,1794,"X","#2bd5e9","Spor","super","pulse","bolt","fast black ducts",8,"EV",[4730,2080,1110,380,1080,964,99,422,802,858,1174,2200,2600,3472,608,127,199]],
- ["Valora Mirava","Süper spor",1993,482,6925000,1355,"S","#edca23","Klasik","wedge","popup","box","fast slots black wing",7,"V6",[4513,2020,1120,353,1087,936,108,514,774,798,1179,2300,2776,3522,696,84,174]],
+ ["Valora Mirava","Süper spor",1993,482,6925000,1355,"S","#edca23","Spor","wedge","popup","box","fast slots black wing",7,"V6",[4513,2020,1120,353,1087,936,108,514,774,798,1179,2300,2776,3522,696,84,174]],
  ["Ventoro Strada","Coupé",1973,368,3875000,1278,"A","#ad1c1a","Klasik","coupe","oval","mono","chrome arch slots",14,"V10",[4345,1821,1180,342,1043,1010,123,536,768,736,1728,2328,2759,3674,655,101,194]],
  ["Lavento Vortan","Süper spor",2024,786,13000000,1433,"S+","#443777","Spor","super","shark","C","fast wing vents",8,"V12",[4717,2054,1157,371,1030,972,98,463,794,934,1297,2271,2781,3388,586,118,220]],
  ["Ryden Zenith","Süper spor",2025,912,13000000,1408,"X","#ff8026","Spor","super","split","dart","fast slots arch",8,"V8",[4808,2068,1166,366,1111,982,100,467,803,868,1367,2400,3011,3687,636,120,235]],
@@ -2118,11 +2125,11 @@ const models=[
  // Electric line-up. The closed nose with a full light bar tells them apart on the road and at the chargers.
  ["Arven Kito","Mini",2026,96,280000,980,"D","#ffd83d","Şehir","mini","volt","drop","black",0,"EV",[3380,1688,1560,298,660,648,142,700,930,990,800,1420,2560,3100,800,40,96]],
  ["Eviron Luma","Hatchback",2026,218,700000,1490,"B","#5fe0b0","Şehir","hatch","volt","dart","black",2,"EV",[4180,1842,1512,352,768,742,138,640,902,968,930,1840,3240,3830,760,52,128]],
- ["Voltis Nova","Crossover",2026,340,1475000,1880,"B","#7a5cff","Arazi","crossover","volt","sabre","black",9,"EV",[4540,1930,1602,388,830,842,172,742,1010,1080,1060,2060,3420,4120,752,66,142]],
+ ["Voltis Nova","Crossover",2026,340,1475000,1880,"B","#7a5cff","SUV","crossover","volt","sabre","black",9,"EV",[4540,1930,1602,388,830,842,172,742,1010,1080,1060,2060,3420,4120,752,66,142]],
  ["Nord Ampere","Station",2025,421,1725000,1990,"A","#2f8f6b","Aile","wagon","volt","fork","black rails",3,"EV",[4820,1928,1462,362,868,980,142,664,926,980,1240,2280,4020,4480,750,50,132]],
  ["Eviron Sky","Cabrio",2026,402,2075000,1760,"A","#ff8f3d","Açık","cabrio","volt","dart","black arch",4,"EV",[4560,1916,1332,360,900,930,124,618,850,880,1320,2160,3040,3560,730,58,150]],
  ["Voltis Arc","Coupé",2026,540,3050000,1820,"S","#ff4f86","Spor","coupe","volt","sabre","black arch slope",14,"EV",[4480,1958,1262,366,920,900,112,536,800,850,1300,2200,2800,3900,664,96,214]],
- ["Eviron Tera","SUV",2026,612,3525000,2390,"S","#e9eef2","Arazi","suv","volt","blade","black rails",3,"EV",[4960,2042,1722,418,900,930,198,840,1080,1140,1160,2180,3900,4500,794,56,138]],
+ ["Eviron Tera","SUV",2026,612,3525000,2390,"S","#e9eef2","SUV","suv","volt","blade","black rails",3,"EV",[4960,2042,1722,418,900,930,198,840,1080,1140,1160,2180,3900,4500,794,56,138]],
  ["Voltis Hexa","Pikap",2026,788,4250000,2680,"S","#a9b6bf","Ticari","pick","volt","fork","square black",12,"EV",[5240,2090,1770,436,930,1090,236,930,1130,1110,1120,2140,3260,3600,780,62,140]],
  ["Voltis Kargo","Panelvan",2026,190,737500,1960,"C","#f4f7f8","Ticari","van","volt","bracket","cargo square",3,"EV",[4780,1920,1880,366,880,900,172,850,1040,1100,900,1500,4220,4500,850,28,64]],
  ["Arven Volta GT","Süper spor",2026,1360,16500000,1690,"X","#18d8bd","Spor","super","volt","blade","fast black ducts wing",8,"EV",[4780,2086,1118,382,1060,960,94,430,784,860,1180,2260,2660,3520,600,132,224]]
@@ -2157,7 +2164,7 @@ function dieCast(m){
 const oldPrices=[325000,535000,895000,1130000,1760000,2260000,3620000,5280000,7750000,399000,725000,1480000,2800000,3140000,1880000,205000,435000,267500,502500,595000,965000,1447500,1620000,1712500,620000,1030000,990000,1995000,2920000,5950000,415000,1347500,1962500,1172500,2725000,432500,1470000,2117500,1062500,1802500,2397500,1247500,902500,2410000,3162500,775000,1337500,1737500,3825000,7950000,2575000,4100000,5700000,8900000,13375000,260000,705000,965000,930000,347500,665000,1110000,1292500,3472500,7100000,312500,715000,1240000,1680000,2150000,2650000,2950000,3300000,780000,9800000];
 const blueprints=models.map(dieCast);
 const electricIds=models.filter(m=>m.engine==='EV').map(m=>m.id);
-const fleetGroups=['Tümü','Yeni','Şehir','Aile','Spor','Arazi','Açık','Klasik','Ticari','Elektrikli'];
+const fleetGroups=['Tümü','Yeni','Şehir','Aile','Spor','SUV','Açık','Klasik','Ticari','Elektrikli'];
 const inFleetGroup=(m,idx)=>!idx||(idx===1?m.year>=2025:idx===9?m.engine==='EV':m.category===fleetGroups[idx]);
 
 </script>
@@ -2249,7 +2256,7 @@ const days=['Cumartesi','Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cu
 const money=n=>'$'+Math.round(n/25).toLocaleString('en-US'),num=n=>Math.round(n).toLocaleString('tr-TR'),round=n=>Math.round(n/100)*100;
 const key='car-dealer-tr-v3';
 function makeCar(id,km,health,clean,paid){return {id,km,health,clean,paid,mods:[0,0,0,0],wins:0}}
-function initial(){return {edition:18,revision:20,lot126:true,priceList:3,stands:0,towOwned:false,extraLifts:0,legacyPads:3,gems:0,cash:420000,day:1,xp:0,stock:[makeCar(2,68420,82,65,1347500)],sel:0,spaces:4,shop:[0,0,0,0],stats:{},claimed:[],sold:[],sound:true,best:0,offers:{},cashflow:[],low:false,rep:0,order:null,orderDay:0,guide:0}}
+function initial(){return {edition:18,revision:20,lot126:true,priceList:3,stands:0,towOwned:false,extraLifts:0,legacyPads:1,ladder:2,hall:0,gems:0,cash:150000,day:1,xp:0,stock:[makeCar(17,168300,71,58,300000)],sel:0,spaces:2,shop:[0,0,0,0],stats:{},claimed:[],sold:[],sound:true,best:0,offers:{},cashflow:[],low:false,rep:0,order:null,orderDay:0,guide:0}}
 const phone=globalThis.webkit?.messageHandlers?.dealer;
 function haptic(value){if(phone&&S.haptics!==false)phone.postMessage({type:'vibrate',value})}
 let S=initial(),persistent=true;const fresh=S;
@@ -2278,8 +2285,10 @@ for(const slot of [S,S.other])if(slot){
  const owned=Number.isInteger(slot.spaces)?slot.spaces:([3,5,8,12][slot.shop[0]]||1);
  slot.legacyPads=slot.revision===20?Math.min(8,Math.max(0,slot.legacyPads|0)):4*annex;
  // From 1.26 on, spaces only counts garden bays.
- slot.spaces=slot.lot126&&slot.revision===20?Math.min(18,Math.max(4,owned)):Math.min(20,Math.max(1,Math.min(20,slot.stock.length),owned+annex*4));
+ slot.spaces=slot.lot126&&slot.revision===20?Math.min(18,Math.max(2,owned)):Math.min(20,Math.max(1,Math.min(20,slot.stock.length),owned+annex*4));
  slot.extraLifts=Math.min(5,Math.max(annex,slot.extraLifts|0));
+ // The shop starts smaller since the ladder was changed. Earlier saves keep a building at least as large as before.
+ if(slot.ladder!==2){if(slot.lot126)slot.hall=slot.hall>0?Math.max(2,slot.hall):1;slot.ladder=2;delete slot.hallEarly}
  slot.revision=20;slot.gems??=0;slot.shop[3]??=0;delete slot.wings
 }
 const current=()=>S.stock[S.sel],model=c=>models[c.id],capacity=()=>indoorMax()+standCount()+yardMax(),weekday=()=>days[(S.day-1)%7],sunday=()=>S.day%7===2;
@@ -4483,6 +4492,7 @@ function hiddenFault(c){
 const reportPrice=c=>round(Math.min(35000,round(model(c).base*.0035))*(1-reviewDiscount()/100));
 const record=c=>S.offers[c.key]||{};
 const inspected=c=>!!record(c).fee;
+const cheapIds=models.filter(m=>m.base<=32500*25).map(m=>m.id);
 const regularCityIds=()=>[0,1,2,3+S.day%3,6+S.day%3,3+(S.day+1)%3,9+S.day%2,11+S.day%4,11+(S.day+2)%4];
 function listings(market=false){
  if(market&&!sunday())return [];
@@ -4493,8 +4503,12 @@ function listings(market=false){
  if(!market)for(let k=0;k<5;k++)ids.push(15+((S.day-1+refresh)*5+k)%50);
  // Two electric cars are on the board every day.
  if(!market)for(let k=0,n=0;k<electricIds.length&&n<2;k++){const id=electricIds[((S.day-1+refresh)*2+k)%electricIds.length];if(!ids.includes(id)){ids.push(id);n++}}
+ // Four tired, cheap cars are on the board every day, so a small till always finds something to buy.
+ const worn=new Set;
+ if(!market)for(let k=0;k<cheapIds.length&&worn.size<4;k++){const id=cheapIds[((S.day-1+refresh)*3+k)%cheapIds.length];if(!ids.includes(id)){ids.push(id);worn.add(id)}}
  const ads=ids.map((id,index)=>{
   const c=makeCar(id,Math.floor(rand()*99000+11000),Math.floor(44+rand()*52),Math.floor(18+rand()*78),0);
+  if(worn.has(id)){c.km=132000+Math.floor(rand()*96000);c.health=41+Math.floor(rand()*24);c.clean=15+Math.floor(rand()*45)}
   c.key=(market?'p':refresh?'r'+refresh+'s':'s')+id;c.day=S.day;
   c.paint=paints[(S.day*2+index*3+(market?1:0))%paints.length];
   const old=S.legacyDay===S.day;
@@ -6163,7 +6177,7 @@ const Town=(()=>{
   // Future rows stay a planted lawn.
   const thicket=(x,z,r=.8)=>{crown(x,.25*r,z,r,grassShade[Math.floor(rnd()*4)],.8,0);if(winter)crown(x,.6*r,z,r*.84,'#f6fbff',.5,0)};
   const sapling=(x,z,k=1)=>{D('#73513a',x,.75*k,z,.09*k,1.9*k,.13*k,7);for(const [a,b,c,r] of [[0,1.95,0,.95],[.45,1.6,.2,.7],[-.4,1.7,-.25,.72]])crown(x+a*k,b*k,z+c*k,r*k,winter?'#eef6fa':grassShade[Math.floor(rnd()*4)],1,0)};
-  for(let z=gz-2.3,i=0;z>-10.6;z-=3.2,i++)for(const x of [-34.6,-30.2,-25.6])(i%2^(x<-30.5)?thicket:sapling)(x+rnd()*1.4-.7,z-rnd()*.9,.85+rnd()*.35);
+  for(let z=gz-2.3,i=0;z>-10.6;z-=3.2,i++)for(const x of [-34.6,-30.2,-25.6])if(hallStage()||x<-26||z<-6)(i%2^(x<-30.5)?thicket:sapling)(x+rnd()*1.4-.7,z-rnd()*.9,.85+rnd()*.35);
   // The strip between the side street and a car park that stands further east stays a lawn.
   if(shift)for(let k=0;k<7;k++)(k%3===1?thicket:sapling)(-35.7-shift+(k%2)*(shift-3.4)+rnd()*.8,11.4-k*3.9-rnd()*.8,.9+rnd()*.3);
   // Two painted strips identify the same numbered bays as the stock list.
@@ -6184,7 +6198,7 @@ const Town=(()=>{
   // Paintable showroom floor.
   const {dx,dz,left:wallX,back:wallZ}=hallFrame(),fx=-10.62+dx/2,fw=23.35-dx,fz=1.37+dz/2,fd=25.33-dz;
   // The name board is narrower while the west wing is still a lawn.
-  const boardX=dx?-8.42:-12,boardW=dx?8.7:11.896,boardHalf=boardW/2+.09;
+  const boardW=dx?Math.min(8.7,-4.42-wallX):11.896,boardX=dx?-4.07-boardW/2:-12,boardHalf=boardW/2+.09;
   B(ink,fx,-.12,fz,fw,.29,fd);
   B(interior.joint,fx,.014,fz,fw-.1,.045,fd-.1);
   const neonA=interior.neonA,neonB=interior.neonB,pale=c=>'#'+new T.Color(c).lerp(new T.Color('#ffffff'),.18).getHexString();
@@ -6270,7 +6284,7 @@ const Town=(()=>{
     const leaf=O(j%2?'#36775b':'#639758',x+.21*Math.cos(a),1.01+rnd()*.21,z+.21*Math.sin(a),.118,.468,.107);
     leaf.rotation.z=-.86*Math.cos(a);leaf.rotation.x=.86*Math.sin(a)}
   }
-  for(const [x,z] of [[wallX+.63,wallZ+.95],...(dx?[]:[[-5.08,wallZ+.97]]),...(hallStage()?[[wallX+.59,12.73]]:[]),[-.12,12.7],[-.21,-2.99+dz]])planter(x,z);
+  for(const [x,z] of [...(hallStage()?[[wallX+.63,wallZ+.95]]:[]),...(dx?[]:[[-5.08,wallZ+.97]]),...(hallStage()>1?[[wallX+.59,12.73]]:[]),[-.12,12.7],[-.21,-2.99+dz]])planter(x,z);
   const desk=group(lot,'Ofis');desk.position.z=dz;base=desk;
   B('#56696d',-1.66,.064,-7.865,4.52,.041,5.58);
   B(interior.desk,-1.61,.572,-5.84,4.11,1.049,1.177);B(white,-1.61,1.125,-5.84,4.27,.135,1.27);
@@ -7271,7 +7285,7 @@ const Town=(()=>{
  }
 
  // A new career opens on the small gallery. Once the workshops arrive the whole street fits the frame.
- function reset(){followTruck=false;panX=panY=0;zoom=1;if(active&&S.lot126&&!S.hall&&!openBays().length)areaView(-14.6,2.4,46,27);else draw()}
+ function reset(){followTruck=false;panX=panY=0;zoom=1;if(active&&S.lot126&&(S.hall||0)<2&&!openBays().length)S.hall?areaView(-14.6,2.4,46,27):areaView(-11.4,4.6,40,23.4);else draw()}
  let framed=false;
  function redraw(){rev++;if(active)show(gl,size,holder)}
  function focusSite(x,z){
@@ -7505,15 +7519,17 @@ const Studio=(()=>{
    if(queue!==rev||racing)return;
    while(pending.length){
     let node=pending.shift();if(!node.isConnected)continue;
-    let car=JSON.parse(decodeURIComponent(node.dataset.preview)),key=keyOf(car);
+    // Every photo is taken in the shape of its frame, so the whole car is always visible.
+    let shape=node.clientWidth&&node.clientHeight?Math.round(Math.max(.6,Math.min(3.4,node.clientWidth/node.clientHeight))*10)/10:1.8,wide=Math.round(Math.sqrt(172800*shape)),high=Math.round(wide/shape);
+    let car=JSON.parse(decodeURIComponent(node.dataset.preview)),key=keyOf(car)+':'+shape;
     let src=cache.get(key),miss=!src;
     if(!src){
      let sample=build(car,S.low);if(display)display.g.visible=false;
      scene.add(sample.g);
      try{
-      size(480,270,1);project(sample,480,270,false,true);gl.render(scene,camera);
+      size(wide,high,1);project(sample,wide,high,false,true);gl.render(scene,camera);
       src=gl.domElement.toDataURL('image/jpeg',.89);
-      if(cache.size>36)cache.delete(cache.keys().next().value);
+      if(cache.size>60)cache.delete(cache.keys().next().value);
       cache.set(key,src)
      }finally{dispose(sample.g);if(display)display.g.visible=true;draw()}
     }
@@ -7532,7 +7548,8 @@ const Studio=(()=>{
   focus=val;document.getElementById('game').classList.toggle('focus',val);
   zoom=1;center();syncButtons();request()
  }
- window.addEventListener('resize',request);window.addEventListener('pageshow',request);
+ let turned=0;
+ window.addEventListener('resize',()=>{request();clearTimeout(turned);turned=setTimeout(thumbs,220)});window.addEventListener('pageshow',request);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)request()});
  function partView(i){
   // Point the preview at the selected part, without changing the owned vehicle.
@@ -7842,6 +7859,14 @@ const Mix=(()=>{
   song.gain.setTargetAtTime(globalThis.hostTalking?.16:racing?.3:.62,t,.5);
   while(next<t+3.2){playBar(next);next+=16*step}
  }
+ // One syllable of Robby's chatter: "vı-dı-vı-dı". No words, no recorded or system voice.
+ function chatter(k=0){
+  if(!S.sound||globalThis.adPlaying||!ready())return;
+  const t=ctx.currentTime+.005,f=[430,520,390,600,470,560][(k*5+Math.floor(Math.random()*3))%6]*(.94+Math.random()*.12),up=k%3===2?1.24:.84,g=ctx.createGain(),b=ctx.createBiquadFilter(),o=ctx.createOscillator();
+  o.type='sawtooth';o.frequency.setValueAtTime(f*.55,t);o.frequency.exponentialRampToValueAtTime(f*.55*up,t+.075);
+  b.type='bandpass';b.Q.value=2.6;b.frequency.setValueAtTime(700,t);b.frequency.exponentialRampToValueAtTime(k%2?1500:1150,t+.03);b.frequency.exponentialRampToValueAtTime(820,t+.08);
+  env(g.gain,t,.55,.012,.1);o.connect(b);b.connect(g);g.connect(sfx);o.start(t);o.stop(t+.1);tone(sfx,t,f*1.5,.05,.012,'sine',f*1.5*up)
+ }
  let racing=false;
  function start(){if(!ready())return;if(!timer&&typeof setInterval==='function'){timer=setInterval(pump,900);timer.unref?.()}pump()}
  // ---- Engine: firing order harmonics, induction noise and a soft clipper. Four exhaust grades.
@@ -7876,7 +7901,7 @@ const Mix=(()=>{
   }
  }
  const fx=fn=>(...a)=>{if(!S.sound||!ready())return;try{fn(ctx.currentTime+.005,...a)}catch{}};
- return {
+ return {chatter,
   start,engine,get out(){return ready()?sfx:null},wire,playBar,
   race(on){racing=on;pump()},
   tap:fx(t=>{tone(sfx,t,620,.045,.05,'sine',410,.002);hiss(sfx,t,.02,.018,'highpass',4200)}),
@@ -8013,6 +8038,8 @@ function colors(c,trial=false){
 function signedCash(n){
  return '<b class="'+(n<0?'loss':'gain')+'">'+(n<0?'−':'+')+money(Math.abs(n))+'</b>'
 }
+// What the player can pay for comes first, the best of it on top. The rest follows from cheap to dear.
+const boardAds=market=>listings(market).sort((a,b)=>{const x=a.ask<=S.cash,y=b.ask<=S.cash;return x!==y?(x?-1:1):x?b.ask-a.ask:a.ask-b.ask});
 function listingCard(c){
  const r=record(c),gone=r.talk?.status==='gone',target=S.order?.id===c.id,p=party(c,false);
  const tag=gone?'Görüşme kapandı':isWreck(c)?wreckLabel(c):r.talk?'Pazarlık':inspected(c)?'Rapor hazır':'';
@@ -8334,7 +8361,7 @@ function seasonAction(a,i){
  if(a==='career'){
   const other=S.other;
   confirmBox(other?'Kariyer değiştir':'İkinci kariyeri aç',
-   'Mevcut ilerlemen korunur. '+(other?'Kariyer '+other.slot+' · '+other.day+'. gün · '+money(other.cash):'1. seviyede bir Raven R3, iki kapalı yer, iki bahçe yeri ve kapalı işletmelerle başlarsın.')+' Ayarlardan geri dönebilirsin.',
+   'Mevcut ilerlemen korunur. '+(other?'Kariyer '+other.slot+' · '+other.day+'. gün · '+money(other.cash):'1. seviyede eski bir Varen 103, dört araçlık küçük bir dükkân ve iki bahçe yeriyle başlarsın.')+' Ayarlardan geri dönebilirsin.',
    other?'Diğer kariyere geç':'İkinci kariyeri aç',swapCareer);
   return true
  }
@@ -9110,7 +9137,8 @@ const dealership=()=>S.signName||'AURORA MOTORS';
 const deliveryCount=()=>S.transport?.length||0,occupied=()=>S.stock.length+deliveryCount();
 const spots=Array.from({length:20},(_,i)=>({x:-19.9+(i%5)*3.54,z:7.05-4.98*Math.floor(i/5),dir:1}));
 // Tidy rows for every stage of the building. Their number is the indoor capacity, so a hall that looks empty is empty.
-const hallRows=[[[-11.6,-8.5,-5.42],[5.85,10.7,1]],[null,[7.05,1.4]],[null,[7.05,2.3,-2.45]],[null,[7.05,2.07,-2.91,-7.89]],[null,[7.05,2.07,-2.91,-7.89,-12.75]]];
+// It starts as a small shop for four cars.
+const hallRows=[[[-8.2,-5.35],[10.9,5.6]],[[-11.6,-8.5,-5.42],[5.85,10.7,1]],[null,[7.05,2.3,-2.45]],[null,[7.05,2.07,-2.91,-7.89]],[null,[7.05,2.07,-2.91,-7.89,-12.75]]];
 // The last stage reaches back towards the river.
 const hallStage=()=>S.lot126?Math.min(4,S.hall||0):S.hall>=4?4:3;
 const hallPlans=hallRows.map(([xs,zs])=>zs.flatMap(z=>(xs||[-19.9,-16.36,-12.82,-9.28,-5.74]).map(x=>({x,z,dir:1}))));
@@ -9118,7 +9146,7 @@ const hallSlots=()=>hallPlans[hallStage()];
 const windows120=[-17.47,-8.15].map((x,i)=>({x,z:11.79,dir:i?.5:1.5,vit:i+1}));
 // The building grows with the business. Walls, floor tiles, cars, furniture and the map all read this frame.
 // cols and rows count floor tiles that are still garden on the west and north sides.
-const hallFrames=[[5,5],[0,5],[0,3],[0,0],[0,-3]];
+const hallFrames=[[7,7],[5,5],[0,3],[0,0],[0,-3]];
 // Floor tiles keep their saved numbers. The river rows were added after them.
 const floorTiles=[];for(let j=0;j<13;j++)for(let k=0;k<14;k++)floorTiles.push([j,k]);for(let j=0;j<13;j++)for(let k=-3;k<0;k++)floorTiles.push([j,k]);
 const tileId=(j,k)=>k<0?182+j*3+k+3:j*14+k;
@@ -9126,11 +9154,11 @@ function hallFrame(){
  const [cols,rows]=hallFrames[hallStage()];
  return {cols,rows,dx:1.78*cols,dz:1.79*rows,left:-22.22+1.78*cols,back:-11.02+1.79*rows}
 }
-const yardLimits={get left(){return -21.82+hallFrame().dx},right:-2.99,get back(){return -10.29+hallFrame().dz},get front(){return hallStage()?9.405:13.2}};
-// A new gallery starts without show stands. They are bought one by one once the building has been extended.
+const yardLimits={get left(){return -21.82+hallFrame().dx},right:-2.99,get back(){return -10.29+hallFrame().dz},get front(){return hallStage()>1?9.405:13.2}};
+// A new gallery starts without show stands. They are bought one by one once the building has its full width.
 const standPrices=[150000,300000];
-const vitOpen=v=>!!windows120[v-1]&&(!S.lot126||(S.hall||0)>0&&(S.stands||0)>=v);
-const standForSale=()=>S.lot126&&(S.hall||0)>0&&(S.stands||0)<2?standPrices[S.stands||0]:0;
+const vitOpen=v=>!!windows120[v-1]&&(!S.lot126||(S.hall||0)>1&&(S.stands||0)>=v);
+const standForSale=()=>S.lot126&&(S.hall||0)>1&&(S.stands||0)<2?standPrices[S.stands||0]:0;
 const staffNames=['Mert','Ege','Eda','Barış','Aslı','Bora','Can','Eren','Deniz','Nil','Kaan','Lara','Zeynep','Emir','Elvan','Doruk','İdil','Çağrı'];
 // A floor draft is only committed when the player taps Save.
 const tilePalette=['#ede6d7','#acb9bc','#5b7286','#283341','#254e53','#6ea599','#c0856d','#e5b5b3','#b3acdc','#e1b455'];
@@ -9210,7 +9238,7 @@ const displayDirs=[1.5,1,.5,0,2,3.5,3,2.5];
 const displayAngleLabels=['Sağ çapraz','Öne doğru','Sol çapraz','Sola doğru','Sağa doğru','Sağ arka','Arkaya doğru','Sol arka'];
 function standShop(){
  const price=standForSale();
- if(!price){if(!(S.hall||0))modal('Vitrin','<p>Vitrin için önce galerini büyüt.</p>'+btn('growHall','Galeriyi büyüt','primary wide'),'stands');return}
+ if(!price){if((S.hall||0)<2)modal('Vitrin','<p>Vitrin, galerin '+hallSteps[2].n+' araçlık olunca açılır.</p>'+btn('growHall','Galeriyi büyüt','primary wide'),'stands');return}
  modal('Vitrin','<p>Cadde önünde ışıklı bir podyum. Vitrindeki araca daha çok müşteri bakar ve bir araçlık yer kazanırsın.</p>'+row('tag','Vitrin',(S.stands||0)+' / 2')+row('wallet','Kasa',money(S.cash))+(S.cash<price?needCash(price-S.cash):'')+
   btn('confirm','Vitrini al · '+money(price),'primary wide','',S.cash<price),'stands');
  confirmAction=()=>{
@@ -9266,8 +9294,8 @@ function carBox(c,p){
 }
 // Every place that can be seen can be used: indoor rows, show stands and the marked garden bays.
 const yardMax=()=>S.lot126?Math.min(yardSize(),S.spaces):18;
-// Ten bays in all. Only a save whose cars would not fit keeps a longer car park.
-const yardSize=()=>S.lot126?Math.max(10,Math.min(18,S.spaces+S.spaces%2)):18;
+// Six bays next to the first small shop, ten later. Only a save whose cars would not fit keeps a longer car park.
+const yardSize=()=>S.lot126?Math.max(hallStage()?10:6,Math.min(18,S.spaces+S.spaces%2)):18;
 const standCount=()=>windows120.filter(p=>vitOpen(p.vit)).length;
 let handover=null;
 const liveTruck=()=>S.transport?.find(t=>!t.arrivalDay)||handover;
@@ -9276,7 +9304,7 @@ const truckBusy=()=>!!S.towJob||!!liveTruck()||S.transport?.some(t=>t.via==='tow
 // The car park always touches the west wall of the gallery. While the building is narrow it stands further east.
 const yardShift=()=>hallFrame().dx;
 const gardenSpots=Array.from({length:18},(_,i)=>({get x(){return (i%2?-25.72:-34.31)+yardShift()},z:11.76-2.525*Math.floor(i/2),dir:i%2?0:2,garden:i+1}));
-const hallSteps=[[1,0],[3,120000],[6,420000],[10,1050000],[15,2200000]].map(([day,fee],k)=>({n:hallPlans[k].length,day,fee}));
+const hallSteps=[[1,0],[2,150000],[5,600000],[10,1500000],[15,3200000]].map(([day,fee],k)=>({n:hallPlans[k].length,day,fee}));
 const indoorMax=()=>hallSlots().length;
 const inHall=p=>!!p&&!p.vit&&!p.garden;
 const hallUse=(stock=S.stock,except=null)=>stock.filter(v=>v!==except&&inHall(v.park)).length;
@@ -9378,7 +9406,7 @@ function hallDialog(){
  modal('Kapalı galeri',out,'hallDialog');
  if(step&&!day&&!short)confirmAction=()=>{
   if(level!==hallStage()||S.day<step.day&&S.hallEarly!==level+1||!transact(-step.fee,'Kapalı galeri · '+step.n+' araç',55))return;
-  const fresh=!level;S.hall=level+1;alignCars();count('invest');save();go('home');Town.placementView();haptic('win');toast('Galerin büyüdü · '+step.n+' araç'+(fresh?' · Artık vitrin alabilirsin':''))
+  const fresh=level===1;S.hall=level+1;alignCars();count('invest');save();go('home');Town.placementView();haptic('win');toast('Galerin büyüdü · '+step.n+' araç'+(fresh?' · Artık vitrin alabilirsin':''))
  }
 }
 function transferCar(c,inside){
@@ -9395,7 +9423,7 @@ function setupLot(){
  jackDemo=null;flooring=null;styling=null;
  S.hall=Math.min(hallSteps.length-1,Math.max(0,S.hall|0));
  // Stands that came with an extension before 1.40 stay with their owner.
- S.stands=S.lot126?Math.min(2,Math.max(0,S.stands??(S.hall>0?2:0))):2;
+ S.stands=S.lot126?Math.min(2,Math.max(0,S.stands??(S.hall>1?2:0))):2;
  // The car park was shortened to ten bays in 1.43. Extra bays are bought back at the price paid for them.
  if(S.lot126&&S.spaces>10){
   const need=Math.max(10,(S.stock.length+(S.transport?.length||0))-indoorMax()-standCount()),keep=Math.min(S.spaces,need);
@@ -11521,22 +11549,17 @@ const guideGems=25,guideReward=cash=>cash?money(cash):guideGems+' '+gemIcon();
 let hostFace='';const facePic=()=>hostFace||=hostArt(true);
 // Robby speaks on a caption strip at the bottom of the map. He folds back into his round portrait afterwards.
 const Teller=(()=>{
- let lines=[],act='',label='',at=0,began=0,full=false,shown=false,step=-1,timer=0,voice=null,speaking=false,quietFrom=0;
+ let lines=[],act='',label='',at=0,began=0,full=false,shown=false,step=-1,timer=0,said=0,speaking=false,quietFrom=0;
  const mode=()=>S.teller||0;
  const quiet=()=>page==='home'&&inLot&&!dialog&&!placing&&!styling&&!flooring&&$('track').hidden&&!$('notice').className;
- function voices(){
-  if(!globalThis.speechSynthesis)return null;
-  const all=speechSynthesis.getVoices?.()||[],tr=all.filter(v=>/^tr/i.test(v.lang));
-  return tr.find(v=>/yelda|emel|filiz|seda/i.test(v.name)&&/enhanced|premium|natural/i.test(v.name+v.voiceURI))||tr.find(v=>/yelda|emel|filiz|seda/i.test(v.name))||tr.find(v=>!/male|cem|tolga|ahmet/i.test(v.name))||null
- }
- // Prices are read as words, not digit by digit.
- const spoken=t=>t.replace(/<[^>]+>/g,'').replace(/\$([\d.,]+)/g,(_,n)=>n.replace(/[.,]/g,'')+' dolar');
- function hush(){if(speaking){speaking=false;globalThis.hostTalking=false;try{speechSynthesis.cancel()}catch{}}}
- function say(t){
-  hush();if(!S.sound||mode()||globalThis.adPlaying)return;
-  voice=voices();if(!voice||navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;
-  try{const u=new SpeechSynthesisUtterance(spoken(t));u.voice=voice;u.lang='tr-TR';u.rate=1.06;u.pitch=1.45;
-   u.onend=u.onerror=()=>{if(speaking===u){speaking=false;globalThis.hostTalking=false;mouth()}};speaking=u;globalThis.hostTalking=true;speechSynthesis.speak(u);Mix.start()}catch{speaking=false}
+ // He talks in robot chatter while his words appear. The words themselves are only written.
+ function hush(){if(speaking){speaking=false;globalThis.hostTalking=false}}
+ function say(){hush();said=0;if(!S.sound||mode()||globalThis.adPlaying)return;speaking=true;globalThis.hostTalking=true;Mix.start()}
+ // A syllable every few letters, with a short rest at spaces and full stops.
+ function babble(t,n){
+  if(!speaking)return;
+  if(n>=t.length){hush();return}
+  const k=Math.floor(n/3.4);if(k>said){said=k;if(/[a-zçğıöşü]/i.test(t[n]||''))Mix.chatter(k)}
  }
  const mouth=()=>{const f=$('tellerFigure');if(f)f.className=full&&!speaking?'':'talking'};
  function draw(fresh=true){
@@ -11544,7 +11567,7 @@ const Teller=(()=>{
   $('teller').innerHTML='<div id="tellerFigure">'+hostArt()+'</div><div class="tellerWords"><b class="tellerName">'+hostName+'</b><p><span id="tellerOn"></span><span id="tellerOff" aria-hidden="true"></span></p></div><div class="tellerKeys">'+
    (a?btn(a,offer?'Teklifi gör':label,'primary')+btn('tellNext','Sonra','tellerLater'):btn('tellNext',last?'Tamam':'Devam','primary'))+
    (step>=0&&S.guide<guideSteps.length?btn('guideSkip','Eğitimi geç','tellerLater'):'')+'</div>';
-  if(fresh){began=Date.now();full=false;say(lines[at])}
+  if(fresh){began=Date.now();full=false;say()}
   type()
  }
  function type(){
@@ -11552,7 +11575,7 @@ const Teller=(()=>{
   const t=lines[at],n=full?t.length:Math.min(t.length,Math.floor((Date.now()-began)/26));
   if(n>=t.length)full=true;
   if($('tellerOn')){$('tellerOn').textContent=t.slice(0,n);$('tellerOff').textContent=t.slice(n)}
-  mouth();if(!full)timer=setTimeout(type,40)
+  babble(t,n);mouth();if(!full)timer=setTimeout(type,40)
  }
  function hide(){shown=false;$('teller').hidden=true;clearTimeout(timer);hush()}
  function stop(){lines=[];step=-1;hide()}
@@ -11575,7 +11598,7 @@ const Teller=(()=>{
   if(!quiet()||levelFrom||lines.length){quietFrom=0;return 0}
   quietFrom||=Date.now();return Date.now()-quietFrom
  }
- return {tell,next,stop,sync,idle,mode,hush,mute:()=>{hush();mouth()},get busy(){return lines.length>0},get open(){return shown},get act(){return at===lines.length-1?act:''},hasVoice:()=>!!voices()}
+ return {tell,next,stop,sync,idle,mode,hush,mute:()=>{hush();mouth()},get busy(){return lines.length>0},get open(){return shown},get act(){return at===lines.length-1?act:''}}
 })();
 let toldStep=-1;
 const guideStory=k=>{
@@ -11677,16 +11700,15 @@ function guideAction(a){
  if(a==='tellNext'){Teller.next();return true}
  if(a==='tellAgain'){const g=guideSteps[S.guide];if(g)Teller.tell(g[2],g[6]||'',g[3],S.guide);return true}
  if(a==='teller'){
-  // Voice, text only, off. The voice option needs a Turkish voice on the device.
-  const order=Teller.hasVoice()?[0,1,2]:[0,2],now=order.indexOf(Teller.mode());S.teller=order[(now+1)%order.length]||0;
+  // With chatter, silent, off.
+  S.teller=(Teller.mode()+1)%3;
   Teller.hush();if(S.teller===2)Teller.stop();save();settings();return true
  }
  if(a!=='guideSkip'){if(Teller.open&&a===Teller.act||a==='interested')Teller.stop();return false}
  confirmBox('Eğitimi kapat','Kalan adımların ödülleri verilmez. Oyunu dilediğin gibi keşfedebilirsin. Ayarlar → Nasıl oynanır? bölümü hep açık.','Eğitimi kapat',()=>{delete S.guide;Teller.stop();save();render()});return true
 }
-const tellerLabel=()=>S.teller===2?'Kapalı':S.teller===1||!Teller.hasVoice()?'Yazılı':'Sesli';
+const tellerLabel=()=>S.teller===2?'Kapalı':S.teller===1?'Sessiz':'Sesli';
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Teller.mute()});
-globalThis.speechSynthesis?.getVoices?.();
 
 </script>
 <script>
@@ -11759,7 +11781,7 @@ if(isHome){$('overlay').innerHTML='';if(inLot)drawLot();else drawHome()}else{
 let title=pages.find(p=>p[0]===page)?.[2]||'Oto Pazarı',sub='',content='';
 if(page==='recruit'){title='Adaylar';sub='Günlük maaş · '+money(S.cash)+' kasada';content=candidatesPage()}else if(page==='office'){title='Personel';sub='Ofisim · '+weekday()+' · '+money(S.cash);content=officePage()}else if(page==='buy'||page==='market'){
 const market=page==='market',wrecks=!market&&offerCategory===99;
-const offers=listings(market);
+const offers=boardAds(market);
 const matches=offers.filter(c=>wrecks?isWreck(c):!isWreck(c)&&inFleetGroup(model(c),offerCategory)),pagesCount=Math.max(1,Math.ceil(matches.length/15));
 offerPage=Math.min(pagesCount-1,Math.max(0,offerPage));
 const bar='<div class="fitTabs">'+btn('buy','İlanlar',market||wrecks?'':'selected')+btn('wrecks','Kazalı',wrecks?'selected':'')+btn('market','Oto Pazarı'+(sunday()?'':icon('lock')),market?'selected':'')+'</div><span class="fitCount">'+icon('garage')+occupied()+' / '+capacity()+'</span>'+(market?'':btn('clListings',icon('resetCam')+gemCost.listings+' '+gemIcon(),'refresh','İlanları yenile'));
