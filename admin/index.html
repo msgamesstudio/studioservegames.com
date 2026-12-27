@@ -198,7 +198,8 @@ const CD_SECTIONS=[
   {k:'enabled',t:'bool',l:'Online kulüp açık'},
   {k:'apiKey',t:'check',l:'API_KEY',re:'^AIza[0-9A-Za-z_-]{35}$',bad:'AIza ile başlar ve 39 karakterdir.'},
   {k:'database',t:'check',l:'DATABASE_URL',re:'^https://[a-z0-9-]+\\.(firebaseio\\.com|[a-z0-9-]+\\.firebasedatabase\\.app)/?$',bad:'https:// ile başlar, firebasedatabase.app veya firebaseio.com ile biter.'},
-  {k:'weekPrize',t:'num',int:true,l:'Haftanın birincisine elmas',min:5,max:500,step:1}
+  {k:'weekPrize',t:'num',int:true,l:'Haftanın birincisine elmas',min:5,max:500,step:1},
+  {k:'leagueRise',t:'num',int:true,l:'Her ligden haftada kaç kişi yükselir',min:1,max:50,step:1}
  ]},
  {id:'gifts',title:'Küçük hediyeler (elmas)',desc:'0 yazarsan o hediye verilmez.',fields:[
   {k:'share',t:'num',int:true,l:'Galerini paylaşma',min:0,max:100,step:1},

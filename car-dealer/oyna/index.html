@@ -10,6 +10,7 @@
 <link rel="icon" href="/assets/img/favicon.png?v=5" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/cd-icon.png">
 <meta charset="utf-8">
+<meta name="game-build" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Car Dealer 3D · 1.46</title>
@@ -1787,6 +1788,10 @@ html,body{background:var(--page);color:var(--txt)}
 .soWin{box-shadow:inset 0 0 0 2.5px var(--accline)}.soWin>svg{width:26px;height:26px;flex:none;color:var(--hi)}.soWin b{font:780 15.5px/1.25 var(--body)}
 #dialog .soJoin button,#dialog .soWin button,#dialog .soCode button{margin:0;min-height:46px;width:auto;padding:0 1.15em;font-size:14.5px;white-space:nowrap}
 #dialog .soJoin button svg{width:18px;height:18px}
+.soWin>.crest{width:34px;height:38px}.crest{width:26px;height:30px;flex:none}.crest.off{filter:grayscale(1);opacity:.38}
+.soLeagues{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}.soLeagues span{display:grid;justify-items:center;gap:3px;padding:7px 2px;border-radius:13px;font:650 12px/1.15 var(--body);color:var(--sub)}.soLeagues .on{background:var(--s2);box-shadow:inset 0 0 0 2px var(--accline);color:var(--txt)}
+#dialog .soParts{margin:0 0 9px}#dialog .soParts button{margin:0;min-height:42px}
+.soLine{display:flex;align-items:center;gap:9px;margin:3px 0;font:700 12px/1 var(--body);color:var(--ok)}.soLine:before,.soLine:after{content:"";flex:1;border-top:2px dashed var(--okline)}
 .soCode{display:flex;align-items:flex-end;gap:10px;margin:0 0 10px}
 .soCode label{flex:1;min-width:0;display:grid;gap:5px;font:600 13px/1.2 var(--body);color:var(--sub)}
 #dialog .soCode input{width:100%;min-height:46px;box-sizing:border-box;padding:0 14px;border:0;border-radius:14px;background:var(--s2);color:var(--txt);font:800 18px var(--body);letter-spacing:.12em;text-transform:uppercase;box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -2053,12 +2058,13 @@ function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"
 // L W H tyre radius, overhangs, clearance, hood, cowl, deck, glass/roof stations, roof width, flare, wrap.
 const tails=["block", "spear", "hook", "tower", "claw", "spear", "laser", "arrow", "jet", "rail", "arrow", "arc", "tower", "jet", "arc", "round", "cells", "spear", "laser", "tower", "blade", "round", "jet", "barrel", "rail", "spear", "block", "laser", "hook", "arrow", "tower", "block", "rail", "blade", "arrow", "round", "hook", "tower", "barrel", "cells", "rail", "arc", "block", "spear", "claw", "laser", "cells", "blade", "laser", "rail", "barrel", "round", "claw", "jet", "arrow", "tower", "block", "arc", "claw", "hook", "barrel", "spear", "rail", "claw", "laser", "laser", "blade", "laser", "tower", "laser", "arrow", "blade", "laser", "tower", "laser"];
 // The price of a car follows its power, so a weaker car is always cheaper than a stronger one. HP and showroom price in dollars.
-const powerPrices=[[80,10000],[110,13500],[150,19000],[200,28000],[250,40000],[300,54000],[400,88000],[500,140000],[600,215000],[700,325000],[800,470000],[900,650000],[1000,880000],[1120,1150000],[1250,1500000],[1360,1800000]];
-const priceFor=hp=>{
- const i=Math.max(1,Math.min(powerPrices.length-1,powerPrices.findIndex(p=>p[0]>=hp))),[a,x]=powerPrices[i-1],[b,y]=powerPrices[i];
+const powerPrices=[[80,12000],[110,16000],[150,23000],[200,34000],[250,48000],[300,65000],[400,107000],[500,170000],[600,262000],[700,400000],[800,585000],[900,820000],[1000,1120000],[1120,1480000],[1250,1950000],[1360,2400000]];
+const priceFor=(hp,list=powerPrices)=>{
+ const i=Math.max(1,Math.min(list.length-1,list.findIndex(p=>p[0]>=hp))),[a,x]=list[i-1],[b,y]=list[i];
  const price=x*Math.pow(y/x,(hp-a)/(b-a)),step=price<100000?100:price<1e6?500:1000;return Math.round(price/step)*step*25
 };
-// The third list, kept for the saves that bought cars with it.
+// Earlier lists, kept for the saves that bought cars with them.
+const fourthPrices=[[80,10000],[110,13500],[150,19000],[200,28000],[250,40000],[300,54000],[400,88000],[500,140000],[600,215000],[700,325000],[800,470000],[900,650000],[1000,880000],[1120,1150000],[1250,1500000],[1360,1800000]];
 const dearer=was=>{
  const price=was*(2+Math.max(0,Math.min(1,Math.log(was/500000)/Math.log(30)))),step=price<1e6?12500:price<5e6?25000:price<2e7?125000:250000;
  return Math.round(price/step)*step
@@ -2263,7 +2269,7 @@ const days=['Cumartesi','Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cu
 const money=n=>'$'+Math.round(n/25).toLocaleString('en-US'),num=n=>Math.round(n).toLocaleString('tr-TR'),round=n=>Math.round(n/100)*100;
 const key='car-dealer-tr-v3';
 function makeCar(id,km,health,clean,paid){return {id,km,health,clean,paid,mods:[0,0,0,0],wins:0}}
-function initial(){return {edition:18,revision:20,lot126:true,priceList:4,stands:0,towOwned:false,extraLifts:0,legacyPads:1,ladder:2,hall:0,gems:0,cash:150000,day:1,xp:0,stock:[makeCar(17,168300,71,58,162500)],sel:0,spaces:2,shop:[0,0,0,0],stats:{},claimed:[],sold:[],sound:true,best:0,offers:{},cashflow:[],low:false,rep:0,order:null,orderDay:0,guide:0}}
+function initial(){return {edition:18,revision:20,lot126:true,priceList:5,stands:0,towOwned:false,extraLifts:0,legacyPads:1,ladder:2,hall:0,gems:0,cash:150000,day:1,xp:0,stock:[makeCar(17,168300,71,58,195000)],sel:0,spaces:2,shop:[0,0,0,0],stats:{},claimed:[],sold:[],sound:true,best:0,offers:{},cashflow:[],low:false,rep:0,order:null,orderDay:0,guide:0}}
 const phone=globalThis.webkit?.messageHandlers?.dealer;
 function haptic(value){if(phone&&S.haptics!==false)phone.postMessage({type:'vibrate',value})}
 let S=initial(),persistent=true;const fresh=S;
@@ -2274,11 +2280,11 @@ function save(){S.seen=Clock.now();let state=JSON.stringify(S);persistent=false;
 
 S.shop[3]??=0;
 // New price list. What the player paid moves with the car's value, so the margin on every car stays the same.
-for(const slot of [S,S.other])if(slot&&slot.priceList!==4){
+for(const slot of [S,S.other])if(slot&&slot.priceList!==5){
  if(slot.stock&&slot!==fresh)for(const c of [...slot.stock,...(slot.transport||[]).map(t=>t.car)]){
-  c.paid=Math.round(c.paid*models[c.id].base/(slot.priceList===3?dearer(models[c.id].was):slot.priceList===2?models[c.id].was:oldPrices[c.id])/25)*25;delete c.buyer;delete c.salesChat
+  c.paid=Math.round(c.paid*models[c.id].base/(slot.priceList===4?priceFor(models[c.id].hp,fourthPrices):slot.priceList===3?dearer(models[c.id].was):slot.priceList===2?models[c.id].was:oldPrices[c.id])/25)*25;delete c.buyer;delete c.salesChat
  }
- slot.priceList=4;slot.offers={};delete slot.bids
+ slot.priceList=5;slot.offers={};delete slot.bids
 }
 // Upgrade both slots in place.
 for(const slot of [S,S.other])if(slot&&slot.edition!==18){
@@ -11207,7 +11213,15 @@ const Social=(()=>{
  // Up to 15 more points for a sale with a good margin.
  const sold=(price,cost)=>{if(cost>0&&price>cost)week().p+=Math.min(15,Math.floor((price/cost-1)*50))};
 
- let name=null,busy='',note='',rows=null,rowsAt=0,friends=null,friendsAt=0,asks=[],synced=0;
+ // Leagues. Everybody starts in the first one. At the end of a week the best of a league move up and idle players move down.
+ const leagues=[['Bronz','#c98a55',100,0],['Gümüş','#a9b4c4',180,30],['Altın','#e6b02e',300,60],['Elmas','#3fb7dd',450,120],['Şampiyonlar','#a25be0',0,200]];
+ const riseGift=[0,20,30,50,80],winGift=[10,15,20,30,50];
+ const riseMax=()=>{const n=globalThis.dealerCloud?.rise;return Number.isInteger(n)&&n>=1&&n<=50?n:10};
+ const leagueName=g=>leagues[g][0]+(g===4?' Ligi':' Lig');
+ const crest=(g,on=true)=>'<svg class="crest'+(on?'':' off')+'" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1 30 6v13c0 8-6 13-14 16C8 32 2 27 2 19V6z" fill="'+leagues[g][1]+'"/><path d="M16 4.4 27 8.3V19c0 6.4-4.700 10.300-11 12.800z" fill="#fff" opacity=".22"/><path d="m16 9 2.700 5.600 6.100.8-4.500 4.200 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.200 6.100-.8z" fill="#fff"/></svg>';
+ const mine=()=>{const g=book().lg?.g;return Number.isInteger(g)&&g>=0&&g<=4?g:0};
+
+ let part2='league',lrows=null,name=null,busy='',note='',rows=null,rowsAt=0,friends=null,friendsAt=0,asks=[],synced=0;
  const card=()=>{
   const c=[...S.stock].sort((a,b)=>value(b)-value(a))[0];
   return {n:book().n,lv:Math.min(100,level()),car:c?c.id:0,col:c?Online.paintOf(c).toLowerCase():'#8b98a0'}
@@ -11244,9 +11258,21 @@ const Social=(()=>{
   await push();await read(true)
  }
 
+ // The league of the running week follows from the finished one. The server checks that nobody climbs more than one step.
+ async function settle(){
+  const b=book(),k=week().k;if(b.lg?.k===k)return;
+  const kept=need(await Cloud.ask('GET','league/'+b.uid)).data;
+  if(!kept){b.lg={g:0,k};save();return}
+  if(kept.k>=k){b.lg={...b.lg,g:kept.g,k:kept.k};save();return}
+  const g=kept.g,row=need(await Cloud.ask('GET','leagues/'+kept.k+'/'+g+'/'+b.uid)).data,p=row?.p||0;
+  let at=-1;if(p>0)at=order(need(await topOf(kept.k,g,riseMax())).data).findIndex(r=>r.me);
+  const next=at>=0&&g<4&&p>=leagues[g][2]?g+1:p<leagues[g][3]?g-1:g;
+  b.lg={g:next,k,news:{from:g,to:next,at,p}};save()
+ }
  // The server lets points grow at a limited pace. What does not fit waits for the next round.
  async function push(force,again){
   const b=book(),w=week();if(!b.uid||!Clock.sure())return;
+  if(b.lg?.k!==w.k)await settle();
   const me=card(),t=Clock.now(),mark=[me.n,me.lv,me.car,me.col].join();
   let p=w.sent||0;
   if(w.p>p){
@@ -11256,10 +11282,13 @@ const Social=(()=>{
   if(!force&&w.at&&p===w.sent&&w.mark===mark)return;
   const k=w.k,change={['players/'+b.uid]:{...profile(),...(b.by?{by:b.by}:{})},['stats/'+b.uid]:purse()};
   if(p>0||w.at)change['weeks/'+k+'/'+b.uid]={...me,p,t:Cloud.now};
+  const lg=b.lg?.k===k,at='leagues/'+k+'/'+mine()+'/'+b.uid;
+  if(lg){change['league/'+b.uid]={g:mine(),k};if(p>0||w.at)change[at]={...me,p,t:Cloud.now}}
   let r=await Cloud.ask('PATCH','',{b:change});
-  if(r.ok){if(p>0||w.at){w.sent=p;w.at=t;w.mark=mark;b.weeks=[...new Set([...(b.weeks||[]),k])].slice(-60)}save();return}
+  if(r.ok){if(p>0||w.at){w.sent=p;w.at=t;w.mark=mark;b.weeks=[...new Set([...(b.weeks||[]),k])].slice(-60);if(lg)b.lgs=[...new Set([...(b.lgs||[]),k+'/'+mine()])].slice(-60)}save();return}
   if(r.offline)return;
   // The phone may have forgotten what it sent, for example after a reinstall. Read the row and go on from there.
+  if(!again){delete b.lg;await settle()}
   const row=await Cloud.ask('GET','weeks/'+k+'/'+b.uid);
   if(row.ok&&row.data){w.sent=row.data.p;w.at=row.data.t;w.mark='';if(w.p<w.sent)w.p=w.sent;save();if(!again)await push(true,true)}
   else if(row.ok&&(await Cloud.ask('GET','players/'+b.uid+'/c')).data===null){delete b.uid;save();repaint()}
@@ -11267,9 +11296,12 @@ const Social=(()=>{
  const accept=(id,r)=>r&&Number.isInteger(r.n)&&models[r.car]?{id,n:r.n,name:nameOf(r.n),lv:Math.max(1,Math.min(100,r.lv|0)),car:r.car,col:/^#[0-9a-f]{6}$/.test(r.col)?r.col:'#8b98a0',p:Math.max(0,r.p|0),w:Math.max(0,+r.w||0),t:+r.t||0,me:id===book().uid}:null;
  const order=o=>Object.entries(o||{}).map(([id,r])=>accept(id,r)).filter(Boolean).sort((a,b)=>b.p-a.p||a.t-b.t);
  const top=(k,n)=>Cloud.ask('GET','weeks/'+k,{q:{orderBy:'"p"',limitToLast:String(n)}});
+ const topOf=(k,g,n)=>Cloud.ask('GET','leagues/'+k+'/'+g,{q:{orderBy:'"p"',limitToLast:String(n)}});
 
  async function readWeek(){
-  const r=need(await top(week().k,tops));rows=order(r.data);rowsAt=Clock.now();
+  if(book().lg?.k!==week().k)await settle();
+  const [r,l]=await Promise.all([top(week().k,tops),topOf(week().k,mine(),tops)]);need(r);need(l);
+  rows=order(r.data);lrows=order(l.data);rowsAt=Clock.now();
   const b=book(),k=week().k-1;
   // The finished list no longer changes, so its winner is read once.
   if(b.last?.k!==k){
@@ -11379,24 +11411,31 @@ const Social=(()=>{
   const b=book(),me=b.uid,gone={['players/'+me]:null,['codes/'+b.c]:null,['stats/'+me]:null,['grants/'+me]:null};
   await readFriends();
   for(const f of friends){gone['friends/'+me+'/'+f.id]=null;gone['friends/'+f.id+'/'+me]=null}
-  const [mine,wait,guests]=await Promise.all(['friends/','requests/','invites/'].map(p=>Cloud.ask('GET',p+me)));
-  for(const id of Object.keys(need(mine).data||{}))gone['friends/'+me+'/'+id]=null;
+  const [own,wait,guests]=await Promise.all(['friends/','requests/','invites/'].map(p=>Cloud.ask('GET',p+me)));
+  for(const id of Object.keys(need(own).data||{}))gone['friends/'+me+'/'+id]=null;
   for(const id of Object.keys(need(wait).data||{}))gone['requests/'+me+'/'+id]=null;
   for(const id of Object.keys(need(guests).data||{}))gone['invites/'+me+'/'+id]=null;
   if(b.by)gone['invites/'+b.by+'/'+me]=null;
   for(const k of new Set([...(b.weeks||[]),week().k,week().k-1]))gone['weeks/'+k+'/'+me]=null;
+  gone['league/'+me]=null;for(const k of new Set([...(b.lgs||[]),week().k+'/'+mine(),(week().k-1)+'/'+(b.lg?.news?.from??mine())]))gone['leagues/'+k+'/'+me]=null;
   need(await Cloud.ask('PATCH','',{b:gone}));
   need(await Cloud.ask('LEAVE'));
   // What was already given stays marked, so a new account cannot collect it again.
-  Club.db().social={links:b.links,share:b.share,hosted:b.hosted,named:true,paid:b.paid,wk:{k:week().k,p:0}};
-  rows=friends=null;asks=[];save();toast('Çevrimiçi hesabın silindi')
+  Club.db().social={links:b.links,share:b.share,hosted:b.hosted,named:true,paid:b.paid,lgTop:b.lgTop,wk:{k:week().k,p:0}};
+  rows=lrows=friends=null;asks=[];save();toast('Çevrimiçi hesabın silindi')
  }
 
  // ---- screens
  let draft='',view='';
- const tabs=on=>'<nav class="cTabs onTabs">'+[['online','Yarış'],['players','Oyuncular'],...(Cloud.on()?[['weekly','Haftanın listesi'],['friends','Arkadaşlar']]:[]),...(gifted()?[['gifts','Hediyeler']]:[])]
+ const tabs=on=>'<nav class="cTabs onTabs">'+[['online','Yarış'],['players','Oyuncular'],...(Cloud.on()?[['weekly','Lig'],['friends','Arkadaşlar']]:[]),...(gifted()?[['gifts','Hediyeler']]:[])]
   .map(([a,t])=>btn(a,t+(a==='friends'&&asks.length?' · '+asks.length:''),a===on?'cGold':'')).join('')+'</nav>';
  const gifted=()=>!!phone&&Array.isArray(globalThis.dealerLinks);
+ // What the last week brought: one card, with diamonds for a first promotion and for winning a league.
+ const news=()=>{const n=book().lg?.news;if(!n||n.done)return null;
+  const up=n.to>n.from&&n.to>(book().lgTop||0)?riseGift[n.to]:0,win=n.at===0&&n.p>=least?winGift[n.from]:0;
+  return n.to===n.from&&!win?null:{...n,gems:up+win,win}};
+ function takeNews(){const n=news();if(!n)return;const b=book();b.lg.news.done=true;b.lgTop=Math.max(b.lgTop||0,n.to);if(n.gems)gift(n.gems,'Lig ödülü');else save();repaint()}
+ const newsText=n=>n.to>n.from?leagueName(n.to)+'’e yükseldin!':n.to<n.from?leagueName(n.to)+'’e düştün':leagueName(n.from)+' birincisi sensin!';
  const pages={weekly:weekPage,friends:friendPage,gifts:giftPage,socialName:namePage,socialRules:rulePage};
  function open(v){
   view=v;note='';show();
@@ -11418,17 +11457,21 @@ const Social=(()=>{
  const row=(r,i,end)=>'<div class="onRow'+(r.me?' me':'')+'">'+(i===null?'':'<b class="onRank">'+(i+1)+'</b>')+'<i style="background:'+r.col+'"></i><span><b>'+r.name+(r.me?' · Sen':'')+'</b><small>Seviye '+r.lv+' · '+models[r.car].name+'</small></span>'+end+'</div>';
  const pts=n=>'<strong>'+num(n)+' puan</strong>';
  function weekPage(){
-  const w=week(),b=book();
-  if(!joined())return tabs('weekly')+wait('Her hafta en çok puan toplayan oyuncu <b>'+weekPrize()+' elmas</b> kazanır. Araç satarak ve yarış kazanarak puan topla.')+joinCard();
-  const at=rows?rows.findIndex(r=>r.me):-1,l=b.last;
-  return tabs('weekly')+'<div class="onHead onThree"><div><small>Sıran</small><b>'+(at>=0?at+1:rows?rows.length>=tops?tops+'+':'—':'—')+'</b></div><div><small>Bu haftaki puanın</small><b>'+num(w.p)+'</b></div><div><small>Kalan süre</small><b>'+left(weekEnd()-Clock.now())+'</b></div></div>'+say()+
-   (l?.me&&!l.done?'<section class="soWin">'+icon('cup')+'<span><b>Geçen haftanın birincisi sensin</b><small>'+num(l.p)+' puan</small></span>'+btn('soClaim',busy==='claim'?'Bekle…':'Al · '+weekPrize()+' '+gemIcon(),'primary','',!!busy)+'</section>':
-    l?.name?'<p class="onNote">Geçen haftanın birincisi: <b>'+l.name+'</b> · '+num(l.p)+' puan</p>':'')+
-   (rows?.length?'<div class="onList">'+rows.map((r,i)=>row(r,i,pts(r.p))).join('')+'</div>':busy?wait('Liste yükleniyor…'):wait('Bu hafta henüz puan yok. İlk satışı yapan listenin başına geçer.'))+
+  const w=week(),b=book(),g=mine(),own=part2==='league',list=own?lrows:rows;
+  if(!joined())return tabs('weekly')+wait('Bronz Lig’den başla, araç satıp yarış kazanarak puan topla. Her hafta ligin en iyileri yükselir. Bütün oyuncuların birincisi <b>'+weekPrize()+' elmas</b> kazanır.')+joinCard();
+  const at=list?list.findIndex(r=>r.me):-1,l=b.last,n=news(),[,,min,stay]=leagues[g],cut=own&&g<4?riseMax():0;
+  return tabs('weekly')+'<div class="cPair soParts">'+btn('soLeague','Ligim',own?'cGold':'alt')+btn('soWorld','Bütün oyuncular',own?'alt':'cGold')+'</div>'+say()+
+   (n?'<section class="soWin">'+crest(n.to)+'<span><b>'+newsText(n)+'</b><small>Geçen hafta '+num(n.p)+' puan'+(n.at>=0?' · '+(n.at+1)+'. sıra':'')+'</small></span>'+btn('soNews',n.gems?'Al · '+n.gems+' '+gemIcon():'Tamam','primary')+'</section>':'')+
+   (l?.me&&!l.done?'<section class="soWin">'+icon('cup')+'<span><b>Geçen haftanın birincisi sensin</b><small>'+num(l.p)+' puan</small></span>'+btn('soClaim',busy==='claim'?'Bekle…':'Al · '+weekPrize()+' '+gemIcon(),'primary','',!!busy)+'</section>':'')+
+   (own?'<div class="soLeagues">'+leagues.map((x,i)=>'<span class="'+(i===g?'on':'')+'">'+crest(i,i<=g)+'<b>'+x[0]+'</b></span>').join('')+'</div>':'')+
+   '<div class="onHead onThree"><div><small>'+(own?'Ligdeki sıran':'Sıran')+'</small><b>'+(at>=0?at+1:list&&list.length>=tops?tops+'+':'—')+'</b></div><div><small>Bu haftaki puanın</small><b>'+num(w.p)+'</b></div><div><small>Kalan süre</small><b>'+left(weekEnd()-Clock.now())+'</b></div></div>'+
+   (own?'<p class="onNote">'+(g<4?'Yükselmek için ilk '+cut+' içinde ol ve en az <b>'+min+' puan</b> topla.':'En üst ligdesin.')+(stay?' '+stay+' puanın altında kalırsan düşersin.':'')+'</p>':
+    l?.name?'<p class="onNote">Geçen haftanın birincisi: <b>'+l.name+'</b> · '+num(l.p)+' puan</p>':'<p class="onNote">Haftayı birinci bitiren '+weekPrize()+' elmas kazanır.</p>')+
+   (list?.length?'<div class="onList">'+list.map((r,i)=>row(r,i,pts(r.p))+(cut&&i===Math.min(cut,list.length)-1&&list.length>cut?'<p class="soLine">Yükselme sınırı</p>':'')).join('')+'</div>':busy?wait('Liste yükleniyor…'):wait('Bu hafta henüz puan yok. İlk satışı yapan listenin başına geçer.'))+
    '<div class="cPair soFoot">'+btn('soRules','Kurallar','alt')+btn('soAgain',busy==='read'?'Yenileniyor…':'Yenile','alt','',!!busy)+'</div>'
  }
  function rulePage(){
-  return '<h3>Haftanın listesi kuralları</h3><ul class="soRules"><li>Araç satışı 10 puan. Kâr oranına göre 15 puana kadar ek puan.</li><li>Özel sipariş teslimi ayrıca 12, müzayede kazanmak 6, yarış kazanmak 4 puan.</li><li>Hafta pazartesi 00.00’da (İstanbul) başlar ve pazar gece yarısı biter.</li><li>En çok puanı olan oyuncu '+weekPrize()+' elmas kazanır. En az '+least+' puan gerekir. Eşitlikte puanına önce ulaşan birinci olur.</li><li>Ödül, izleyen hafta içinde bu ekrandan alınır. Elmas yalnızca oyunda kullanılır, paraya çevrilmez.</li><li>Katılım ücretsizdir, satın alma gerekmez. Hileyle toplanan puan silinir.</li><li>Yarışmayı bu oyunun geliştiricisi düzenler. Apple bu yarışmanın sponsoru değildir ve yarışmayla hiçbir ilgisi yoktur.</li></ul>'+btn('weekly','Listeye dön','primary wide')
+  return '<h3>Lig kuralları</h3><ul class="soRules"><li>Araç satışı 10 puan. Kâr oranına göre 15 puana kadar ek puan.</li><li>Özel sipariş teslimi ayrıca 12, müzayede kazanmak 6, yarış kazanmak 4 puan.</li><li>Hafta pazartesi 00.00’da (İstanbul) başlar ve pazar gece yarısı biter.</li><li>Beş lig var: Bronz, Gümüş, Altın, Elmas ve Şampiyonlar. Herkes Bronz’dan başlar.</li><li>Hafta sonunda ligin ilk '+riseMax()+' oyuncusu, yeterli puanı varsa bir üst lige çıkar. Gereken puan: Bronz 100, Gümüş 180, Altın 300, Elmas 450.</li><li>Puanı düşük kalan bir alt lige iner. Sınır: Gümüş 30, Altın 60, Elmas 120, Şampiyonlar 200 puan.</li><li>Bir lige ilk kez çıkınca 20, 30, 50 veya 80 elmas gelir. Ligini birinci bitiren 10–50 elmas alır.</li><li>Bütün oyuncular arasında en çok puanı olan '+weekPrize()+' elmas kazanır. En az '+least+' puan gerekir. Eşitlikte puanına önce ulaşan öndedir.</li><li>Ödüller bu ekrandan alınır. Elmas yalnızca oyunda kullanılır, paraya çevrilmez.</li><li>Katılım ücretsizdir, satın alma gerekmez. Hileyle toplanan puan silinir.</li><li>Yarışmayı bu oyunun geliştiricisi düzenler. Apple bu yarışmanın sponsoru değildir ve yarışmayla hiçbir ilgisi yoktur.</li></ul>'+btn('weekly','Lige dön','primary wide')
  }
  const field=(label,act,text)=>'<div class="soCode"><label>'+label+'<input id="clubCode" maxlength="9" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" value="'+draft.replace(/[^0-9A-Za-z]/g,'')+'"></label>'+btn(act,busy===act?'Bekle…':text,'primary','',!!busy)+'</div>';
  function friendPage(){
@@ -11484,6 +11527,8 @@ const Social=(()=>{
    case 'weekly':case 'friends':case 'gifts':open(a);return true;
    case 'soName':name=anyName();text();repaint();return true;
    case 'soJoin':run('join',join);return true;
+   case 'soLeague':case 'soWorld':part2=a==='soLeague'?'league':'world';repaint();return true;
+   case 'soNews':takeNews();return true;
    case 'soRules':view='socialRules';show();return true;
    case 'soAgain':run('read',async()=>{await push();await read(true)});return true;
    case 'soClaim':run('claim',claim);return true;
@@ -11504,14 +11549,14 @@ const Social=(()=>{
  let moving=false;
  async function sync(full,send=full){
   if(moving||busy||!joined()||!Cloud.on()||!Clock.sure())return;moving=true;
-  try{await push(send);if(!full&&!document.hidden&&Clock.now()-parcelsAt>3e5||full&&Clock.now()-synced<=6e5)await readParcels();if(full&&Clock.now()-synced>6e5){await read(true);const l=book().last;if(l?.me&&!l.done&&typeof Teller!=='undefined')Teller.tell?.('Geçen haftanın birincisi sensin! Ödülün Online ekranında seni bekliyor.')}}catch{}
+  try{await push(send);if(!full&&!document.hidden&&Clock.now()-parcelsAt>3e5||full&&Clock.now()-synced<=6e5)await readParcels();if(full&&Clock.now()-synced>6e5){await read(true);const l=book().last;if(l?.me&&!l.done&&typeof Teller!=='undefined')Teller.tell?.('Geçen haftanın birincisi sensin! Ödülün Online ekranında seni bekliyor.');else if(news()&&typeof Teller!=='undefined'&&!Number.isInteger(S.guide)){const n=news();Teller.tell?.(newsText(n)+(n.to<n.from?' Bu hafta birlikte geri çıkarız.':' Online ekranından bakabilirsin.'))}}}catch{}
   moving=false
  }
- const waiting=()=>Cloud.on()&&(asks.length>0||!!book().last?.me&&!book().last.done);
+ const waiting=()=>Cloud.on()&&(asks.length>0||!!book().last?.me&&!book().last.done||!!news()?.gems);
  Clock.when(()=>sync(true));
  setInterval(()=>{if(!document.hidden)sync(false)},61000);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)sync(false,true);else Clock.when(()=>sync(true))});
- return {tabs,action,points,sold,waiting,sync,week,nameOf,order,prizes,weekPrize,joined,book,get rows(){return rows},get friends(){return friends},get asks(){return asks},get busy(){return busy},get note(){return note}}
+ return {tabs,action,points,sold,waiting,sync,week,nameOf,order,prizes,weekPrize,joined,book,get rows(){return rows},get leagueRows(){return lrows},leagueName,news,get friends(){return friends},get asks(){return asks},get busy(){return busy},get note(){return note}}
 })();
 
 </script>
@@ -11842,7 +11887,7 @@ if(isOffer){showTrade(c,false);return}
 let m=model(c);modal(Club.title(c),viewer('inspect3D')+'<div class="line">'+badges(c)+'<strong>'+power(c)+' HP</strong></div>'+row('gauge','Kilometre',num(c.km)+' km')+row('wrench','Kondisyon','%'+c.health)+row('drop','Temizlik','%'+c.clean)+row('tag','Piyasa değeri',money(value(c)))+'<p>'+colorDot(c)+paintName(c)+(c.fault?' · '+c.fault.title+' (+'+money(faultBill(c))+')':'')+'</p>'+row('wallet','Toplam maliyet',money(c.paid))+row('cup','Yarış galibiyeti',c.wins)+btn('sell','Satışa Çıkar','primary wide'),'detailsBox');Studio.refresh(c)}
 function stock(){modal('Galerim','<p>'+occupied()+' / '+capacity()+' araç</p>'+S.stock.map((c,i)=>btn('select:'+i,photo(c)+'<span><b>'+model(c).name+'</b><small>'+num(c.km)+' km · '+power(c)+' HP<br>'+colorDot(c)+paintName(c)+'</small></span>'+(S.sel===i?icon('check'):''),'owned')).join('')+btn(S.stock.length<capacity()?'buy':'plot',icon('plus')+(S.stock.length<capacity()?'Araç Al':'Park yerleri'),'alt wide')+(S.stock.length<capacity()?spaceLink():''))}
 function tasks(){modal('Kariyer görevleri','<p>Seviye '+level()+' · '+(S.completedCareer119?'Kariyer tamamlandı · '+missions.filter((_,i)=>S.claimed.includes(i)).length+'/'+missions.length+' görev':level()>=100?'Son seviye':levelHave()+' / '+levelNeed()+' XP')+'</p>'+bar(careerProgress())+progressStrip()+missionList(),'big')}
-function settings(){modal('Ayarlar · Kariyer '+(S.slot||1),(phone?'':btn('orientation',icon('resetCam')+'Ekran · '+(WideView.enabled?'Yatay':'Otomatik'),'alt wide'))+btn('career',icon('garage')+(S.other?'Kariyer değiştir':'İkinci kariyeri aç'),'primary wide')+btn('sound',icon(S.sound?'sound':'mute')+'Ses · '+(S.sound?'Açık':'Kapalı'),'alt wide')+btn('music',icon('note')+'Müzik · '+(S.music===false?'Kapalı':'Açık'),'alt wide')+btn('teller',icon('people')+hostName+' · '+tellerLabel(),'alt wide')+btn('look',icon('drop')+'Görünüm · '+(S.look==='dark'?'Koyu':'Açık'),'alt wide')+btn('dayNight',icon('clock')+'Gökyüzü · '+({day:'Hep gündüz',night:'Hep gece'}[S.sky]||'Oyun saati'),'alt wide')+btn('quality',icon('gauge')+'3B grafikler · '+(S.low?'Performans':'Yüksek'),'alt wide')+(phone?btn('haptics',icon('bolt')+'Titreşim · '+(S.haptics===false?'Kapalı':'Açık'),'alt wide'):document.fullscreenEnabled?btn('fullscreen',icon('full')+'Tam ekran','alt wide'):'')+btn('forecast',icon('day')+'Takvim ve hava','alt wide')+btn('help',icon('help')+'Nasıl oynanır?','alt wide')+(phone&&'dealerNotify' in globalThis?btn('notify',icon('clock')+'Bildirimler · '+(globalThis.dealerNotify?'Açık':'Kapalı'),'alt wide'):'')+(phone&&globalThis.dealerBreakLive&&!adFree()?btn('noAds',icon('close')+'Reklamları kaldır','alt wide'):'')+btn('privacy',icon('tag')+'Gizlilik','alt wide')+'<p>'+(persistent?'İlerleme bu cihazda otomatik kaydedilir.':'Tarayıcı kayıt izni vermedi. İlerleme geçici.')+'</p>'+btn('reset','Kariyeri sıfırla','danger'),'setBox')}
+function settings(){modal('Ayarlar · Kariyer '+(S.slot||1),(phone?'':btn('orientation',icon('resetCam')+'Ekran · '+(WideView.enabled?'Yatay':'Otomatik'),'alt wide'))+btn('career',icon('garage')+(S.other?'Kariyer değiştir':'İkinci kariyeri aç'),'primary wide')+btn('sound',icon(S.sound?'sound':'mute')+'Ses · '+(S.sound?'Açık':'Kapalı'),'alt wide')+btn('music',icon('note')+'Müzik · '+(S.music===false?'Kapalı':'Açık'),'alt wide')+btn('teller',icon('people')+hostName+' · '+tellerLabel(),'alt wide')+btn('look',icon('drop')+'Görünüm · '+(S.look==='dark'?'Koyu':'Açık'),'alt wide')+btn('dayNight',icon('clock')+'Gökyüzü · '+({day:'Hep gündüz',night:'Hep gece'}[S.sky]||'Oyun saati'),'alt wide')+btn('quality',icon('gauge')+'3B grafikler · '+(S.low?'Performans':'Yüksek'),'alt wide')+(phone?btn('haptics',icon('bolt')+'Titreşim · '+(S.haptics===false?'Kapalı':'Açık'),'alt wide'):document.fullscreenEnabled?btn('fullscreen',icon('full')+'Tam ekran','alt wide'):'')+btn('forecast',icon('day')+'Takvim ve hava','alt wide')+btn('help',icon('help')+'Nasıl oynanır?','alt wide')+(phone&&'dealerNotify' in globalThis?btn('notify',icon('clock')+'Bildirimler · '+(globalThis.dealerNotify?'Açık':'Kapalı'),'alt wide'):'')+(phone&&globalThis.dealerBreakLive&&!adFree()?btn('noAds',icon('close')+'Reklamları kaldır','alt wide'):'')+btn('privacy',icon('tag')+'Gizlilik','alt wide')+'<p>'+(persistent?'İlerleme bu cihazda otomatik kaydedilir. Oyun sürümü '+gameBuild+'.':'Tarayıcı kayıt izni vermedi. İlerleme geçici.')+'</p>'+btn('reset','Kariyeri sıfırla','danger'),'setBox')}
 function onAction(raw){
 let [a,x]=raw.split(':'),i=+x,c=current(),market=page==='market';
 sound();if(guideAction(a)||Online.action(a,i)||decorAction(a,x)||offerAction(a,i)||Club.handle(a,i)||action120(a,i,x,raw))return;
@@ -11920,6 +11965,11 @@ if(maxCareer()&&!S.lot126&&!S.other&&!S.intro126&&!deliveryCount()&&!S.towJob){
 }
 
 document.addEventListener('visibilitychange',()=>{if(!audioCtx)return;if(document.hidden)audioCtx.suspend();else{audioCtx.resume();Mix.start()}});
+// The app keeps a downloaded page only after this sign of life: the game has been drawn and no script has failed.
+const gameBuild=Number(document.querySelector?.('meta[name="game-build"]')?.content)||0;
+let pageFault=false;
+if(typeof addEventListener==='function')addEventListener('error',()=>{pageFault=true});
+if(phone)setTimeout(()=>{if(!pageFault&&S&&S.stock&&$('top').innerHTML)phone.postMessage({type:'alive',value:String(gameBuild)})},3500);
 
 </script>
 </body>
